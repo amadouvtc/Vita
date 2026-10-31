@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Writing the Phone Test Readiness Report | VITA Blog</title>
-    <meta name="description" content="Conducting a comprehensive audit of our mobile-ui module and documenting remaining development steps for physical testing.">
+    <title>Week 24: Building the Multi-Intent Dataset and Training Candidate B | VITA Blog</title>
+    <meta name="description" content="We compiled a 45,000-sample multi-intent corpus, enforced semantic and leakage checks, trained a seven-label DistilBERT challenger, calibrated thresholds, and verified its ONNX export.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,15 +363,105 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Mobile Engineering</span>
+                        <span class="article-category">Machine Learning & NLU</span>
                         <span class="article-date">June 16, 2026</span>
                     </div>
-                    <h1>Week 24: Writing the Phone Test Readiness Report</h1>
+                    <h1>Week 24: Building the Multi-Intent Dataset and Training Candidate B</h1>
                     <div class="article-body">
                         
-            <p>We are getting close to compiling our first public beta build. This week, we conducted a thorough audit of the mobile codebase and wrote our <code>PHONE_TEST_READINESS_REPORT.md</code>.</p>
-            <p>The report outlines the exact integration status of our mobile-ui module. We identified the remaining blockers: ensuring proper permission checks, handling first-launch model downloads gracefully, and compiling C++ binaries for all target CPU architectures.</p>
-            <p>We also analyzed the RAM footprint. Loading the Qwen 1.5B GGUF model consumes approximately 1.1GB of system RAM. Modern phones have 6GB to 12GB of RAM, so it runs fine, but we implemented strict lifecycle hooks: the model is loaded into memory only when the user opens the logging screen, and is freed if the app goes to the background. This ensures the app doesn't get killed by the OS.</p>
+            <p>Week 22 established the problem: users can put more than one request into a single utterance. Week 23 gave us a plan for protecting the single-intent baseline while detecting and splitting genuine compound requests. This week we turned those decisions into a dataset and a training run we could evaluate.</p>
+            <p>The central rule was that training examples had to teach both sides of the distinction. We needed positive compounds such as <em>“How much protein is in chicken, and what is its carbon footprint?”</em>, but also hard negatives such as <em>“What are the protein, carbohydrates, and fat in oats?”</em> That second sentence contains conjunctions, but it is one request for several attributes. If we trained on positive examples alone, a model could learn the cheap shortcut “and means split” and damage the single-intent behavior we already trusted.</p>
+
+            <h2>One Corpus, Four Kinds of Evidence</h2>
+            <p>The authoritative dataset builder preserved the 30,000-sample single-intent foundation and added three controlled tiers around it. Each sample carried its text, intent instances, clause spans, entity bindings, and provenance. The goal was not just to make the training file bigger; it was to make the target meaning explicit enough to validate before the model ever saw it.</p>
+
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 900 360" role="img" aria-labelledby="corpus-title corpus-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="corpus-title">Composition of the 45,000-sample multi-intent corpus</title>
+                    <desc id="corpus-desc">The full corpus contains 30,000 frozen single-intent foundation samples, 10,000 multi-intent compound samples, 3,000 hard single-intent conjunction negatives, and 2,000 cross-domain or partial-none samples.</desc>
+                    <text x="36" y="40" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">The 45,000 examples were balanced by purpose</text>
+                    <text x="36" y="68" fill="#9ca3af" font-family="sans-serif" font-size="12">Tier counts in dataset-v3.0.0 · each bar segment is proportional to the full corpus</text>
+                    <rect x="40" y="99" width="546" height="42" rx="6" fill="#34d399"/>
+                    <rect x="586" y="99" width="182" height="42" fill="#06b6d4"/>
+                    <rect x="768" y="99" width="55" height="42" fill="#f59e0b"/>
+                    <rect x="823" y="99" width="37" height="42" rx="0 6 6 0" fill="#ef4444"/>
+                    <text x="313" y="125" text-anchor="middle" fill="#052e22" font-family="sans-serif" font-size="12" font-weight="700">30,000</text>
+                    <text x="677" y="125" text-anchor="middle" fill="#083344" font-family="sans-serif" font-size="12" font-weight="700">10,000</text>
+                    <text x="795" y="125" text-anchor="middle" fill="#451a03" font-family="sans-serif" font-size="10" font-weight="700">3k</text>
+                    <text x="841" y="125" text-anchor="middle" fill="#450a0a" font-family="sans-serif" font-size="9" font-weight="700">2k</text>
+                    <rect x="42" y="175" width="10" height="10" rx="2" fill="#34d399"/>
+                    <text x="62" y="185" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Tier 1 · Single-intent foundation</text>
+                    <text x="62" y="204" fill="#9ca3af" font-family="sans-serif" font-size="11">Frozen v2.1.0 examples protect the behavior we already had.</text>
+                    <rect x="42" y="228" width="10" height="10" rx="2" fill="#06b6d4"/>
+                    <text x="62" y="238" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Tier 2 · Compound positives</text>
+                    <text x="62" y="257" fill="#9ca3af" font-family="sans-serif" font-size="11">10,000 two- and three-intent samples with explicit span and entity targets.</text>
+                    <rect x="482" y="175" width="10" height="10" rx="2" fill="#f59e0b"/>
+                    <text x="502" y="185" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Tier 3 · Hard negatives</text>
+                    <text x="502" y="204" fill="#9ca3af" font-family="sans-serif" font-size="11">3,000 single requests with misleading conjunctions or comparisons.</text>
+                    <rect x="482" y="228" width="10" height="10" rx="2" fill="#ef4444"/>
+                    <text x="502" y="238" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Tier 4 · Cross-domain / partial none</text>
+                    <text x="502" y="257" fill="#9ca3af" font-family="sans-serif" font-size="11">2,000 mixtures that preserve unsupported clauses instead of dropping them.</text>
+                    <text x="40" y="318" fill="#9ca3af" font-family="sans-serif" font-size="10">Counts are from the dataset build specification; this chart is corpus composition, not a model score.</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The hard-negative and mixed-domain tiers teach the system when not to split or dispatch.</p>
+            </figure>
+
+            <h2>Validate the Meaning Before Generating Data</h2>
+            <p>We did not want to synthesize tens of thousands of malformed labels and only discover the problem after training. The multi-intent validator checked the annotation semantics as samples were built: span offsets had to slice back to the exact original text; detected-act counts had to agree with dispatched, unsupported, and blocked items; parent categories had to match their sub-intents; and canonical food IDs had to exist in CIQUAL when present.</p>
+            <p>It also encoded the distinctions we had discussed the previous week. A comparison such as <em>“Compare protein in salmon and tuna”</em> remains one request with two entities. Independent predicates become separate intent instances. A pronoun may be resolved only when its antecedent is known; ambiguous references are blocked. More than three communicative acts fail closed rather than triggering an unbounded chain.</p>
+            <p>We kept protected single-intent, compound, conjunction-negative, and out-of-domain examples separate from synthetic training data. The builder also checked entity leakage into held-out canaries, so a model could not pass by memorizing the same foods and phrases it had already seen.</p>
+
+            <h2>Candidate B: A Flat Multi-Label Baseline</h2>
+            <p>We trained the flat multi-label candidate as one experiment, not as the final answer to span decomposition. Candidate B uses a DistilBERT encoder with attention-masked mean pooling, dropout, and a seven-output linear head. Each output gets an independent sigmoid probability; a multi-hot target can activate more than one intent at once.</p>
+            <p>For <em>K = 7</em> labels, the basic binary cross-entropy objective is:</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 0.98rem; line-height: 1.8;">L = -(1/K) &Sigma;<sub>k=1</sub><sup>K</sup> [ y'<sub>k</sub> log &sigma;(z<sub>k</sub>) + (1-y'<sub>k</sub>) log(1-&sigma;(z<sub>k</sub>)) ]</p>
+            <p>We used small target smoothing to discourage extreme confidence:</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.02rem;">y'<sub>k</sub> = y<sub>k</sub>(1 - 2&alpha;) + &alpha;, &nbsp; &alpha; = 0.01</p>
+            <p>That is the training target for a label-set classifier. Candidate A remained the separate compositional route that detects spans and preserves per-request text and entity bindings. The benchmark was meant to compare those designs honestly, not confuse Candidate B's label set with a complete semantic decomposition.</p>
+
+            <h2>Deterministic Splits and the Training Run</h2>
+            <p>The certified Phase 3B run later partitioned the 45,000 examples deterministically by text hash: 75% for training (33,750), 10% for validation (4,500), and 15% for threshold calibration (6,750). Before splitting, the WordPiece audit found no sample exceeded the 128-token budget; the maximum observed length was 91 tokens.</p>
+            <p>The primary run used DistilBERT, AdamW at <code>3e-5</code>, five epochs, batch size 16 with gradient accumulation over two steps, and a warmup-plus-cosine learning-rate schedule. The GTX 1050 had only 2GB of VRAM, so batch sizing and gradient accumulation were practical constraints, not cosmetic configuration.</p>
+
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 900 390" role="img" aria-labelledby="train-title train-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="train-title">Candidate B validation metrics across training epochs</title>
+                    <desc id="train-desc">Validation exact-set match across epochs was 89.02, 88.31, 90.02, 90.24, and 90.09 percent. Macro F1 was 91.31, 90.84, 92.00, 92.21, and 92.15 percent. After per-class threshold calibration the final reported scores were 90.38 percent exact-set match and 0.9251 macro F1.</desc>
+                    <text x="34" y="38" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Candidate B: validation improved, then calibrated</text>
+                    <text x="34" y="61" fill="#9ca3af" font-family="sans-serif" font-size="11">Validation scores by epoch · certified Phase 3B report (September 3, 2026)</text>
+                    <line x1="100" y1="304" x2="650" y2="304" stroke="rgba(255,255,255,0.28)"/>
+                    <line x1="100" y1="92" x2="100" y2="304" stroke="rgba(255,255,255,0.28)"/>
+                    <line x1="100" y1="250" x2="650" y2="250" stroke="rgba(255,255,255,0.08)"/>
+                    <line x1="100" y1="197" x2="650" y2="197" stroke="rgba(255,255,255,0.08)"/>
+                    <line x1="100" y1="145" x2="650" y2="145" stroke="rgba(255,255,255,0.08)"/>
+                    <line x1="100" y1="92" x2="650" y2="92" stroke="rgba(255,255,255,0.08)"/>
+                    <text x="88" y="308" text-anchor="end" fill="#9ca3af" font-family="sans-serif" font-size="10">87%</text>
+                    <text x="88" y="254" text-anchor="end" fill="#9ca3af" font-family="sans-serif" font-size="10">89%</text>
+                    <text x="88" y="201" text-anchor="end" fill="#9ca3af" font-family="sans-serif" font-size="10">91%</text>
+                    <text x="88" y="149" text-anchor="end" fill="#9ca3af" font-family="sans-serif" font-size="10">93%</text>
+                    <text x="88" y="96" text-anchor="end" fill="#9ca3af" font-family="sans-serif" font-size="10">95%</text>
+                    <polyline points="140,250 260,270 380,224 500,218 620,222" fill="none" stroke="#06b6d4" stroke-width="3"/>
+                    <polyline points="140,190 260,202 380,172 500,166 620,168" fill="none" stroke="#34d399" stroke-width="3"/>
+                    <g fill="#06b6d4"><circle cx="140" cy="250" r="5"/><circle cx="260" cy="270" r="5"/><circle cx="380" cy="224" r="5"/><circle cx="500" cy="218" r="5"/><circle cx="620" cy="222" r="5"/></g>
+                    <g fill="#34d399"><circle cx="140" cy="190" r="5"/><circle cx="260" cy="202" r="5"/><circle cx="380" cy="172" r="5"/><circle cx="500" cy="166" r="5"/><circle cx="620" cy="168" r="5"/></g>
+                    <text x="140" y="328" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">1</text><text x="260" y="328" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">2</text><text x="380" y="328" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">3</text><text x="500" y="328" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">4</text><text x="620" y="328" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">5</text>
+                    <line x1="690" y1="112" x2="720" y2="112" stroke="#06b6d4" stroke-width="3"/><text x="730" y="116" fill="#d1d5db" font-family="sans-serif" font-size="10">Exact set</text>
+                    <line x1="690" y1="137" x2="720" y2="137" stroke="#34d399" stroke-width="3"/><text x="730" y="141" fill="#d1d5db" font-family="sans-serif" font-size="10">Macro F1</text>
+                    <rect x="680" y="183" width="190" height="104" rx="8" fill="#111816" stroke="#fbbf24"/>
+                    <text x="775" y="207" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11" font-weight="700">After threshold calibration</text>
+                    <text x="775" y="235" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">Exact set: 90.38%</text>
+                    <text x="775" y="258" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">Macro F1: 0.9251</text>
+                    <text x="100" y="357" fill="#9ca3af" font-family="sans-serif" font-size="10">Epoch number</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Measured validation values, not phone latency. The candidate remained a challenger pending the compositional benchmark.</p>
+            </figure>
+
+            <p>The B1 checkpoint peaked at Epoch 4 before calibration. Independent class thresholds were then tuned on the separate calibration split, subject to a false-positive limit on the hard-negative tier. The later certification report records 90.38% exact-set match and 0.9251 Macro F1 after calibration. It also records ONNX parity on 100 disjoint replay examples: 100% decision agreement, with maximum logit difference <code>6.44 × 10<sup>-6</sup></code>.</p>
+
+            <h2>A Candidate Is Not a Decision</h2>
+            <p>The flat classifier gave us an efficient answer to “which intents are present?” It did not preserve the exact clause span for each intent or solve repeated same-intent requests by itself. That is why we kept it as Candidate B and continued to compare it with the detector-and-segmenter Candidate A from Weeks 22–23. The training score alone could not decide which architecture better served the actual orchestration contract.</p>
+            <p>There is also a timeline detail worth keeping straight: Week 24 is the June 16 journal entry for assembling and running the training work. The certified Phase 3B report that records the final split, calibration, and ONNX parity was completed on September 3, 2026. Those September measurements are the later closeout evidence for this work, not results we had on June 16.</p>
+            <p>Next we needed to carry these predictions into the phone's user-facing pipeline without losing portion semantics. That made the serving-size normalization bug the next problem to solve.</p>
         
                     </div>
                 </article>

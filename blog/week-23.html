@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solving Serving Size Normalization | VITA Blog</title>
-    <meta name="description" content="Resolving a critical bug in the C++ API: scaling database nutrient values accurately with user-inputted portion sizes.">
+    <title>Week 23: Designing the Multi-Intent Training Plan | VITA Blog</title>
+    <meta name="description" content="We designed a gated multi-intent path that protects the single-intent baseline, segments independent request spans, and defines hard-negative and span-quality tests before building the full dataset.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,15 +363,82 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Software Architecture</span>
+                        <span class="article-category">Machine Learning & NLU</span>
                         <span class="article-date">June 9, 2026</span>
                     </div>
-                    <h1>Week 23: Solving Serving Size Normalization</h1>
+                    <h1>Week 23: Designing the Multi-Intent Training Plan</h1>
                     <div class="article-body">
                         
-            <p>This week we resolved a long-standing bug in our C++ nutrition module. The static CIQUAL database stores all nutrient values per 100 grams of food. In our initial implementation of <code>nutrient_for_food</code>, the JSON response returned the raw values from the database, ignoring the user's actual serving size.</p>
-            <p>This resulted in incorrect calculations when a user logged a serving other than 100 grams (e.g., logging a 300g steak showed the nutrient value of a 100g steak).</p>
-            <p>We modified the C++ query engine to accept a <code>servingGrams</code> parameter. The engine now automatically scales all nutrient outputs before caching and returning the JSON response: <code>scaled_value = (db_value * serving_grams) / 100.0</code>. We added regression tests in Catch2 to verify that calculations are 100% mathematically correct across different portion sizes.</p>
+            <p>Week 22 established why a flat list of predicted labels was not enough. We need to preserve the original single-intent behavior for normal questions, but also handle a compound utterance as multiple request instances when the user really asks for more than one thing.</p>
+            <p>This week we designed the two-path training and inference plan. First ask whether the whole utterance is genuinely multi-intent. If not, leave it on the frozen single-intent fast path. If it is, find the communicative spans, classify each span with the atomic model, and keep the span and its entities attached to that result.</p>
+
+            <h2>Gate First, Then Decompose</h2>
+            <p>The first stage is a detector score, <em>P(multi | x)</em>, where <em>x</em> is the full utterance. A calibrated threshold <em>&tau;<sub>multi</sub></em> chooses between the old and new paths:</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.05rem;">P(multi | x) &lt; &tau;<sub>multi</sub> &rarr; frozen single-intent classifier</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.05rem;">P(multi | x) &ge; &tau;<sub>multi</sub> &rarr; span segmentation + per-span classification</p>
+            <p>The single-intent path is not a fallback to throw away. It is the behavior we already trust, and the detector must be conservative enough not to send ordinary requests through an unnecessary multi-stage pipeline.</p>
+
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 920 420" role="img" aria-labelledby="gate-title gate-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="gate-title">Planned gated multi-intent architecture</title>
+                    <desc id="gate-desc">A multi-intent detector keeps single requests on the existing frozen atomic classifier. Compound requests go to a span segmenter; each exact text span then goes through the same atomic classifier, with pronoun resolution and safe disposition for unsupported or ambiguous clauses.</desc>
+                    <defs><marker id="gate-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Protect the atomic path; add a compound path beside it</text>
+                    <rect x="30" y="145" width="155" height="70" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="107" y="174" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Full utterance x</text>
+                    <text x="107" y="195" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">after transcript repair</text>
+                    <path d="M188 180 H226" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
+                    <path d="M304 129 V93 H350" fill="none" stroke="#34d399" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
+                    <path d="M304 201 V268 H350" fill="none" stroke="#06b6d4" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
+                    <polygon points="265,130 304,180 265,230 226,180" fill="#111816" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="265" y="176" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">multi?</text>
+                    <text x="265" y="194" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="9">threshold</text>
+                    <text x="345" y="81" fill="#6ee7b7" font-family="sans-serif" font-size="10">NO · fast path</text>
+                    <rect x="357" y="57" width="205" height="72" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="459" y="85" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Frozen atomic classifier</text>
+                    <text x="459" y="107" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">same single-intent contract</text>
+                    <text x="345" y="254" fill="#67e8f9" font-family="sans-serif" font-size="10">YES · compound path</text>
+                    <rect x="357" y="269" width="205" height="72" rx="8" fill="#17201d" stroke="#06b6d4"/>
+                    <text x="459" y="297" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Communicative spans</text>
+                    <text x="459" y="319" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">B-SPAN / I-SPAN / O design</text>
+                    <path d="M565 305 H610" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
+                    <rect x="617" y="269" width="145" height="72" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="689" y="297" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Resolve + classify</text>
+                    <text x="689" y="319" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">each span separately</text>
+                    <path d="M765 305 H801" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
+                    <rect x="807" y="269" width="86" height="72" rx="8" fill="#17201d" stroke="#fbbf24"/>
+                    <text x="850" y="294" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10" font-weight="700">Dispatch</text>
+                    <text x="850" y="312" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">safe only</text>
+                    <rect x="617" y="76" width="276" height="82" rx="8" fill="#101715" stroke="rgba(255,255,255,0.18)"/>
+                    <text x="755" y="102" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Every clause gets a disposition</text>
+                    <text x="755" y="123" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">dispatched · unsupported · blocked</text>
+                    <text x="755" y="143" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">ambiguous clauses do not silently execute</text>
+                    <text x="30" y="386" fill="#9ca3af" font-family="sans-serif" font-size="10">This is the planned model path; the full supervision set and training run come next week.</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The design separates “is this compound?” from “where are the requests?” and “what intent does each span express?”</p>
+            </figure>
+
+            <h2>What Counts as a Boundary?</h2>
+            <p>We could not label every conjunction as a split. The annotation and model need to distinguish independent requests from one request with several entities or attributes:</p>
+            <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem;">
+                <thead><tr style="border-bottom: 1px solid var(--border); text-align: left;"><th style="padding: 0.7rem; color: #fff;">Utterance shape</th><th style="padding: 0.7rem; color: #fff;">Target</th><th style="padding: 0.7rem; color: #fff;">Why</th></tr></thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.7rem; color: var(--text-secondary);">“Protein, carbs, and fat in oats?”</td><td style="padding: 0.7rem; color: var(--primary-light);">1 request</td><td style="padding: 0.7rem; color: var(--text-secondary);">One food, one lookup intent, several attributes.</td></tr>
+                    <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.7rem; color: var(--text-secondary);">“Compare protein in salmon and tuna.”</td><td style="padding: 0.7rem; color: var(--primary-light);">1 request</td><td style="padding: 0.7rem; color: var(--text-secondary);">One comparative predicate over an entity set.</td></tr>
+                    <tr><td style="padding: 0.7rem; color: var(--text-secondary);">“Protein in salmon, and calories in chicken?”</td><td style="padding: 0.7rem; color: var(--primary-light);">2 requests</td><td style="padding: 0.7rem; color: var(--text-secondary);">Two independent predicates with separate entities.</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Keep the Output Grounded and Complete</h2>
+            <p>For the compound path, we planned to preserve each detected span as verbatim text with character offsets, classify each span with the existing atomic model, and bind its entities separately. Pronouns such as “it” would need an explicit antecedent check. A request outside the supported domain should remain visible as unsupported; an ambiguous or overly complex clause should be blocked from dispatch, not silently dropped or guessed.</p>
+            <p>That gives us two useful invariants to test:</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.02rem;">text[start:end] = span.text</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.02rem;">detected acts = dispatched + unsupported + blocked</p>
+            <p>The first protects the connection between the prediction and what the user actually said. The second catches lost clauses: every recognized communicative act must be accounted for, even when it cannot safely run.</p>
+
+            <h2>Plan the Evaluation Before the Dataset</h2>
+            <p>Before generating examples, we outlined what could falsify the design: ordinary single-intent questions must stay on the old path; hard single-intent conjunctions and comparisons must not trigger false splits; real compound questions must be detected; and span boundaries must match the annotated text exactly. We also needed examples with repeated intents, cross-domain requests, pronouns, and unsupported second clauses.</p>
+            <p>This week produced the training plan and the semantic rules, not a complete dataset or trained checkpoint. Week 24 would turn those rules into the full training and evaluation corpus, run the training experiments, and report measured results instead of forecasts.</p>
         
                     </div>
                 </article>

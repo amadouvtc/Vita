@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Android JNI Plumbing with CMake | VITA Blog</title>
-    <meta name="description" content="Setting up the Android NDK and writing JNI wrappers in C++ to map Kotlin classes to our core C ABI libraries.">
+    <title>Week 18: Moving Tab Workflows into Page Controllers | VITA Blog</title>
+    <meta name="description" content="We moved each WebGUI tab's interaction flow into page controllers that own Streamlit state, call injected services, and reuse stateless UI components without bypassing the API boundary.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,55 +363,85 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Mobile Engineering</span>
+                        <span class="article-category">Software Architecture</span>
                         <span class="article-date">May 4, 2026</span>
                     </div>
-                    <h1>Week 18: Android JNI Plumbing with CMake</h1>
+                    <h1>Week 18: Moving Tab Workflows into Page Controllers</h1>
                     <div class="article-body">
                         
-            <p>This week we worked on the JNI (Java Native Interface) bridge. To call our optimized C++ libraries (<code>libciqual_api</code> and <code>libuser_profile</code>) from Kotlin, we need to compile them using the Android NDK (Native Development Kit).</p>
-            
-            <div style="margin: 2rem 0; text-align: center;">
-                <svg viewBox="0 0 600 240" width="100%" height="auto" style="background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 10px 30px var(--shadow);">
-                    <!-- Title -->
-                    <text x="300" y="35" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="15" text-anchor="middle">Android JNI Architecture Bridge</text>
+            <p>Week 17 separated visual rendering from the rest of the Streamlit monolith. This week we moved the next responsibility: the interaction flow for each tab. A reusable component could render a review card, but it should not decide what happens when someone presses “Confirm.” A service could orchestrate a transcript, but it should not own the browser's current edit state. The page controller became the place where those two pieces meet.</p>
+            <p>We created controllers for the main areas of the test console: the assistant, transcript review, models, training, diagnostics, and database exploration. Each controller grouped the widgets and event handling for that user journey, while receiving the services it needed as arguments.</p>
 
-                    <!-- Column 1: Kotlin JVM -->
-                    <rect x="30" y="70" width="140" height="120" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-                    <text x="100" y="95" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">Kotlin (JVM)</text>
-                    <rect x="45" y="115" width="110" height="25" rx="4" fill="rgba(59, 82, 246, 0.15)" stroke="#3b82f6" stroke-width="1"/>
-                    <text x="100" y="132" fill="#93c5fd" font-family="monospace" font-size="10" text-anchor="middle">Gateway Service</text>
-                    <rect x="45" y="150" width="110" height="25" rx="4" fill="rgba(59, 82, 246, 0.15)" stroke="#3b82f6" stroke-width="1"/>
-                    <text x="100" y="167" fill="#93c5fd" font-family="monospace" font-size="10" text-anchor="middle">System.load()</text>
+            <h2>One Controller per User Workflow</h2>
+            <p>The assistant controller owned the push-to-talk interaction, partial transcript refresh, and conversation history. The review controller owned editing, repair suggestions, confirmation, classification, and spoken feedback. Training, model management, database exploration, and diagnostics each received their own page entry point too.</p>
+            <p>The split was not “one file per screen” for its own sake. Each page had a specific reason to change state. Recording state belongs with the recording controls; pending transcript edits belong with review; model selection belongs with model management. The controller handles that UI state, calls an injected service when a workflow is needed, and passes explicit data to the components that render it.</p>
 
-                    <!-- Connector Kotlin -> JNI -->
-                    <path d="M 170,130 L 230,130" stroke="var(--border)" stroke-width="2" fill="none"/>
-                    <polygon points="230,130 222,126 222,134" fill="var(--text-secondary)"/>
-
-                    <!-- Column 2: JNI Wrapper -->
-                    <rect x="230" y="70" width="140" height="120" rx="8" fill="#16201d" stroke="var(--primary)" stroke-width="1.5"/>
-                    <text x="300" y="95" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">JNI Bridge (C++)</text>
-                    <rect x="245" y="115" width="110" height="50" rx="4" fill="rgba(16, 185, 129, 0.15)" stroke="var(--primary)" stroke-width="1"/>
-                    <text x="300" y="135" fill="var(--primary)" font-family="monospace" font-size="10" text-anchor="middle">ciqual_jni.cpp</text>
-                    <text x="300" y="152" fill="var(--text-light)" font-family="monospace" font-size="9" text-anchor="middle">Data Translation</text>
-
-                    <!-- Connector JNI -> C++ Core -->
-                    <path d="M 370,130 L 430,130" stroke="var(--border)" stroke-width="2" fill="none"/>
-                    <polygon points="430,130 422,126 422,134" fill="var(--text-secondary)"/>
-
-                    <!-- Column 3: C++ Core -->
-                    <rect x="430" y="70" width="140" height="120" rx="8" fill="#2d1a0c" stroke="var(--accent)" stroke-width="1.5"/>
-                    <text x="500" y="95" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">C++ Core API</text>
-                    <rect x="445" y="115" width="110" height="25" rx="4" fill="rgba(245, 158, 11, 0.15)" stroke="var(--accent)" stroke-width="1"/>
-                    <text x="500" y="132" fill="var(--accent)" font-family="monospace" font-size="10" text-anchor="middle">libciqual_api</text>
-                    <rect x="445" y="150" width="110" height="25" rx="4" fill="rgba(245, 158, 11, 0.15)" stroke="var(--accent)" stroke-width="1"/>
-                    <text x="500" y="167" fill="var(--accent)" font-family="monospace" font-size="10" text-anchor="middle">libuser_profile</text>
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 900 390" role="img" aria-labelledby="page-title page-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="page-title">Week 18 page-controller architecture</title>
+                    <desc id="page-desc">The app entry point creates tabs and injects dependencies into page controllers. Each controller owns its UI state, calls application services, and delegates rendering to components. Services call API clients and backend microservices. Shared models carry DTOs and workflow results.</desc>
+                    <defs><marker id="page-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Tabs become focused interaction controllers</text>
+                    <rect x="325" y="58" width="250" height="55" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="450" y="82" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">app.py · tab router</text>
+                    <text x="450" y="101" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">creates dependencies · dispatches pages</text>
+                    <path d="M450 115 V136" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#page-arrow)"/>
+                    <rect x="28" y="144" width="300" height="100" rx="8" fill="#111816" stroke="#06b6d4"/>
+                    <text x="178" y="169" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">PAGE CONTROLLERS · pages/</text>
+                    <text x="178" y="193" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">assistant · review · models</text>
+                    <text x="178" y="215" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">training · debug · database explorer</text>
+                    <text x="178" y="234" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">own widget events + st.session_state</text>
+                    <rect x="355" y="144" width="205" height="100" rx="8" fill="#111816" stroke="#fbbf24"/>
+                    <text x="457" y="171" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">SERVICES</text>
+                    <text x="457" y="195" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">recording · orchestration</text>
+                    <text x="457" y="216" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">training · configuration</text>
+                    <rect x="586" y="144" width="286" height="100" rx="8" fill="#111816" stroke="#34d399"/>
+                    <text x="729" y="171" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">COMPONENTS</text>
+                    <text x="729" y="195" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">transcript · review card</text>
+                    <text x="729" y="216" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">intent · JSON · health · latency</text>
+                    <path d="M329 193 H348" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#page-arrow)"/>
+                    <path d="M329 215 C420 267 565 267 583 215" fill="none" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#page-arrow)"/>
+                    <path d="M458 247 V274" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#page-arrow)"/>
+                    <rect x="355" y="282" width="205" height="52" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="457" y="304" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">API clients → backends</text>
+                    <text x="457" y="322" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">HTTP remains below services</text>
+                    <rect x="28" y="282" width="300" height="52" rx="8" fill="#101715" stroke="rgba(255,255,255,0.18)"/>
+                    <text x="178" y="304" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">SHARED MODELS</text>
+                    <text x="178" y="322" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">DTOs · ReviewActions · WorkflowResult</text>
+                    <text x="30" y="366" fill="#9ca3af" font-family="sans-serif" font-size="10">Page controllers own presentation state; services and API clients never mutate Streamlit session state.</text>
                 </svg>
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The architectural layout of VITA's native bridge, connecting high-level Android Kotlin controllers to low-level C++ engines via the NDK JNI boundary.</p>
-            </div>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The controller owns the tab's interaction flow; reusable components render, and services perform the application work.</p>
+            </figure>
 
-            <p>We configured CMake inside our Android gradle structure. We wrote JNI wrapper files in C++ (<code>ciqual_jni.cpp</code>) that map Kotlin method calls to our C ABI. We handled standard conversions between Kotlin strings and C++ <code>const char*</code> arrays safely, making sure to avoid memory leaks.</p>
-            <p>We compiled the shared libraries (<code>.so</code> files) for the target Android architectures (specifically <code>arm64-v8a</code> for modern physical phones and <code>x86_64</code> for emulator testing). The compilation succeeded, and we successfully loaded the native libraries in Kotlin using <code>System.loadLibrary()</code>.</p>
+            <h2>Review Is a Good Example</h2>
+            <p>The review page shows why a controller is more than a rendering wrapper. It receives the typed action object from the review component, copies the edited transcript into Streamlit state, calls the orchestration service only when confirmation is clicked, then records the result and asks for TTS feedback.</p>
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>actions = render_review_card(...)
+st.session_state.editable_transcript = actions.edited_text
+
+if actions.confirm_clicked:
+    result = orc_service.orchestrate_intent(
+        text=actions.edited_text,
+        threshold=conf_threshold,
+    )
+    if result.success and result.payload:
+        st.session_state.last_json_outputs = result.payload.json_outputs
+        orc_service.play_tts_feedback(
+            pred_data=result.payload,
+            final_text=actions.edited_text,
+            tts_mode=active_tts_mode,
+        )</code></pre>
+            <p>The controller owns the event and UI state. The component describes what action the user took. The service runs the use case and returns a <code>WorkflowResult</code>. The API client remains behind the service. Each part has one reason to change.</p>
+
+            <h2>Session State Has an Owner</h2>
+            <p>Before this step, session-state mutations were spread across the monolith. With page controllers, each tab became the owner of its own presentation state. Services stayed framework-independent: they returned <code>WorkflowResult[T]</code> values rather than changing <code>st.session_state</code>. Components stayed stateless and did not call APIs.</p>
+            <p>This separation mattered because Streamlit reruns the script after interactions. Keeping state transitions in the controller made it easier to follow a turn: recording moves into review, a confirmed transcript moves to results, and errors can be shown without hiding the state that caused them.</p>
+
+            <h2>Keep the Same User Journey</h2>
+            <p>We kept the existing interaction while moving its code: push-to-talk and partial transcript updates, transcript correction and repair, intent cards and JSON, TTS feedback, model settings, training, database exploration, and diagnostics. The work was structural, so colors, component appearance, and button behavior were preserved.</p>
+            <p>Automated checks verified the boundaries: page modules no longer imported API clients; components did not mutate session state; services contained no Streamlit imports; and API clients held the network calls. The 41-test WebGUI suite passed, and the multi-tab manual run checked that recording, review, classification, TTS, model management, and history still worked together.</p>
+
+            <h2>What Still Belonged in app.py</h2>
+            <p>The page controllers now owned the individual tab workflows, but <code>app.py</code> still had setup, dependency creation, health checks, tab construction, and page dispatch responsibilities. We had made it much smaller and clearer, but it was not yet only a composition root. Week 19 would finish that last step: wire dependencies in one place, route to controllers, and run the complete verification pass.</p>
         
                     </div>
                 </article>

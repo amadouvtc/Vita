@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hardware Realities and RAM Cost Struggles | VITA Blog</title>
-    <meta name="description" content="The numbers don't lie. Why the rising cost of RAM on SBC chips killed the custom hardware box and made mobile the smarter path.">
+    <title>Week 11: The Hardware Pivot: RAM Scarcity, Cloud Costs, and the Phone | VITA Blog</title>
+    <meta name="description" content="By March 16, 2026, memory allocation, price forecasts, and shipment risk had broken VITA's sub-$50 hardware plan. Here is why the Raspberry Pi cloud terminal failed as a business model, and how a fully local phone app became possible under 2GB.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -366,52 +366,140 @@
                         <span class="article-category">Product Strategy</span>
                         <span class="article-date">March 16, 2026</span>
                     </div>
-                    <h1>Week 11: Hardware Realities and RAM Cost Struggles</h1>
+                        <h1>Week 11: The Hardware Pivot: RAM Scarcity, Cloud Costs, and the Phone</h1>
                     <div class="article-body">
                         
-            <p>This week, we held a critical alignment meeting regarding VITA's product direction. We finalized our Bill of Materials (BOM) for the kitchen device prototype. When adding up the cost of components, a massive barrier emerged: **the rising cost of RAM**.</p>
-            
-            <div style="margin: 2rem 0; text-align: center;">
-                <svg viewBox="0 0 600 320" width="100%" height="auto" style="background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 10px 30px var(--shadow);">
-                    <!-- Title -->
-                    <text x="300" y="35" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="16" text-anchor="middle">VITA Hardware Bill of Materials (BOM) Cost</text>
-                    
-                    <!-- Table Header -->
-                    <rect x="30" y="60" width="540" height="30" fill="#16201d" rx="4"/>
-                    <text x="45" y="80" fill="var(--primary)" font-weight="bold" font-family="sans-serif" font-size="12">Component / Item Description</text>
-                    <text x="555" y="80" fill="var(--primary)" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="end">Estimated Cost (USD)</text>
+                    <p>On March 16, 2026, the question was no longer whether we could make a kitchen device work. We had already made it work. The question was whether we could build and ship it at a price a customer would accept, with parts we could actually get. Our original hardware target was under $50 for the complete device. The microphone and speaker were not the problem: they were the same audio parts we had chosen from the beginning. The part that changed the economics was the compute board with enough memory to run VITA's speech and language models locally.</p>
 
-                    <!-- Rows -->
-                    <text x="45" y="120" fill="var(--text-secondary)" font-family="sans-serif" font-size="12">Orange Pi 5 (8GB RAM / NPU Accelerated Board)</text>
-                    <text x="555" y="120" fill="white" font-family="monospace" font-size="12" text-anchor="end">$110.00</text>
-                    <line x1="30" y1="132" x2="570" y2="132" stroke="var(--border)" stroke-width="0.5"/>
+                    <figure style="margin: 2rem 0; text-align: center;">
+                        <img src="../assets/images/rpi_kitchen_setup.png" alt="VITA's original Raspberry Pi kitchen prototype with microphone array and breadboard wiring" style="display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius-md);">
+                        <figcaption style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.65rem;">The first design was built around a small, local Raspberry Pi system and a sub-$50 hardware target.</figcaption>
+                    </figure>
 
-                    <text x="45" y="152" fill="var(--text-secondary)" font-family="sans-serif" font-size="12">Circular 6-Microphone Array Board</text>
-                    <text x="555" y="152" fill="white" font-family="monospace" font-size="12" text-anchor="end">$25.00</text>
-                    <line x1="30" y1="164" x2="570" y2="164" stroke="var(--border)" stroke-width="0.5"/>
+                    <h2>The BOM Problem Was the Compute Board</h2>
+                    <p>Our first prototype's audio hardware did not suddenly become more expensive. We were carrying forward the same microphone and speaker. The pressure was concentrated in the high-memory single-board computer needed to run speech recognition and a local language model. As RAM supply tightened, a board capable of running the full pipeline became harder to source at the price and volume a small manufacturer could plan around.</p>
+                    <p>That distinction matters. The earlier BOM table on this page was wrong: its microphone and speaker prices were not our actual costs, and it made unchanged parts look like the cause of the pivot. This diagram shows the real shape of the problem without inventing line-item prices.</p>
 
-                    <text x="45" y="184" fill="var(--text-secondary)" font-family="sans-serif" font-size="12">Custom Anodized Aluminum Enclosure & Passive Heatsinks</text>
-                    <text x="555" y="184" fill="white" font-family="monospace" font-size="12" text-anchor="end">$30.00</text>
-                    <line x1="30" y1="196" x2="570" y2="196" stroke="var(--border)" stroke-width="0.5"/>
+                    <figure style="margin: 2rem 0; text-align: center;">
+                        <svg viewBox="0 0 760 280" role="img" aria-labelledby="bom-title bom-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                            <title id="bom-title">Which parts of VITA's hardware plan changed</title>
+                            <desc id="bom-desc">The original complete-device target was under 50 dollars. The microphone and speaker stayed the same. High-memory compute board cost and availability became the constraint.</desc>
+                            <rect x="24" y="24" width="712" height="232" rx="12" fill="#111816" stroke="rgba(255,255,255,0.12)"/>
+                            <text x="52" y="64" fill="#9ca3af" font-family="sans-serif" font-size="13" font-weight="700">ORIGINAL PRODUCT TARGET</text>
+                            <text x="52" y="112" fill="#34d399" font-family="sans-serif" font-size="36" font-weight="700">&lt; $50</text>
+                            <text x="52" y="142" fill="#d1d5db" font-family="sans-serif" font-size="14">for the complete device</text>
+                            <line x1="286" y1="48" x2="286" y2="226" stroke="rgba(255,255,255,0.12)"/>
+                            <text x="318" y="64" fill="#9ca3af" font-family="sans-serif" font-size="13" font-weight="700">UNCHANGED</text>
+                            <circle cx="328" cy="100" r="5" fill="#34d399"/>
+                            <text x="344" y="105" fill="#f3f4f6" font-family="sans-serif" font-size="15">Microphone</text>
+                            <circle cx="328" cy="134" r="5" fill="#34d399"/>
+                            <text x="344" y="139" fill="#f3f4f6" font-family="sans-serif" font-size="15">Speaker</text>
+                            <text x="318" y="174" fill="#9ca3af" font-family="sans-serif" font-size="12">Same audio parts as the first prototype</text>
+                            <line x1="510" y1="48" x2="510" y2="226" stroke="rgba(255,255,255,0.12)"/>
+                            <text x="542" y="64" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="700">NEW CONSTRAINT</text>
+                            <text x="542" y="104" fill="#f3f4f6" font-family="sans-serif" font-size="15">High-memory</text>
+                            <text x="542" y="126" fill="#f3f4f6" font-family="sans-serif" font-size="15">compute board</text>
+                            <text x="542" y="164" fill="#fbbf24" font-family="sans-serif" font-size="13">Cost + reliable supply</text>
+                            <text x="52" y="224" fill="#6b7280" font-family="sans-serif" font-size="12">No individual microphone, speaker, or board price is claimed here.</text>
+                        </svg>
+                        <figcaption style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.65rem;">The cost shock was in the local compute platform, not the audio parts that had been in the design from day one.</figcaption>
+                    </figure>
 
-                    <text x="45" y="216" fill="var(--text-secondary)" font-family="sans-serif" font-size="12">Stereo Speakers & I2S DAC Audio Expansion HAT</text>
-                    <text x="555" y="216" fill="white" font-family="monospace" font-size="12" text-anchor="end">$20.00</text>
-                    <line x1="30" y1="228" x2="570" y2="228" stroke="var(--border)" stroke-width="0.5"/>
+                    <h2>What the Market Was Telling Us by March 16</h2>
+                    <p>We were dealing with our own supplier quotes and shipment problems; industry reporting cannot prove what happened on any one of our orders. It does show why a small hardware plan had become risky. On May 9, 2025, <a href="https://www.reuters.com/world/china/chinas-exports-imports-beat-expectations-april-2025-05-09/" target="_blank" rel="noopener noreferrer">Reuters reported that Chinese exports had been boosted by a global rush to ship goods ahead of tariff changes</a>. That kind of front-loading makes lead times and availability harder to treat as stable assumptions when you are a small buyer.</p>
+                    <p>Then the memory market added a second, more direct pressure. On December 3, 2025, <a href="https://investors.micron.com/news/press-release/2025/Micron-Announces-Exit-from-Crucial-Consumer-Business-12-03-2025/default.aspx" target="_blank" rel="noopener noreferrer">Micron announced that it would exit its Crucial consumer business</a>, saying it would focus on larger strategic customers in faster-growing segments. That does not mean every RAM chip was bought by a data center, but it was a concrete sign that consumer supply was competing with higher-priority demand.</p>
+                    <p>TrendForce made the allocation pressure explicit. Its January 5, 2026 report said suppliers were shifting advanced capacity toward server and high-bandwidth memory, while cloud service providers were locking in capacity. It forecast a 55–60% quarter-over-quarter rise in conventional DRAM contract prices for Q1 2026. On February 2, TrendForce <a href="https://www.trendforce.com/presscenter/news/20260202-12911.html" target="_blank" rel="noopener noreferrer">revised that forecast to 90–95%</a>. These are market contract-price forecasts, not the price of our board and not final measured Q1 results. But by March 16, the direction and the scale of the risk were hard to dismiss.</p>
 
-                    <text x="45" y="248" fill="var(--text-secondary)" font-family="sans-serif" font-size="12">Assembly, QA Calibration & Packaging Material</text>
-                    <text x="555" y="248" fill="white" font-family="monospace" font-size="12" text-anchor="end">$30.00</text>
-                    <line x1="30" y1="260" x2="570" y2="260" stroke="var(--border)" stroke-width="0.5"/>
+                    <figure style="margin: 2rem 0; text-align: center;">
+                        <svg viewBox="0 0 760 360" role="img" aria-labelledby="dram-title dram-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                            <title id="dram-title">TrendForce conventional DRAM price forecast revisions for Q1 2026</title>
+                            <desc id="dram-desc">With Q4 2025 indexed to 100, TrendForce forecast 155 to 160 for Q1 on January 5, then revised the forecast to 190 to 195 on February 2. These are forecasts, not actual prices.</desc>
+                            <text x="38" y="42" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">A forecast that moved sharply in four weeks</text>
+                            <text x="38" y="66" fill="#9ca3af" font-family="sans-serif" font-size="12">Conventional DRAM contract-price index · Q4 2025 baseline = 100</text>
+                            <line x1="210" y1="292" x2="710" y2="292" stroke="rgba(255,255,255,0.28)"/>
+                            <line x1="210" y1="94" x2="210" y2="292" stroke="rgba(255,255,255,0.28)"/>
+                            <line x1="335" y1="94" x2="335" y2="292" stroke="rgba(255,255,255,0.08)"/>
+                            <line x1="460" y1="94" x2="460" y2="292" stroke="rgba(255,255,255,0.08)"/>
+                            <line x1="585" y1="94" x2="585" y2="292" stroke="rgba(255,255,255,0.08)"/>
+                            <line x1="710" y1="94" x2="710" y2="292" stroke="rgba(255,255,255,0.08)"/>
+                            <text x="210" y="315" fill="#9ca3af" font-family="sans-serif" font-size="11" text-anchor="middle">0</text>
+                            <text x="335" y="315" fill="#9ca3af" font-family="sans-serif" font-size="11" text-anchor="middle">50</text>
+                            <text x="460" y="315" fill="#9ca3af" font-family="sans-serif" font-size="11" text-anchor="middle">100</text>
+                            <text x="585" y="315" fill="#9ca3af" font-family="sans-serif" font-size="11" text-anchor="middle">150</text>
+                            <text x="710" y="315" fill="#9ca3af" font-family="sans-serif" font-size="11" text-anchor="middle">200</text>
+                            <text x="38" y="126" fill="#d1d5db" font-family="sans-serif" font-size="13">Q4 2025 baseline</text>
+                            <rect x="210" y="106" width="250" height="28" rx="4" fill="#6b7280"/>
+                            <text x="470" y="125" fill="#f3f4f6" font-family="sans-serif" font-size="12">100</text>
+                            <text x="38" y="190" fill="#d1d5db" font-family="sans-serif" font-size="13">Jan 5 forecast</text>
+                            <rect x="210" y="170" width="387.5" height="28" rx="4" fill="#10b981"/>
+                            <rect x="597.5" y="170" width="12.5" height="28" fill="#6ee7b7"/>
+                            <text x="620" y="189" fill="#d1fae5" font-family="sans-serif" font-size="12">155–160</text>
+                            <text x="38" y="254" fill="#d1d5db" font-family="sans-serif" font-size="13">Feb 2 revision</text>
+                            <rect x="210" y="234" width="475" height="28" rx="4" fill="#f59e0b"/>
+                            <rect x="685" y="234" width="12.5" height="28" fill="#fcd34d"/>
+                            <text x="630" y="228" fill="#fde68a" font-family="sans-serif" font-size="12">190–195</text>
+                        </svg>
+                        <figcaption style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.65rem;">TrendForce forecasts, not VITA component prices or final Q1 results. <a href="https://www.trendforce.com/presscenter/news/20260105-12860.html" target="_blank" rel="noopener noreferrer">Jan. 5 forecast</a> and <a href="https://www.trendforce.com/presscenter/news/20260202-12911.html" target="_blank" rel="noopener noreferrer">Feb. 2 revision</a>.</figcaption>
+                    </figure>
 
-                    <!-- Total Row -->
-                    <rect x="30" y="270" width="540" height="35" fill="rgba(16, 185, 129, 0.05)" rx="4"/>
-                    <text x="45" y="292" fill="white" font-weight="bold" font-family="sans-serif" font-size="13">Total Cost of Goods Sold (COGS)</text>
-                    <text x="555" y="292" fill="var(--primary)" font-weight="bold" font-family="monospace" font-size="14" text-anchor="end">$215.00</text>
-                </svg>
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Detailed Cost of Goods Sold (COGS) analysis showing how component pricing spikes, particularly on high-RAM SBC boards, made custom hardware non-viable.</p>
-            </div>
+                    <h2>The Raspberry Pi Cloud Terminal</h2>
+                    <p>Our first fallback was to return to the Raspberry Pi and move the heavy work to the cloud. Speech recognition, language processing, and VITA's other compute would run on our servers; the Pi would handle the microphone, speaker, and controls. The audio hardware could stay exactly as it was. The Raspberry Pi would become a terminal.</p>
+                    <p>That would solve the local RAM constraint, but it made the product economics worse in a different way. The customer would still have to buy a dedicated box that did not do the core computation, while we would pay the continuing server bill. We would be charging someone extra for a terminal and still depending on a cloud service. That was not a smart business plan.</p>
 
-            <p>To run speech-to-text models and local large language models offline, the device required a minimum of 8GB of high-performance RAM. Due to supply chain constraints, the cost of RAM chips had spiked, making single-board computers (SBCs) with high RAM capacity prohibitively expensive. A $145 manufacturing cost meant a $249 retail price, which was too high for a kitchen utility.</p>
-            <p>This RAM cost bottleneck forced us to rethink the hardware box. Leveraging the powerful processors and high-performance RAM already sitting in your smartphone removes this cost barrier entirely, allowing us to distribute VITA cheaply without sacrificing local processing.</p>
+                    <h2>From the Box to the Phone</h2>
+                    <p>The next step was to remove the dedicated terminal too. We planned to make the phone app the interface and run the pipeline in the cloud. Customers already had the screen, microphone, speaker, network connection, and processor in their pocket; asking them to buy another piece of hardware made less and less sense. This was a better product direction, though it still left us with cloud costs and a dependence on connectivity.</p>
+                    <p>Thankfully, the software architecture had been designed for more than one deployment target from the beginning. We used containers and separated services so we could update components without rebuilding a fixed appliance, and so the system could move between dedicated hardware and cloud infrastructure. What had looked like extra flexibility at the start became useful precisely when the hardware plan stopped working.</p>
+
+                    <h2>The Week 11 Surprise: Local on a Phone</h2>
+                    <p>By the end of the week, I found a path that was better than either terminal plan: VITA might run completely locally on the phone if we could keep the full app below 2GB. That was the important constraint, not a claim that we had already shipped or fully validated the phone build. If the complete experience could fit, we could remove both the dedicated device and the recurring cloud requirement without abandoning local processing.</p>
+
+                    <figure style="margin: 2rem 0; text-align: center;">
+                        <img src="../assets/images/smartphone_mockup.png" alt="Concept illustration of a nutrition-tracking voice assistant running on a phone" style="display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; border: 1px solid var(--border); border-radius: var(--radius-md);">
+                        <figcaption style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.65rem;">Concept illustration of the phone direction, not a screenshot of the finished VITA app.</figcaption>
+                    </figure>
+
+                    <figure style="margin: 2rem 0; text-align: center;">
+                        <svg viewBox="0 0 820 300" role="img" aria-labelledby="path-title path-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                            <title id="path-title">VITA's product architecture options at the end of Week 11</title>
+                            <desc id="path-desc">The product path moved from a costly high-memory dedicated device, to a Raspberry Pi cloud terminal, to a phone cloud app, and then to a fully local phone app under a 2GB total-app target.</desc>
+                            <text x="32" y="40" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Four architectures, one changing constraint</text>
+                            <rect x="28" y="76" width="174" height="164" rx="10" fill="#16201d" stroke="#ef4444" stroke-opacity="0.65"/>
+                            <text x="44" y="105" fill="#fca5a5" font-family="sans-serif" font-size="12" font-weight="700">1 · DEDICATED DEVICE</text>
+                            <text x="44" y="139" fill="#f3f4f6" font-family="sans-serif" font-size="14">Local models</text>
+                            <text x="44" y="162" fill="#d1d5db" font-family="sans-serif" font-size="12">High-RAM board</text>
+                            <text x="44" y="195" fill="#fca5a5" font-family="sans-serif" font-size="12">Cost + supply risk</text>
+                            <path d="M205 158h20m-7-7 7 7-7 7" fill="none" stroke="#9ca3af" stroke-width="2"/>
+                            <rect x="230" y="76" width="174" height="164" rx="10" fill="#16201d" stroke="#f59e0b" stroke-opacity="0.7"/>
+                            <text x="246" y="105" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">2 · PI + CLOUD</text>
+                            <text x="246" y="139" fill="#f3f4f6" font-family="sans-serif" font-size="14">Pi is a terminal</text>
+                            <text x="246" y="162" fill="#d1d5db" font-family="sans-serif" font-size="12">Cloud does the work</text>
+                            <text x="246" y="195" fill="#fcd34d" font-family="sans-serif" font-size="12">Box + server costs</text>
+                            <path d="M407 158h20m-7-7 7 7-7 7" fill="none" stroke="#9ca3af" stroke-width="2"/>
+                            <rect x="432" y="76" width="174" height="164" rx="10" fill="#16201d" stroke="#06b6d4" stroke-opacity="0.7"/>
+                            <text x="448" y="105" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">3 · PHONE + CLOUD</text>
+                            <text x="448" y="139" fill="#f3f4f6" font-family="sans-serif" font-size="14">No extra device</text>
+                            <text x="448" y="162" fill="#d1d5db" font-family="sans-serif" font-size="12">Phone is the terminal</text>
+                            <text x="448" y="195" fill="#67e8f9" font-family="sans-serif" font-size="12">Server costs remain</text>
+                            <path d="M609 158h20m-7-7 7 7-7 7" fill="none" stroke="#9ca3af" stroke-width="2"/>
+                            <rect x="634" y="76" width="158" height="164" rx="10" fill="#16201d" stroke="#34d399" stroke-width="2"/>
+                            <text x="650" y="105" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">4 · PHONE, LOCAL</text>
+                            <text x="650" y="139" fill="#f3f4f6" font-family="sans-serif" font-size="14">Full pipeline on-device</text>
+                            <text x="650" y="162" fill="#d1d5db" font-family="sans-serif" font-size="12">No dedicated terminal</text>
+                            <text x="650" y="195" fill="#6ee7b7" font-family="sans-serif" font-size="12">Under 2GB target</text>
+                            <text x="32" y="274" fill="#9ca3af" font-family="sans-serif" font-size="12">The final option was a discovery at week's end, not yet a completed implementation. Week 12 would test the phone architecture.</text>
+                        </svg>
+                        <figcaption style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.65rem;">The path from a memory-heavy kitchen device to a phone-first, fully local product.</figcaption>
+                    </figure>
+
+                    <p>Week 12 would be about testing that possibility: how to run speech, intent classification, the knowledge base, and the rest of the app on phone hardware while respecting the 2GB limit. For the first time, moving away from custom hardware did not mean giving up on a fully local VITA.</p>
+
+                    <h2>Sources Available by March 16, 2026</h2>
+                    <ul>
+                        <li><a href="https://www.reuters.com/world/china/chinas-exports-imports-beat-expectations-april-2025-05-09/" target="_blank" rel="noopener noreferrer">Reuters, May 9, 2025</a>: reporting on export front-loading ahead of tariff changes.</li>
+                        <li><a href="https://investors.micron.com/news/press-release/2025/Micron-Announces-Exit-from-Crucial-Consumer-Business-12-03-2025/default.aspx" target="_blank" rel="noopener noreferrer">Micron, Dec. 3, 2025</a>: announcement that it would exit the Crucial consumer business and prioritize larger strategic customers.</li>
+                        <li><a href="https://www.trendforce.com/presscenter/news/20260105-12860.html" target="_blank" rel="noopener noreferrer">TrendForce, Jan. 5, 2026</a>: initial Q1 conventional DRAM contract-price forecast of +55–60% quarter over quarter.</li>
+                        <li><a href="https://www.trendforce.com/presscenter/news/20260202-12911.html" target="_blank" rel="noopener noreferrer">TrendForce, Feb. 2, 2026</a>: revised Q1 forecast of +90–95% quarter over quarter.</li>
+                    </ul>
         
                     </div>
                 </article>

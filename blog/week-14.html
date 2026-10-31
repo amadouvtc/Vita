@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Why Have a Device at All? The Pivotal Question | VITA Blog</title>
-    <meta name="description" content="A fundamental shift in perspective. If we want privacy, offline capability, and low cost, the solution isn't on a shelf—it's already in the user's pocket.">
+    <title>Week 14: Establishing the WebGUI Foundation | VITA Blog</title>
+    <meta name="description" content="The first step after our Streamlit architecture plan: establish the WebGUI package structure, centralize configuration, and define typed state models without changing the working monolith's behavior.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,21 +363,128 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Product Strategy</span>
+                        <span class="article-category">Software Architecture</span>
                         <span class="article-date">April 6, 2026</span>
                     </div>
-                    <h1>Week 14: Why Have a Device at All? The Pivotal Question</h1>
+                    <h1>Week 14: Establishing the WebGUI Foundation</h1>
                     <div class="article-body">
                         
-            <p>This week we asked ourselves a radical question: Why are we building hardware at all? The average user already owns a smartphone that contains a processor far more powerful than a Raspberry Pi or an Orange Pi. Modern phone chips (such as Apple's A-series and Qualcomm's Snapdragon 8-series) feature dedicated neural engines that can run AI models at blazing speeds.</p>
-            
-            <div style="margin: 2rem 0; text-align: center;">
-                <img src="../assets/images/smartphone_mockup.png" alt="VITA Mobile Dashboard App" style="max-width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: 0 10px 30px var(--shadow);">
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The redesigned VITA mobile app prototype, running 100% offline speech recognition, intent mapping, and local calorie tracking directly on-device.</p>
-            </div>
+            <p>In Week 13, we stopped adding features to the Streamlit monolith long enough to decide how the WebGUI should grow. This week we started with the foundation: create a package structure, move configuration into one place, and define the state and data contracts the later pieces could share.</p>
+            <p>This was not the week we split the running interface into separate layers. The monolith remained the working user interface, and we deliberately avoided changing its behavior while laying out the future homes for transport, workflows, reusable UI, and page-specific interaction. We wanted the next refactoring steps to be incremental, testable, and reversible.</p>
 
-            <p>By shifting from a physical kitchen device to a mobile app, we eliminate all hardware manufacturing risks, FCC certifications, shipping logistics, and overhead costs. We can pass these savings directly to the user.</p>
-            <p>More importantly, it fits into the user's life better. People don't just eat in their kitchens; they eat at restaurants, offices, and while traveling. A mobile app goes with them everywhere. We decided to abandon the kitchen device and build VITA as a local-first, offline-first mobile application.</p>
+            <h2>Start with the Shape of the Repository</h2>
+            <p>Before moving code, we created the package scaffold. The directories made our intended boundaries visible, but at this point most of them were only package initializers. API clients, application services, components, and page controllers would come in later steps. Creating an empty folder was not the same as having completed that layer.</p>
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>webgui/
+  app.py                 # existing Streamlit monolith, still running the UI
+  config.py              # shared environment and runtime settings
+  models/
+    state.py             # workflow and session-state contracts
+    api.py               # transport payload models (expanded later)
+    ui.py                # presentation action/state models
+  api/                   # package scaffold for future HTTP clients
+  services/              # package scaffold for future workflows
+  components/            # package scaffold for reusable rendering
+  pages/                 # package scaffold for page controllers</code></pre>
+            <p>The important distinction was that we were preparing those boundaries, not pretending the monolith had already disappeared. Keeping the original app in place gave us a working reference while each later change could be compared against the same end-to-end behavior.</p>
+
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 820 330" role="img" aria-labelledby="foundation-title foundation-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="foundation-title">Week 14 WebGUI foundation</title>
+                    <desc id="foundation-desc">The existing Streamlit app remains the runtime monolith. Around it, package folders for models, API, services, components, and pages are created as future homes. Centralized configuration and typed state contracts are the first implemented foundation.</desc>
+                    <defs><marker id="foundation-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Keep the working app; prepare the places it will grow into</text>
+                    <rect x="30" y="74" width="230" height="104" rx="9" fill="#17201d" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="145" y="103" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13" font-weight="700">RUNTIME, UNCHANGED</text>
+                    <text x="145" y="130" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="15" font-weight="700">Streamlit app.py</text>
+                    <text x="145" y="153" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">monolithic UI + workflow glue</text>
+                    <path d="M264 126 H306" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#foundation-arrow)"/>
+                    <rect x="315" y="74" width="215" height="104" rx="9" fill="#17201d" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="422" y="103" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">FOUNDATION ADDED</text>
+                    <text x="422" y="130" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="14" font-weight="700">config.py + models/</text>
+                    <text x="422" y="153" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">settings + typed contracts</text>
+                    <path d="M534 126 H576" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#foundation-arrow)"/>
+                    <rect x="585" y="74" width="205" height="104" rx="9" fill="#111816" stroke="#6b7280" stroke-dasharray="6 4"/>
+                    <text x="687" y="103" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="13" font-weight="700">PREPARED, NOT BUILT</text>
+                    <text x="687" y="130" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13">api · services</text>
+                    <text x="687" y="151" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13">components · pages</text>
+                    <rect x="30" y="216" width="760" height="72" rx="9" fill="#101715" stroke="rgba(255,255,255,0.14)"/>
+                    <text x="54" y="244" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Week 14 principle</text>
+                    <text x="54" y="267" fill="#d1d5db" font-family="sans-serif" font-size="12">Create stable names, settings, and state contracts first; preserve the working end-to-end GUI while behavior stays put.</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The package folders were scaffolding for upcoming work; only configuration and shared state definitions were extracted in this foundation step.</p>
+            </figure>
+
+            <h2>One Place for Configuration</h2>
+            <p>The monolith had accumulated service URLs, polling intervals, and timeouts alongside its interface logic. We moved those shared values into <code>webgui/config.py</code>. That gave the app one source of truth and made it possible to run the same Python code on a developer machine or inside Docker, where service names and hostnames differ.</p>
+            <p>For example, the configuration selected container DNS names when running in Docker and localhost URLs for host development:</p>
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>_IN_DOCKER = os.path.exists("/.dockerenv")
+
+STT_URL = os.environ.get(
+    "STT_URL",
+    "http://stt:8000" if _IN_DOCKER else "http://localhost:8000",
+)
+CORE_API_URL = os.environ.get(
+    "CORE_API_URL",
+    "http://core-api:9100" if _IN_DOCKER else "http://localhost:9100",
+)
+
+@dataclass(frozen=True)
+class Config:
+    stt_url: str = STT_URL
+    core_api_url: str = CORE_API_URL
+    orchestrate_timeout: float = ORCHESTRATE_TIMEOUT</code></pre>
+            <p>This also gave us a place to tune behavior with environment variables instead of editing the UI every time a container address or timeout changed.</p>
+
+            <h2>Define State Before Extracting Workflows</h2>
+            <p>The other foundation was a shared vocabulary for what the interface could be doing. Instead of letting each interaction invent its own state strings and return shapes, we defined lifecycle states and data containers for the active transcript, conversation history, backend health, and settings.</p>
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>class AppState(str, Enum):
+    IDLE = "idle"
+    RECORDING = "recording"
+    REVIEW = "review"
+    ORCHESTRATING = "orchestrating"
+    DISPLAY_RESULTS = "display_results"
+    ERROR = "error"
+
+@dataclass(frozen=True)
+class WorkflowResult(Generic[T]):
+    success: bool
+    next_state: AppState
+    payload: T | None = None
+    error: str | None = None</code></pre>
+            <p><code>WorkflowResult[T]</code> was a contract we defined in advance, not a service layer already in use. It gave the later workflow extraction a consistent way to report success, the next UI state, a typed payload, or an error. For this week, the work was to agree on those shapes before moving behavior out of the monolith.</p>
+
+            <h2>The First Container Run Found a Packaging Bug</h2>
+            <p>Creating a Python package changed how imports resolved. The app ran in its container with <code>/app</code> as the working directory, so an import written for the repository root could fail with <code>ModuleNotFoundError: No module named 'webgui'</code>. This was exactly the kind of boundary issue the foundation needed to expose early.</p>
+            <p>We fixed the container path and mount so the package could be imported in both host development and Docker. The WebGUI image set <code>PYTHONPATH=/app:/</code>, and Compose supplied <code>PYTHONPATH=/app</code> while mounting <code>./webgui:/app</code>. Then we brought the stack up and verified that the existing recording-to-orchestration flow still behaved the same. The foundation was useful only if it did not break the tool we had just built.</p>
+
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 820 210" role="img" aria-labelledby="roadmap-title roadmap-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="roadmap-title">WebGUI refactoring sequence from Week 12 through Week 19</title>
+                    <desc id="roadmap-desc">Week 12 built the monolithic Streamlit test console, Week 13 designed its architecture, Week 14 created shared models, configuration, and package scaffolding, and Weeks 15 through 19 would implement the planned boundaries incrementally.</desc>
+                    <defs><marker id="roadmap-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">A deliberate build-up, not a rewrite</text>
+                    <line x1="70" y1="104" x2="750" y2="104" stroke="#6b7280" stroke-width="2" marker-end="url(#roadmap-arrow)"/>
+                    <circle cx="105" cy="104" r="10" fill="#34d399"/>
+                    <circle cx="300" cy="104" r="10" fill="#06b6d4"/>
+                    <circle cx="495" cy="104" r="10" fill="#fbbf24"/>
+                    <circle cx="710" cy="104" r="10" fill="#6b7280"/>
+                    <text x="105" y="78" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">WEEK 12</text>
+                    <text x="300" y="78" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">WEEK 13</text>
+                    <text x="495" y="78" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">WEEK 14</text>
+                    <text x="710" y="78" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="12" font-weight="700">WEEKS 15–19</text>
+                    <text x="105" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">working monolith</text>
+                    <text x="105" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">test as a user</text>
+                    <text x="300" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">design the repo</text>
+                    <text x="300" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">choose boundaries</text>
+                    <text x="495" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">foundation</text>
+                    <text x="495" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">config + typed state</text>
+                    <text x="710" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">incremental extraction</text>
+                    <text x="710" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">one boundary at a time</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Week 14 made the first change behind the interface while keeping the end-to-end test path intact.</p>
+            </figure>
+
+            <p>The foundation itself was intentionally quiet: no new user feature, no change to how the assistant answered. We were making the next refactor possible. The following weeks would move the planned boundaries into real code one at a time.</p>
         
                     </div>
                 </article>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 37: Evidence-Bearing User Profiles | VITA Blog</title>
+    <meta name="description" content="How VITA binds profile access, consent, clinical evidence, encrypted governance records, retention and plan publication, with the implementation gaps the reports do not show.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#10b981; --primary-light:#34d399; --accent:#f59e0b; --background:#090d0c; --surface:#111816; --text-primary:#f3f4f6; --text-secondary:#9ca3af; --text-light:#6b7280; --border:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.4); --font-heading:'Poppins','Inter',-apple-system,sans-serif; --font-body:'Inter',-apple-system,sans-serif; --radius-md:12px; --radius-lg:20px; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:var(--font-body); background:var(--background); color:var(--text-primary); line-height:1.7; padding-top:6rem; }
+        h1,h2,h3 { font-family:var(--font-heading); color:#fff; font-weight:700; margin-bottom:1.2rem; }
+        h1 { font-size:2.5rem; line-height:1.2; } h2 { font-size:1.75rem; margin-top:2rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        p { margin-bottom:1.5rem; color:var(--text-secondary); }
+        .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
+        header { position:fixed; top:0; left:0; width:100%; background:rgba(9,13,12,.9); z-index:1000; padding:1.25rem 0; border-bottom:1px solid var(--border); }
+        .header-container { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-family:var(--font-heading); font-weight:700; font-size:1.6rem; color:var(--primary); text-decoration:none; }
+        .nav-links { display:flex; gap:2rem; align-items:center; } .nav-links a { color:var(--text-primary); text-decoration:none; font-weight:500; }
+        .nav-links a.active,.nav-links a:hover { color:var(--primary); } .nav-btn { padding:.6rem 1.25rem; background:var(--primary); color:#0c0f0e!important; border-radius:8px; font-weight:600; }
+        .mobile-nav-toggle { display:none; background:none; border:0; color:var(--text-primary); font-size:1.5rem; padding:.5rem; }
+        .layout-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:3rem; margin-top:2rem; } main { min-width:0; }
+        article,.sidebar-widget { background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow); }
+        article { padding:2.5rem; border-radius:var(--radius-lg); } .article-meta { display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem; }
+        .article-category { color:var(--primary); background:rgba(16,185,129,.1); padding:.25rem .75rem; border-radius:100px; font-size:.75rem; font-weight:600; text-transform:uppercase; }
+        .article-date { color:var(--text-light); font-size:.875rem; } .article-body { font-size:1.05rem; overflow-wrap:anywhere; }
+        .article-body code { background:rgba(255,255,255,.06); padding:.15rem .35rem; border-radius:4px; color:var(--accent); font-family:monospace; font-size:.92em; }
+        .back-link { display:inline-flex; color:var(--primary); text-decoration:none; font-weight:600; margin-bottom:1.5rem; }
+        .sidebar { display:flex; flex-direction:column; gap:2rem; } .sidebar-widget { padding:2rem; border-radius:var(--radius-md); }
+        .sidebar-widget h3 { font-size:1.15rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        .subscribe-form input,.subscribe-form button { width:100%; padding:.75rem; border-radius:6px; margin-bottom:.75rem; }
+        .subscribe-form input { background:#151b18; border:1px solid var(--border); color:#fff; } .subscribe-form button { background:var(--primary); border:0; font-weight:700; }
+        figure { margin:2rem 0; text-align:center; overflow-x:auto; } figure svg { display:block; width:100%; min-width:740px; height:auto; background:#0d1210; border:1px solid var(--border); border-radius:8px; }
+        figcaption { color:var(--text-light); font-size:.875rem; margin-top:.5rem; }
+        pre { overflow-x:auto; padding:1rem 1.2rem; background:#080b0a; border:1px solid var(--border); border-radius:8px; color:#d1fae5; font-size:.88rem; line-height:1.55; margin:1.5rem 0; }
+        pre code { color:inherit!important; background:none!important; padding:0!important; }
+        .evidence-table { width:100%; min-width:700px; border-collapse:collapse; text-align:left; font-size:.9rem; }
+        .evidence-table th,.evidence-table td { padding:.65rem; border-bottom:1px solid var(--border); vertical-align:top; } .evidence-table th { color:#fff; }
+        .table-scroll { overflow-x:auto; margin:1.5rem 0; }
+        .callout { padding:1rem 1.2rem; border-left:3px solid var(--accent); background:rgba(245,158,11,.08); border-radius:0 8px 8px 0; margin:1.5rem 0; color:var(--text-secondary); }
+        footer { background:#060807; padding:3rem 0; border-top:1px solid var(--border); margin-top:5rem; text-align:center; color:var(--text-light); } footer a { color:var(--text-secondary); text-decoration:none; margin:0 1rem; }
+        @media(max-width:900px) { .layout-grid { grid-template-columns:1fr; } body { padding-top:5rem; } }
+        @media(max-width:768px) { .mobile-nav-toggle { display:block; } .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#090d0cf5; flex-direction:column; justify-content:center; gap:2rem; padding:3rem; transition:right .3s ease; z-index:1050; } .nav-links.active { right:0; } .nav-links a { font-size:1.2rem; width:100%; text-align:center; } article { padding:1.5rem; } h1 { font-size:2rem; } }
+    </style>
+</head>
+<body>
+    <header><div class="container header-container"><a href="../index.html" class="logo">VITA</a><button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button><nav class="nav-links"><a href="../index.html">Home</a><a href="../blog.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../index.html#membership" class="nav-btn">Get the App</a></nav></div></header>
+    <div class="container"><div class="layout-grid"><main><a href="../blog.html" class="back-link">&larr; Back to Blog</a><article>
+        <div class="article-meta"><span class="article-category">User Governance</span><span class="article-date">September 16, 2026</span></div>
+        <h1>Week 37: Evidence-Bearing User Profiles</h1>
+        <div class="article-body">
+            <p>A personalized plan is only as trustworthy as the identity, consent, and evidence behind it. The September 13 user-governance report describes six gates; the current code shows how some of those gates are enforced, and also where the report describes a stronger posture than the live implementation.</p>
+            <p>VITA separates an authenticated account from a selected profile. It does not infer who is speaking from voice, camera, or proximity. A personalized operation needs an active session and explicit profile selection, and the profile context carries version numbers so a stale computation cannot publish after the user switches profiles or access changes.</p>
+
+            <h2>Six Checks Before a Profile-Driven Decision</h2>
+            <figure>
+                <svg viewBox="0 0 920 360" role="img" aria-labelledby="governance-title governance-desc">
+                    <title id="governance-title">VITA profile governance and plan publication flow</title>
+                    <desc id="governance-desc">A request authenticates an account and explicitly selects a profile, checks the wellness-versus-clinical boundary, resolves consent and retention context, validates citations, and uses encrypted governance storage. Before plan publication, session selection, profile authorization, and profile generation must still match.</desc>
+                    <defs><marker id="gov-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Identity and evidence are checked before a plan is committed</text>
+                    <rect x="28" y="68" width="155" height="65" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="105" y="96" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Account session</text><text x="105" y="117" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">authenticated + explicit profile</text>
+                    <path d="M187 100 H211" stroke="#9ca3af" marker-end="url(#gov-arrow)"/>
+                    <rect x="218" y="68" width="155" height="65" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="295" y="96" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Clinical boundary</text><text x="295" y="117" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">wellness or human review</text>
+                    <path d="M377 100 H401" stroke="#9ca3af" marker-end="url(#gov-arrow)"/>
+                    <rect x="408" y="68" width="155" height="65" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="485" y="96" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Consent + retention</text><text x="485" y="117" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">operation-specific policy</text>
+                    <path d="M567 100 H591" stroke="#9ca3af" marker-end="url(#gov-arrow)"/>
+                    <rect x="598" y="68" width="145" height="65" rx="8" fill="#17201d" stroke="#34d399"/><text x="670" y="96" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Citation gate</text><text x="670" y="117" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">approved + effective rules</text>
+                    <path d="M747 100 H771" stroke="#9ca3af" marker-end="url(#gov-arrow)"/>
+                    <rect x="778" y="68" width="112" height="65" rx="8" fill="#17201d" stroke="#34d399"/><text x="834" y="96" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Encrypted</text><text x="834" y="117" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">governance payload</text>
+                    <text x="28" y="184" fill="#fcd34d" font-family="sans-serif" font-size="11" font-weight="700">THREE-AUTHORITY FRESHNESS FENCE BEFORE PUBLICATION</text>
+                    <rect x="28" y="203" width="250" height="76" rx="8" fill="#101715" stroke="#06b6d4"/><text x="153" y="233" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="11" font-weight="700">1 · SessionStore</text><text x="153" y="255" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">selection version still matches</text>
+                    <rect x="335" y="203" width="250" height="76" rx="8" fill="#101715" stroke="#06b6d4"/><text x="460" y="233" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="11" font-weight="700">2 · ProfileAuthorizer</text><text x="460" y="255" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">authorization active, version unchanged</text>
+                    <rect x="642" y="203" width="248" height="76" rx="8" fill="#101715" stroke="#06b6d4"/><text x="766" y="233" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="11" font-weight="700">3 · SQLite generation fence</text><text x="766" y="255" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">BEGIN IMMEDIATE, expected generation</text>
+                    <path d="M153 284 V314 H460 M460 284 V314 M766 284 V314 H460" fill="none" stroke="#9ca3af" marker-end="url(#gov-arrow)"/>
+                    <rect x="330" y="316" width="260" height="30" rx="15" fill="#34d399"/><text x="460" y="336" text-anchor="middle" fill="#04110c" font-family="sans-serif" font-size="11" font-weight="700">Commit decision provenance + plan atomically</text>
+                </svg>
+                <figcaption>Any stale session selection, revoked authorization, or changed profile generation discards the candidate plan.</figcaption>
+            </figure>
+
+            <h2>Access Is Account-Scoped, Then Profile-Scoped</h2>
+            <p><code>AuthenticatedSession</code> identifies the account. <code>SQLiteSessionStore</code> tracks which profile that session selected and increments a selection version when the profile changes. <code>ProfileAuthorizer</code> checks the account/profile pair and keeps a monotonic authorization version across grant and revoke operations. A globally allocated <code>profile_id</code> is recorded permanently so it cannot be reused for a different audit subject.</p>
+            <p>Before a plan is durable, <code>ProfileGovernanceService.publish_plan()</code> checks the current session selection and authorization versions. The repository then opens a <code>BEGIN IMMEDIATE</code> transaction and verifies the profile generation has not changed. If any freshness check fails, the result is stale and the plan is not published.</p>
+
+            <h2>Consent, Retention, and Clinical Evidence</h2>
+            <p><code>PrivacyPolicyService</code> resolves processing context by operation. For example, meal-plan generation requires active <code>BASE_NUTRITION</code> consent under the code's configured policy; decision provenance gets a configured retention expiry, while active incident holds block the sweeper from purging covered records. These are implemented policy mechanisms, not a substitute for legal review or a claim that every jurisdictional obligation is satisfied.</p>
+            <p><code>CitationRegistry</code> rejects an active clinical rule unless its YAML citation is approved and within its effective dates. The governance report lists six citation files, but the code's <code>ACTIVE_CLINICAL_RULE_IDS</code> currently contains five rule IDs; the pregnancy energy citation is covered by a test as pending review, not as an active approved rule. That difference matters: a citation file existing is not the same as a rule being authorized for use.</p>
+            <p>The clinical boundary is equally important. General wellness planning can proceed under the configured capability policy; a condition needing therapeutic dietary management returns <code>HUMAN_REVIEW_REQUIRED</code>. The document-verification module has a staged parse, authenticity, subject-match, and verification state machine, but it should not be described as a complete external clinician-credential registry unless that integration is separately evidenced.</p>
+
+            <h2>What Is Actually Encrypted</h2>
+            <p>The governance repository stores its canonical <code>profiles.profile_payload</code> as an AES-GCM envelope. <code>EnvelopeCipher</code> uses a random 12-byte nonce, AES-256-GCM authentication, and canonical JSON associated data (AAD). Operational profile payloads and audit-retention envelopes use separate key domains; the profile AAD binds <code>profile_id</code> and <code>audit_subject_id</code>. The code offers OS-keyring and TPM key providers, and refuses to use its deterministic development provider when <code>VITA_ENV=production</code>.</p>
+            <pre><code>nonce = os.urandom(12)
+associated = canonical_json(dict(aad)).encode("utf-8")
+ciphertext = AESGCM(key).encrypt(
+    nonce, plaintext.encode("utf-8"), associated
+)</code></pre>
+            <div class="callout"><strong>Implementation caveat:</strong> The repository also retains a separate onboarding <code>UserProfileRepository</code> with ordinary SQLite columns for name, email, and biometrics. The governance payload path is encrypted, but the current code does not justify a blanket statement that all profile data is encrypted at rest. The report's per-profile HKDF description is also not present in the inspected crypto implementation; key material comes from a versioned <code>KeyProvider</code>, with domain separation and AAD binding.</div>
+
+            <p>That is the useful security story: profile identity is explicit, consent and evidence have machine-readable lifecycles, stale decisions are rejected, and encrypted governance records have authenticated context. The same story must name the unencrypted legacy path and the unimplemented HKDF claim instead of letting the architecture report speak for every persistence route.</p>
+        </div>
+    </article></main>
+    <aside class="sidebar"><div class="sidebar-widget"><h3>Follow Our Journey</h3><p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p><form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form></div><div class="sidebar-widget"><h3>VITA App</h3><p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p><a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a></div></aside></div></div>
+    <footer><div class="container"><p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p><p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p></div></footer>
+    <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
+</body>
+</html>

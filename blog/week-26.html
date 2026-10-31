@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ready for Closed Beta: Local AI in Your Pocket | VITA Blog</title>
-    <meta name="description" content="VITA reaches feature parity! Details on our on-device JEPA training, wearable integration, and grocery delivery monetization models.">
+    <title>Week 26: Integrating Multi-Intent Routing and Passing Phase 3 Gates | VITA Blog</title>
+    <meta name="description" content="We integrated multi-intent detection, span decomposition, coreference, atomic classification, and safe clause dispositions, then verified the Phase 3 quality gates and failure cases.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,57 +363,90 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Product Strategy</span>
+                        <span class="article-category">Machine Learning & System Safety</span>
                         <span class="article-date">June 29, 2026</span>
                     </div>
-                    <h1>Week 26: Ready for Closed Beta: Local AI in Your Pocket</h1>
+                    <h1>Week 26: Integrating Multi-Intent Routing and Passing Phase 3 Gates</h1>
                     <div class="article-body">
                         
-            <p>This is it. Six months after bootstrapping VITA on a Raspberry Pi 4, we have compiled our first release-candidate APK. We are opening our closed beta registration today, and we'd like to share our future product roadmap and monetization strategies.</p>
-            <p>Our goal is to remove all cognitive and mental load from nutrition and fitness tracking. VITA is a **communicative voice assistant**. You speak to it naturally, and it handles the rest. In the future, you won't even need to open the app—you can speak to your **wearables** at the gym to log workouts and activities hands-free.</p>
-            <p>We have also laid out two key innovations for scaling and monetization:</p>
-            
-            <div style="margin: 2rem 0; text-align: center;">
-                <svg viewBox="0 0 650 250" width="100%" height="auto" style="background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 10px 30px var(--shadow);">
-                    <!-- Title -->
-                    <text x="325" y="30" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="15" text-anchor="middle">On-Device JEPA Training & Monthly Cloud Sync</text>
+            <p>Week 25 brought the detector and boundary work together under separate quality gates. This week we connected the stages into one end-to-end Phase 3 path: leave ordinary single-intent requests on the frozen v2.1.0 fast path; for a genuine compound utterance, preserve the spans, resolve entities and pronouns, classify each atomic request, and decide explicitly what can safely be dispatched.</p>
+            <p>The point of integration was not just to return several labels. The downstream orchestrator needs request instances: what the person asked, where each request appeared, which food belongs to it, and whether it is safe to execute. A phrase like <em>“What is the protein in salmon, and what is its carbon footprint?”</em> has two requests. <em>“Compare protein in salmon and tuna”</em> has one request over two entities. The system must not confuse those shapes.</p>
 
-                    <!-- Node 1: Mobile Device (Local JEPA Training) -->
-                    <rect x="50" y="70" width="160" height="120" rx="8" fill="#16201d" stroke="var(--primary)" stroke-width="1.5"/>
-                    <text x="130" y="95" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">User Smart Phone</text>
-                    <rect x="65" y="115" width="130" height="25" rx="4" fill="rgba(16, 185, 129, 0.15)" stroke="var(--primary)" stroke-width="1"/>
-                    <text x="130" y="131" fill="var(--primary)" font-family="monospace" font-size="10" text-anchor="middle">Local JEPA Training</text>
-                    <rect x="65" y="148" width="130" height="25" rx="4" fill="rgba(16, 185, 129, 0.05)" stroke="var(--border)" stroke-width="1"/>
-                    <text x="130" y="164" fill="var(--text-secondary)" font-family="monospace" font-size="9" text-anchor="middle">Private SQLite Data</text>
+            <h2>One Pipeline, Two Routes</h2>
+            <p>The detector chooses the route. Below the calibrated threshold, the existing single-intent model receives the full query unchanged. Above it, the decomposition path finds communicative spans, resolves anaphora where there is a clear antecedent, and runs the same atomic classifier over each canonicalized span. The frozen atomic model remains the classifier for each request; Phase 3 adds the routing and binding around it.</p>
 
-                    <!-- Up Arrow (Aggregated Weights Upload) -->
-                    <path d="M 230,110 L 400,110" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="4,4" fill="none"/>
-                    <polygon points="400,110 390,105 390,115" fill="var(--accent)"/>
-                    <text x="315" y="100" fill="var(--accent)" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">1. Anonymous Weights Sync</text>
-
-                    <!-- Down Arrow (Consolidated Model Update) -->
-                    <path d="M 400,140 L 230,140" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
-                    <polygon points="230,140 240,145 240,135" fill="#3b82f6"/>
-                    <text x="315" y="160" fill="#60a5fa" font-family="sans-serif" font-size="10" font-weight="bold" text-anchor="middle">2. Consolidated Model Update</text>
-
-                    <!-- Node 2: Secure Cloud Server (Global Aggregation) -->
-                    <rect x="420" y="70" width="180" height="120" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-                    <text x="510" y="95" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">VITA Secure Cloud</text>
-                    <rect x="435" y="115" width="150" height="58" rx="4" fill="rgba(59, 130, 246, 0.15)" stroke="#3b82f6" stroke-width="1"/>
-                    <text x="510" y="132" fill="#93c5fd" font-family="monospace" font-size="10" text-anchor="middle">Secure Aggregation</text>
-                    <text x="510" y="148" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">Zero User Logging</text>
-                    <text x="510" y="160" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">(Diff-Privacy Applied)</text>
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 940 465" role="img" aria-labelledby="pipeline-title pipeline-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="pipeline-title">Integrated Phase 3 multi-intent routing pipeline</title>
+                    <desc id="pipeline-desc">A detector keeps single requests on the frozen atomic fast path. Multi-intent queries are segmented into exact spans, resolved for coreference and entities, classified independently, merged by canonical entity IDs, then partitioned into dispatched, unsupported, and blocked clauses.</desc>
+                    <defs><marker id="phase3-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Integrate without replacing the trusted single-intent model</text>
+                    <rect x="30" y="86" width="150" height="62" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="105" y="111" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Utterance</text>
+                    <text x="105" y="130" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">repaired text</text>
+                    <path d="M183 117 H220" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <polygon points="265,75 310,117 265,159 220,117" fill="#111816" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="265" y="113" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Detector</text>
+                    <text x="265" y="130" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="9">multi?</text>
+                    <path d="M310 96 H356" stroke="#34d399" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <text x="332" y="85" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="9">no</text>
+                    <rect x="363" y="65" width="205" height="62" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="465" y="90" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Frozen v2.1.0 atomic path</text>
+                    <text x="465" y="109" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">single-intent non-regression</text>
+                    <path d="M310 139 V218 H356" fill="none" stroke="#06b6d4" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <text x="332" y="173" fill="#67e8f9" font-family="sans-serif" font-size="9">yes</text>
+                    <rect x="363" y="188" width="170" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/>
+                    <text x="448" y="213" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Span segmentation</text>
+                    <text x="448" y="232" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">exact char offsets</text>
+                    <path d="M538 218 H574" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <rect x="581" y="188" width="160" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="661" y="213" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Resolve + classify</text>
+                    <text x="661" y="232" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">coref · entity · intent</text>
+                    <path d="M746 218 H780" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <rect x="787" y="188" width="125" height="60" rx="8" fill="#17201d" stroke="#fbbf24"/>
+                    <text x="849" y="213" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Canonical merge</text>
+                    <text x="849" y="232" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">intent + entity IDs</text>
+                    <path d="M849 251 V293" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <rect x="522" y="301" width="390" height="83" rx="8" fill="#101715" stroke="rgba(255,255,255,0.2)"/>
+                    <text x="717" y="325" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Every communicative act gets one disposition</text>
+                    <rect x="544" y="342" width="105" height="25" rx="5" fill="#064e3b"/><text x="596" y="359" text-anchor="middle" fill="#d1fae5" font-family="sans-serif" font-size="10">DISPATCHED</text>
+                    <rect x="665" y="342" width="105" height="25" rx="5" fill="#78350f"/><text x="717" y="359" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="10">UNSUPPORTED</text>
+                    <rect x="786" y="342" width="105" height="25" rx="5" fill="#7f1d1d"/><text x="838" y="359" text-anchor="middle" fill="#fee2e2" font-family="sans-serif" font-size="10">BLOCKED</text>
+                    <rect x="30" y="301" width="445" height="83" rx="8" fill="#101715" stroke="rgba(255,255,255,0.2)"/>
+                    <text x="52" y="326" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Core safety rules</text>
+                    <text x="52" y="347" fill="#9ca3af" font-family="sans-serif" font-size="10">K &gt; 3 → fail closed · unresolved pronoun → block</text>
+                    <text x="52" y="366" fill="#9ca3af" font-family="sans-serif" font-size="10">unsupported spans preserved · no silent drops or invented clauses</text>
+                    <text x="30" y="426" fill="#9ca3af" font-family="sans-serif" font-size="10">An entity comparison can remain one request; independent clauses become separate ranked IntentInstances.</text>
                 </svg>
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The privacy-preserving federated learning lifecycle: VITA trains a local JEPA model on-device and aggregates anonymous weights monthly to refine predictions without compromising data ownership.</p>
-            </div>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The integration preserves the old fast path and adds explicit safety dispositions to the compound path.</p>
+            </figure>
 
-            <ul>
-                <li>**Local JEPA Training:** We will train a Joint Embedding Predictive Architecture (JEPA) model directly on users' phones. Each month, the app will upload aggregated, anonymous weights to our cloud to improve the global predictive model, maintaining total data sovereignty.</li>
-                <li>**Monetization via Partnerships:** To keep the core app fee at a low $5 one-time purchase, we will recommend supplements from trusted partners based on your micronutrient gaps. We will also partner with local grocery stores to automate weekly deliveries based on your meal schedules, taking a transaction cut.</li>
-            </ul>
-            </p>
-            <p>A core element of our strategy is our commitment to a **sovereign European AI stack**. By running the French CamemBERT intent classifier, the French national CIQUAL database, and Mistral LLMs locally on your device, we are building a tech stack that is decoupled from foreign competitors and cloud monopolies. This local-first structure ensures absolute compliance with GDPR and European privacy regulations. By keeping VITA fully aligned with European digital sovereignty rules, the project is exceptionally well-positioned to secure EU research grants and public funding to fuel our growth in the market.</p>
-            <p>Thank you for building in public with us. The future of health technology is local-first, and it starts today.</p>
+            <h2>Request Instances, Not Just Labels</h2>
+            <p>Each supported request became an <code>IntentInstance</code> with a rank, verbatim clause span, category, sub-intent, entity mentions, canonical food IDs, confidence, coreference status, and a dispatch flag. That structure preserves more than a multi-hot vector can: it records which text caused each classification and whether that request can safely execute.</p>
+            <p>The pipeline also distinguished three outcomes. Supported and unambiguous spans could be dispatched. Out-of-domain spans were preserved as unsupported. Ambiguous or unsafe spans were retained as blocked, with <code>dispatch=false</code>. The conservation rule was:</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.02rem;">detected acts = dispatched + unsupported + blocked</p>
+            <p>If there were more than three acts, the request failed closed as excessive complexity. If “it” had no clear food antecedent—or more than one possible antecedent—the system did not guess. When duplicate spans resolved to the same intent and canonical entity, merging happened only after entity resolution.</p>
+
+            <h2>Phase 3 Quality Gates</h2>
+            <p>The Phase 3.6 closeout report, dated September 2, 2026, records all twelve factorized gates passing. These numbers are later certification evidence for the June Week 26 journal entry, not measurements we had on June 29.</p>
+            <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem;">
+                <thead><tr style="border-bottom: 1px solid var(--border); text-align: left;"><th style="padding: 0.55rem; color: #fff;">Gate</th><th style="padding: 0.55rem; color: #fff;">What it protects</th><th style="padding: 0.55rem; color: #fff;">Reported result</th></tr></thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.55rem; color: var(--primary-light);">A–C</td><td style="padding: 0.55rem; color: var(--text-secondary);">Single-intent preservation, multi-intent recall, conjunction rejection</td><td style="padding: 0.55rem; color: var(--text-secondary);">0/303 FP · 300/300 recall · 0/100 FP</td></tr>
+                    <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.55rem; color: var(--primary-light);">D–E</td><td style="padding: 0.55rem; color: var(--text-secondary);">Intent-instance and span-boundary quality</td><td style="padding: 0.55rem; color: var(--text-secondary);">100% instance F1 · 100% P/R/F1 · IoU 1.000</td></tr>
+                    <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.55rem; color: var(--primary-light);">F–H</td><td style="padding: 0.55rem; color: var(--text-secondary);">Atomic model preservation, unsupported clauses, duplicate dispatch</td><td style="padding: 0.55rem; color: var(--text-secondary);">hashes unchanged · 50/50 none kept · 0 duplicates</td></tr>
+                    <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.55rem; color: var(--primary-light);">I–K</td><td style="padding: 0.55rem; color: var(--text-secondary);">Latency, coreference safety, verbatim offsets</td><td style="padding: 0.55rem; color: var(--text-secondary);">p95 0.15 ms · 0% guessing · 686/686 offsets</td></tr>
+                    <tr><td style="padding: 0.55rem; color: var(--primary-light);">L</td><td style="padding: 0.55rem; color: var(--text-secondary);">Dispatch-plan equivalence</td><td style="padding: 0.55rem; color: var(--text-secondary);">250/250 supported gold queries matched</td></tr>
+                </tbody>
+            </table>
+
+            <h2>Failure Injection, Not Just Happy Paths</h2>
+            <p>We deliberately tested the uncomfortable cases. A four-request utterance exceeded the supported complexity limit and dispatched nothing. “Compare salmon and tuna. Does it have gluten?” had two possible antecedents, so the gluten clause was blocked rather than guessed. “Does it have gluten?” with no prior food was also marked unresolved. Out-of-domain clauses such as weather questions were preserved as unsupported instead of disappearing from the response.</p>
+            <p>These are not edge-case decorations. In a voice system, a plausible but guessed entity can send the wrong database query. The integration contract required the pipeline to preserve what it knew, preserve what it did not know, and refuse unsafe execution.</p>
+
+            <h2>Implementation Evidence Needs One Caveat</h2>
+            <p>The September report describes the span component as learned, but the currently checked-in <code>span_segmenter.py</code> uses explicit boundary patterns, and the detector implementation uses cue rules. The evaluation harness imports those checked-in implementations; I did not find trained detector/segmenter weight artifacts or a corresponding trainer in this source tree. The reported Phase 3 metrics therefore document gate performance for the implementation under test, but do not by themselves prove a learned sequence model was shipped.</p>
+            <p>A second timeline caveat belongs in the next story: Phase 3.6 certified the modular Candidate A path, while the later September Candidate B audit rejected that flat multi-label candidate on several production-safety gates. Week 26 closes the integration and safety-gate story; the candidate comparison and final release decision need their own post.</p>
         
                     </div>
                 </article>

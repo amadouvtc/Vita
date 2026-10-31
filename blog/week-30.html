@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 30: Dual-Gold Evaluation & Calibrated Temperature Scaling | VITA Blog</title>
-    <meta name="description" content="Applying temperature scaling head baking to lower ECE calibration error below 0.05 and packaging atomic ONNX release bundles.">
+    <title>Week 30: End-to-End Acceptance and the Classifier's Final Release | VITA Blog</title>
+    <meta name="description" content="The dual-gold and full-stack acceptance gates, final RC1.1 certification, the rejected v3.0.0 candidate, and the remaining physical-device validation boundary.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,6 +160,10 @@
             grid-template-columns: 1fr 320px;
             gap: 3rem;
             margin-top: 2rem;
+        }
+
+        main {
+            min-width: 0;
         }
         
         /* Article Area */
@@ -363,44 +367,70 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Model Calibration</span>
+                        <span class="article-category">Release Acceptance</span>
                         <span class="article-date">July 27, 2026</span>
                     </div>
-                    <h1>Week 30: Week 30: Dual-Gold Evaluation & Calibrated Temperature Scaling</h1>
+                    <h1>Week 30: End-to-End Acceptance and the Classifier's Final Release</h1>
                     <div class="article-body">
                         
-            <p>This week we executed Stage 8 (Dual-Gold Evaluation) and Stage 9 (Production Release Packaging). A high-accuracy model is dangerous in production if its confidence probabilities are poorly calibrated. Over-confident predictions lead to erroneous database queries and false triggers.</p>
+            <p>This entry keeps the July 27 weekly chronology, but the acceptance evidence arrived later: Stages 8 and 9 were reported complete on August 14, the capstone sign-off is dated August 18, and the final RC1.1 certification decision is timestamped September 5. We need to separate an engineering milestone from the release decision, and to separate the rejected v3.0.0 model from the later RC1.1 candidate.</p>
 
-            <p>We implemented a **Split-Disjoint Temperature Scaling** pipeline. Using a calibration dataset split, we optimized temperature scaling factors ($T_{global}$ and $T_{sub}$) to minimize Expected Calibration Error (ECE). Once optimal temperatures were found, we baked the temperature factors directly into the final classification layer weights and biases ($W_{baked} = W / T$), ensuring zero computational overhead during runtime inference.</p>
+            <h2>Acceptance Was More Than a Score</h2>
+            <p>Stage 8 established immutable Seed Gold and Entity Expansion Gold benchmarks, checksum-verified and kept out of training. The seed suite is a strict regression canary; the 120-sample expansion suite combines 100 balanced core examples with 20 contrastive boundary cases. Its gates require strong macro F1 across global and sub-intents and correct decisions on the boundary pairs. A separate non-regression check prevents a new candidate from falling below the active production model.</p>
+            <p>Stage 7 also made calibration reproducible: temperature fitting and threshold selection use disjoint 685-sample calibration halves. Temperatures are baked into the affine classifier heads, so the exported ONNX graph preserves calibrated probabilities without adding a runtime scaling step. The Stage 7 report measured maximum PyTorch/ONNX probability difference at 1e-7 and passed the macro ECE and parity gates. Those are model-quality checks, not substitutes for safety or end-to-end acceptance.</p>
 
-            <div style="margin: 2rem 0; text-align: center;">
-                <svg viewBox="0 0 650 180" width="100%" height="auto" style="background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 10px 30px var(--shadow);">
-                    <text x="325" y="30" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="15" text-anchor="middle">Atomic ONNX Release Bundle Structure (Stage 9)</text>
-                    
-                    <rect x="30" y="60" width="110" height="90" rx="6" fill="#16201d" stroke="var(--primary)" stroke-width="1"/>
-                    <text x="85" y="95" fill="var(--primary)" font-weight="bold" font-family="monospace" font-size="11" text-anchor="middle">model.onnx</text>
-                    <text x="85" y="120" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">Quantized Graph</text>
-
-                    <rect x="150" y="60" width="110" height="90" rx="6" fill="#16201d" stroke="var(--primary)" stroke-width="1"/>
-                    <text x="205" y="95" fill="var(--primary)" font-weight="bold" font-family="monospace" font-size="11" text-anchor="middle">labels.json</text>
-                    <text x="205" y="120" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">Thresholds Map</text>
-
-                    <rect x="270" y="60" width="110" height="90" rx="6" fill="#16201d" stroke="var(--primary)" stroke-width="1"/>
-                    <text x="325" y="95" fill="var(--primary)" font-weight="bold" font-family="monospace" font-size="11" text-anchor="middle">tokenizer.json</text>
-                    <text x="325" y="120" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">WordPiece Vocab</text>
-
-                    <rect x="390" y="60" width="110" height="90" rx="6" fill="#16201d" stroke="var(--primary)" stroke-width="1"/>
-                    <text x="445" y="95" fill="var(--primary)" font-weight="bold" font-family="monospace" font-size="11" text-anchor="middle">baseline.json</text>
-                    <text x="445" y="120" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">PSI Drift Ref</text>
-
-                    <rect x="510" y="60" width="110" height="90" rx="6" fill="#16201d" stroke="var(--primary)" stroke-width="1"/>
-                    <text x="565" y="95" fill="var(--primary)" font-weight="bold" font-family="monospace" font-size="11" text-anchor="middle">manifest.json</text>
-                    <text x="565" y="120" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">SHA256 & Metrics</text>
+            <figure style="margin: 2rem 0; text-align: center; overflow-x: auto;">
+                <svg viewBox="0 0 900 320" role="img" aria-labelledby="acceptance-title acceptance-desc" style="display: block; width: 100%; min-width: 760px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="acceptance-title">Classifier end-to-end acceptance and release gates</title>
+                    <desc id="acceptance-desc">A candidate is tested against immutable seed and expansion Gold, calibration and parity gates, adversarial and performance safety gates, and a full query-to-database trace. Only then is its artifact lineage sealed and its registry publication approved.</desc>
+                    <defs><marker id="accept-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="38" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">A release passes only when quality, safety, and serving agree</text>
+                    <rect x="32" y="84" width="180" height="82" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="122" y="115" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">Dual-Gold</text>
+                    <text x="122" y="140" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">seed regression + expansion</text>
+                    <path d="M216 125 H245" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#accept-arrow)"/>
+                    <rect x="252" y="84" width="180" height="82" rx="8" fill="#17201d" stroke="#06b6d4"/>
+                    <text x="342" y="115" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">Calibration + parity</text>
+                    <text x="342" y="140" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">disjoint splits · ONNX match</text>
+                    <path d="M436 125 H465" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#accept-arrow)"/>
+                    <rect x="472" y="84" width="180" height="82" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="562" y="115" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">Safety + performance</text>
+                    <text x="562" y="140" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">OOD · negation · ASR · latency</text>
+                    <path d="M656 125 H685" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#accept-arrow)"/>
+                    <rect x="692" y="84" width="176" height="82" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="780" y="115" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">E2E + sealed release</text>
+                    <text x="780" y="140" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">query → classifier → DB</text>
+                    <path d="M780 168 V219 H450" fill="none" stroke="#9ca3af" stroke-width="1.4" marker-end="url(#accept-arrow)"/>
+                    <rect x="264" y="229" width="372" height="54" rx="8" fill="#101715" stroke="#34d399"/>
+                    <text x="450" y="252" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">RC1.1: host-reference production certified</text>
+                    <text x="450" y="271" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">physical ARM64 device performance still pending</text>
                 </svg>
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The 5 required artifacts of the atomic release bundle exported by Phase 5 MLOps engines.</p>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Certification covers the host-reference release; the mobile deployment spec is not a measured phone benchmark.</p>
+            </figure>
+
+            <h2>The Final RC1.1 Scorecard</h2>
+            <p>The September 5 closure artifact identifies <code>candidate-v3.0.1-rc1.1</code> and marks it certified under protocol <code>RC1.1-GP-v2.0</code>, with all applicable gates G01 through G21 verified. The v3.0.0 multi-label candidate had been rejected the day before after 11 gates passed and 6 failed. RC1.1 is a different release candidate with additional domain and quality guards; its decision is not a reversal of the v3.0.0 audit.</p>
+            <div style="overflow-x: auto; margin: 1.5rem 0;">
+                <table style="width: 100%; min-width: 720px; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead><tr style="border-bottom: 1px solid var(--border); text-align: left;"><th style="padding: 0.65rem; color: #fff;">Acceptance slice</th><th style="padding: 0.65rem; color: #fff;">RC1.1 result</th><th style="padding: 0.65rem; color: #fff;">Release meaning</th></tr></thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem; color: var(--primary-light);">Canonical Gold, N=555</td><td style="padding: 0.65rem; color: var(--text-secondary);">525/555 exact (94.59%)</td><td style="padding: 0.65rem; color: var(--text-secondary);">Above the 90% gate</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem; color: var(--primary-light);">Master single-intent slice, N=356</td><td style="padding: 0.65rem; color: var(--text-secondary);">356/356 exact</td><td style="padding: 0.65rem; color: var(--text-secondary);">No false rejections</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem; color: var(--primary-light);">Fresh OOD / negation</td><td style="padding: 0.65rem; color: var(--text-secondary);">0/50 false positives; 0/50 negation intrusions</td><td style="padding: 0.65rem; color: var(--text-secondary);">Safety gates passed</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem; color: var(--primary-light);">Overflow / ASR retention</td><td style="padding: 0.65rem; color: var(--text-secondary);">20/20 overflow; 94% ASR retention</td><td style="padding: 0.65rem; color: var(--text-secondary);">Complexity and robustness gates passed</td></tr>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem; color: var(--primary-light);">Calibration / threshold stability</td><td style="padding: 0.65rem; color: var(--text-secondary);">ECE 0.0128; worst accuracy drift 0.14 pp</td><td style="padding: 0.65rem; color: var(--text-secondary);">Both within limits</td></tr>
+                        <tr><td style="padding: 0.65rem; color: var(--primary-light);">Host single-stream, 1,000 requests</td><td style="padding: 0.65rem; color: var(--text-secondary);">p50 156.5 ms; p95 172.4 ms; RSS 432.3 MB; 0 errors</td><td style="padding: 0.65rem; color: var(--text-secondary);">G08-A passed under revised reference envelope</td></tr>
+                    </tbody>
+                </table>
             </div>
 
-            <p>Temperature baking reduced Expected Calibration Error (ECE) from <code>0.124</code> to <code>0.038</code> (well below our 0.05 threshold gate), ensuring well-calibrated probabilities across all sub-intents.</p>
+            <p>End-to-end evidence includes a live query-to-classifier-to-orchestrator-to-LLM-to-SQLite trace, with data fidelity preserved. The certification closure also reports 100% schema validity and refusal precision, 93.9% attribute completeness, and 0.957 constraint F1 on its structured-extraction benchmark. Its sealed fresh OOD suite recorded zero false positives.</p>
+
+            <h2>What “Final” Means Here</h2>
+            <p>The final release status is <strong>RC1.1 fully production-certified for the host-reference scope</strong>. The certification decision records a ready container at generation 21, immutable release lineage, and successful safety, latency, and end-to-end gates. It does not claim that projected ARM64 INT8 performance has been measured on a physical phone; that device-specific gate remains required before mobile-store distribution.</p>
+            <p>There is one more provenance boundary: the dataset pointer advanced to <code>2.1.0</code> on September 6, after the RC1.1 certification decision, while the repository records no <code>active_model_dataset_version</code>. We therefore report the model as certified, but do not claim that certification was based on dataset v2.1.0. The sequence closes with a validated release and a versioned data pipeline, not with permission to blur data lineage or device-readiness claims.</p>
+
+            <p>The capstone report later records broad local and container verification: its summary lists 207 passed, 8 skipped, and zero failures, while its phase matrix lists 206 passed. We preserve that one-test reporting discrepancy rather than silently reconciling it; the same report lists 165 container tests passing and zero static-analysis errors.</p>
         
                     </div>
                 </article>

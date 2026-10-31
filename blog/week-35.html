@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 35: Separate Facts, Decisions, and Language | VITA Blog</title>
+    <meta name="description" content="A code-grounded map of VITA's classifier, orchestration, read-only knowledge, and deterministic planning boundaries, including how the scoring design evolved.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#10b981; --primary-light:#34d399; --accent:#f59e0b; --background:#090d0c; --surface:#111816; --text-primary:#f3f4f6; --text-secondary:#9ca3af; --text-light:#6b7280; --border:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.4); --font-heading:'Poppins','Inter',-apple-system,sans-serif; --font-body:'Inter',-apple-system,sans-serif; --radius-md:12px; --radius-lg:20px; --transition-normal:250ms ease; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:var(--font-body); background:var(--background); color:var(--text-primary); line-height:1.7; padding-top:6rem; }
+        h1,h2,h3 { font-family:var(--font-heading); color:#fff; font-weight:700; margin-bottom:1.2rem; }
+        h1 { font-size:2.5rem; line-height:1.2; }
+        h2 { font-size:1.75rem; margin-top:2rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        p { margin-bottom:1.5rem; color:var(--text-secondary); }
+        .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
+        header { position:fixed; top:0; left:0; width:100%; background:rgba(9,13,12,.9); z-index:1000; padding:1.25rem 0; border-bottom:1px solid var(--border); }
+        .header-container { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-family:var(--font-heading); font-weight:700; font-size:1.6rem; color:var(--primary); text-decoration:none; }
+        .nav-links { display:flex; gap:2rem; align-items:center; }
+        .nav-links a { color:var(--text-primary); text-decoration:none; font-weight:500; }
+        .nav-links a.active,.nav-links a:hover { color:var(--primary); }
+        .nav-btn { padding:.6rem 1.25rem; background:var(--primary); color:#0c0f0e!important; border-radius:8px; font-weight:600; }
+        .mobile-nav-toggle { display:none; background:none; border:0; color:var(--text-primary); font-size:1.5rem; padding:.5rem; }
+        .layout-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:3rem; margin-top:2rem; }
+        main { min-width:0; }
+        article,.sidebar-widget { background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow); }
+        article { padding:2.5rem; border-radius:var(--radius-lg); }
+        .article-meta { display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem; }
+        .article-category { color:var(--primary); background:rgba(16,185,129,.1); padding:.25rem .75rem; border-radius:100px; font-size:.75rem; font-weight:600; text-transform:uppercase; }
+        .article-date { color:var(--text-light); font-size:.875rem; }
+        .article-body { font-size:1.05rem; }
+        .article-body code { background:rgba(255,255,255,.06); padding:.15rem .35rem; border-radius:4px; color:var(--accent); font-family:monospace; font-size:.92em; }
+        .back-link { display:inline-flex; color:var(--primary); text-decoration:none; font-weight:600; margin-bottom:1.5rem; }
+        .sidebar { display:flex; flex-direction:column; gap:2rem; }
+        .sidebar-widget { padding:2rem; border-radius:var(--radius-md); }
+        .sidebar-widget h3 { font-size:1.15rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        .subscribe-form input,.subscribe-form button { width:100%; padding:.75rem; border-radius:6px; margin-bottom:.75rem; }
+        .subscribe-form input { background:#151b18; border:1px solid var(--border); color:#fff; }
+        .subscribe-form button { background:var(--primary); border:0; font-weight:700; }
+        figure { margin:2rem 0; text-align:center; }
+        figure svg { display:block; width:100%; height:auto; background:#0d1210; border:1px solid var(--border); border-radius:8px; }
+        figcaption { color:var(--text-light); font-size:.875rem; margin-top:.5rem; }
+        pre { overflow-x:auto; padding:1rem 1.2rem; background:#080b0a; border:1px solid var(--border); border-radius:8px; color:#d1fae5; font-size:.88rem; line-height:1.55; margin:1.5rem 0; }
+        pre code { color:inherit!important; background:none!important; padding:0!important; }
+        .evidence-table { width:100%; min-width:620px; border-collapse:collapse; text-align:left; font-size:.9rem; }
+        .evidence-table th,.evidence-table td { padding:.65rem; border-bottom:1px solid var(--border); vertical-align:top; }
+        .evidence-table th { color:#fff; }
+        .table-scroll { overflow-x:auto; margin:1.5rem 0; }
+        footer { background:#060807; padding:3rem 0; border-top:1px solid var(--border); margin-top:5rem; text-align:center; color:var(--text-light); }
+        footer a { color:var(--text-secondary); text-decoration:none; margin:0 1rem; }
+        @media(max-width:900px) { .layout-grid { grid-template-columns:1fr; } body { padding-top:5rem; } }
+        @media(max-width:768px) { .mobile-nav-toggle { display:block; } .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#090d0cf5; flex-direction:column; justify-content:center; gap:2rem; padding:3rem; transition:right .3s ease; z-index:1050; } .nav-links.active { right:0; } .nav-links a { font-size:1.2rem; width:100%; text-align:center; } article { padding:1.5rem; } h1 { font-size:2rem; } }
+    </style>
+</head>
+<body>
+    <header><div class="container header-container"><a href="../index.html" class="logo">VITA</a><button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button><nav class="nav-links"><a href="../index.html">Home</a><a href="../blog.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../index.html#membership" class="nav-btn">Get the App</a></nav></div></header>
+    <div class="container"><div class="layout-grid"><main><a href="../blog.html" class="back-link">&larr; Back to Blog</a><article>
+        <div class="article-meta"><span class="article-category">Backend Architecture</span><span class="article-date">September 2, 2026</span></div>
+        <h1>Week 35: Separate Facts, Decisions, and Language</h1>
+        <div class="article-body">
+            <p>A nutrition answer crosses several kinds of authority. The classifier can say what a request is about; it cannot establish a nutrient value. The knowledge layer can retrieve a value; it should not decide whether a plan is appropriate. Planning can calculate and filter; it should not rewrite source facts. Orchestration connects these pieces and records what was complete, partial, or failed.</p>
+            <p>The Phase 9 architecture plan, frozen August 21, names those boundaries. Its scope table labels <code>core/user</code> and <code>core/inventory</code> as reserved, but both modules exist in today's repository; that planning status has aged out. The current code gives us something more concrete to compare against the diagram: <code>KnowledgeFacade</code> composes four repositories; <code>BaseReadOnlyRepository</code> opens SQLite with <code>mode=ro</code> and <code>PRAGMA query_only = ON</code>; <code>ServiceOrchestrator</code> runs intent handlers and returns a <code>GroundingPayload</code>; and <code>core/planning</code> owns calculators, constraints, search, and ranking.</p>
+
+            <h2>Follow One Request Without Collapsing the Layers</h2>
+            <figure style="overflow-x:auto;">
+                <svg viewBox="0 0 920 400" role="img" aria-labelledby="boundary-title boundary-desc" style="min-width:760px;">
+                    <title id="boundary-title">VITA's live backend boundaries between classification, fact retrieval, planning, and language output</title>
+                    <desc id="boundary-desc">Classifier intent labels feed the sequential service orchestrator. The orchestrator calls read-only knowledge repositories and returns a grounded payload for GUI or chat rendering. Planning is a separate deterministic calculation path with no classifier dependency.</desc>
+                    <defs><marker id="boundary-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Classifier routes. Knowledge retrieves. Planning decides.</text>
+                    <text x="30" y="70" fill="#67e8f9" font-family="sans-serif" font-size="11" font-weight="700">FACT-GROUNDING PATH</text>
+                    <rect x="30" y="88" width="155" height="68" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="107" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Classifier</text><text x="107" y="137" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">intent candidates</text>
+                    <path d="M190 122 H222" stroke="#9ca3af" marker-end="url(#boundary-arrow)"/>
+                    <rect x="230" y="88" width="200" height="68" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="330" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">ServiceOrchestrator</text><text x="330" y="137" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">sequential handlers + status</text>
+                    <path d="M435 122 H467" stroke="#9ca3af" marker-end="url(#boundary-arrow)"/>
+                    <rect x="475" y="78" width="220" height="88" rx="8" fill="#17201d" stroke="#34d399"/><text x="585" y="108" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">KnowledgeFacade</text><text x="585" y="130" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">read-only SQLite repositories</text><text x="585" y="148" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="10">facts + provenance + missing-data status</text>
+                    <path d="M700 122 H730" stroke="#9ca3af" marker-end="url(#boundary-arrow)"/>
+                    <rect x="738" y="88" width="150" height="68" rx="8" fill="#17201d" stroke="#34d399"/><text x="813" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">GroundingPayload</text><text x="813" y="137" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">COMPLETE / PARTIAL / FAILED</text>
+                    <path d="M585 169 V204 H445" fill="none" stroke="#34d399" stroke-dasharray="5 4" marker-end="url(#boundary-arrow)"/>
+                    <rect x="250" y="214" width="390" height="54" rx="8" fill="#101715" stroke="rgba(255,255,255,.2)"/><text x="445" y="237" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Database facts: CIQUAL · Agribalyse · allergens · hypersensitivities</text><text x="445" y="255" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">No business decision is made by the repository.</text>
+                    <text x="30" y="313" fill="#fcd34d" font-family="sans-serif" font-size="11" font-weight="700">SEPARATE PLANNING PATH</text>
+                    <rect x="30" y="328" width="858" height="48" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="459" y="349" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Typed planning request → deterministic eligibility, calculations, constraints, search, and selection</text><text x="459" y="367" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Planning owns decisions; it must not make the classifier the source of food facts.</text>
+                </svg>
+                <figcaption>Boundary map based on the current repository code; the planning lane is deliberately shown separately from the service-grounding queue.</figcaption>
+            </figure>
+
+            <pre><code>knowledge = KnowledgeFacade("database")
+queue = ServiceOrchestrator(knowledge)
+payload = queue.build_payload(
+    intents=["food_composition_lookup"],
+    entities={"alim_code": 13005},
+    user_query="What is in this food?",
+    mode="chat",
+)
+# payload.status is COMPLETE, PARTIAL, or FAILED</code></pre>
+            <p>This is the important direction of dependency: the orchestrator receives an injected knowledge facade. A missing handler is recorded, a missing fact can produce <code>PARTIAL</code>, and an unexpected failure is not silently described as a complete answer. The GUI path can render facts directly; chat can pass the same grounded payload to language generation.</p>
+
+            <h2>Three Scoring Designs, Three Different Statuses</h2>
+            <p>Think of a meal candidate as a report card. It can do well on nutrition, taste, and environmental impact in different ways. A <strong>dimension</strong> is just one of those separate score columns, scaled so that higher is better. A <strong>4D score</strong> means four columns are compared together; it does not mean four dimensions of food or a mysterious formula hidden inside one number.</p>
+            <p>The Phase 9 plan also contains an earlier weighted-sum example. It first turns protein and environmental results into 0-to-1 scores, then combines them: <code>one score = 0.8 × protein + 0.2 × environment</code>. In its worked example that gives tofu 0.20, chicken 0.948, and beef 0.528. This is easy to rank, but the weights decide how much a protein gain is allowed to outweigh an environmental loss. It is a planning example, not the current M1 Pareto implementation.</p>
+
+            <figure style="margin:2rem 0;text-align:center;overflow-x:auto;">
+                <svg viewBox="0 0 900 390" role="img" aria-labelledby="pareto-title pareto-desc" style="display:block;width:100%;min-width:740px;height:auto;background:#0d1210;border:1px solid var(--border);border-radius:8px;">
+                    <title id="pareto-title">Illustration of four-dimensional and five-dimensional meal comparisons</title>
+                    <desc id="pareto-desc">Two hypothetical meals trade off across four scores: meal A is stronger in culinary harmony and PEF efficiency, while meal B is stronger in nutrient completeness and carbon efficiency. Neither dominates. A later five-dimensional M1 contract adds macro-target alignment as a fifth score.</desc>
+                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Pareto keeps tradeoffs visible instead of hiding them in one total</text>
+                    <text x="28" y="61" fill="#9ca3af" font-family="sans-serif" font-size="10">Illustrative normalized values only; not measurements from VITA meal candidates.</text>
+                    <text x="270" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">NUTRITION</text>
+                    <text x="410" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">CULINARY</text>
+                    <text x="550" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">CARBON</text>
+                    <text x="690" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">PEF</text>
+                    <text x="830" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">MACROS*</text>
+                    <text x="28" y="145" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">MEAL A</text>
+                    <text x="28" y="215" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">MEAL B</text>
+                    <g fill="#34d399"><rect x="220" y="124" width="70" height="18" rx="4"/><rect x="360" y="124" width="90" height="18" rx="4"/><rect x="500" y="124" width="80" height="18" rx="4"/><rect x="640" y="124" width="60" height="18" rx="4"/></g>
+                    <g fill="#06b6d4"><rect x="220" y="194" width="90" height="18" rx="4"/><rect x="360" y="194" width="70" height="18" rx="4"/><rect x="500" y="194" width="60" height="18" rx="4"/><rect x="640" y="194" width="80" height="18" rx="4"/></g>
+                    <text x="270" y="160" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.70</text><text x="410" y="160" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.90</text><text x="550" y="160" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.80</text><text x="690" y="160" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.60</text>
+                    <text x="270" y="230" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.90</text><text x="410" y="230" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.70</text><text x="550" y="230" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.60</text><text x="690" y="230" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.80</text>
+                    <rect x="760" y="113" width="140" height="106" rx="7" fill="none" stroke="#475569" stroke-dasharray="5 4"/><text x="830" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">not in current</text><text x="830" y="171" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">4D selector</text>
+                    <rect x="28" y="264" width="410" height="74" rx="8" fill="#17201d" stroke="#34d399"/><text x="48" y="291" fill="#6ee7b7" font-family="sans-serif" font-size="11" font-weight="700">4D · CURRENT CODE</text><text x="48" y="315" fill="#d1d5db" font-family="sans-serif" font-size="10">A leads on two columns; B leads on two. Neither is better in every column,</text><text x="48" y="330" fill="#d1d5db" font-family="sans-serif" font-size="10">so both can stay on the Pareto frontier for later deterministic ordering.</text>
+                    <rect x="454" y="264" width="446" height="74" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="474" y="291" fill="#fcd34d" font-family="sans-serif" font-size="11" font-weight="700">5D · LATER M1 CONTRACT</text><text x="474" y="315" fill="#d1d5db" font-family="sans-serif" font-size="10">Adds macro-target alignment: how close the meal is to its energy and</text><text x="474" y="330" fill="#d1d5db" font-family="sans-serif" font-size="10">protein / carbohydrate / fat targets. *A fifth comparison, not a new nutrient.</text>
+                    <text x="28" y="367" fill="#9ca3af" font-family="sans-serif" font-size="10">Pareto dominance: one option wins only if it is at least as good in every score and better in one.</text>
+                </svg>
+                <figcaption>The example values illustrate the idea only. The article's code/status comparison comes from <code>core/planning/pareto.py</code> and the later CR-01 specification.</figcaption>
+            </figure>
+
+            <div class="table-scroll"><table class="evidence-table"><thead><tr><th>Design state</th><th>What the math says</th><th>Evidence status</th></tr></thead><tbody>
+                <tr><td>Phase 9 example: one weighted score</td><td>Compresses nutrition and environment into one number; weights decide the tradeoff.</td><td>Worked proposal, not current M1 code</td></tr>
+                <tr><td>Current selector: four scores</td><td><code>V_N</code> nutrition, <code>V_C</code> culinary harmony, <code>V_E,C</code> carbon, <code>V_E,PEF</code> environmental footprint.</td><td>Implemented in <code>core/planning/pareto.py</code></td></tr>
+                <tr><td>Later M1 specification: five scores</td><td>Adds <code>V_macro</code>, alignment to the person's macro targets.</td><td>Frozen contract; not what the current 4D code computes</td></tr>
+            </tbody></table></div>
+            <p>In plain language: “4D” means four independent scorecards. “5D” adds a fifth scorecard for macro-target fit. Neither means the meal is physically five-dimensional. The later contract is more specific, but until the code is reconciled and qualified, the honest status remains “4D implemented; 5D specified.”</p>
+
+            <p>The backend principle is not “one service does everything.” It is that each layer carries evidence only as far as its authority allows: route the request, retrieve facts, calculate under explicit policy, then render language from the resulting grounded payload.</p>
+        </div>
+    </article></main>
+    <aside class="sidebar"><div class="sidebar-widget"><h3>Follow Our Journey</h3><p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p><form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form></div><div class="sidebar-widget"><h3>VITA App</h3><p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p><a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a></div></aside></div></div>
+    <footer><div class="container"><p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p><p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p></div></footer>
+    <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
+</body>
+</html>

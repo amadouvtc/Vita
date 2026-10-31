@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 29: Retraining the Dual-Head Multi-Intent Classifier | VITA Blog</title>
-    <meta name="description" content="Expanding our taxonomy and retraining the hierarchical classifier to support cross-global compound intent queries like food lookup + user profile updates.">
+    <title>Week 29: Shadow Feedback, Retraining, and Versioned Data Releases | VITA Blog</title>
+    <meta name="description" content="How VITA turns corrections into reviewed shadow data, promotes reproducible dataset versions, and gates retraining before a candidate can reach the active model registry.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,6 +160,10 @@
             grid-template-columns: 1fr 320px;
             gap: 3rem;
             margin-top: 2rem;
+        }
+
+        main {
+            min-width: 0;
         }
         
         /* Article Area */
@@ -363,42 +367,67 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Neural Networks</span>
+                        <span class="article-category">MLOps & Data Lifecycle</span>
                         <span class="article-date">July 20, 2026</span>
                     </div>
-                    <h1>Week 29: Week 29: Retraining the Dual-Head Multi-Intent Classifier</h1>
+                    <h1>Week 29: Shadow Feedback, Retraining, and Versioned Data Releases</h1>
                     <div class="article-body">
                         
-            <p>This week we executed Stage 7 of our classifier remediation roadmap: retraining our hierarchical neural classifier on compound multi-intent datasets. Real-world user commands in the kitchen are rarely simple single-intent queries. Users naturally combine commands, such as <i>"What is the protein content of 200g of chicken, and what version of the assistant is running?"</i></p>
-            
-            <p>Our initial single-label classifier failed on these compound queries, achieving only 45.8% accuracy. To solve this, we updated our dataset compilation pipeline to synthesize multi-hot target vectors and upgraded the network architecture to a dual-head model.</p>
+            <p>A correction is evidence, not a training example. The Phase 5 and Phase 6 reports describe a feedback loop that keeps those two things separate: the serving API records a proposed correction, reviewers decide whether it is trustworthy, and only an eligible, validated dataset release can start retraining. A model never learns directly from an unreviewed click.</p>
+            <p>The implementation record came after this July 20 entry: the Phase 5 design was dated August 7, Phase 6 verification August 9, and the dataset promotion and retraining stages August 14. Those reports make the lifecycle concrete, from a correction UUID and text hash through a reproducible dataset version and a separately evaluated model candidate.</p>
 
-            <div style="margin: 2rem 0; text-align: center;">
-                <svg viewBox="0 0 650 220" width="100%" height="auto" style="background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 10px 30px var(--shadow);">
-                    <text x="325" y="30" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="15" text-anchor="middle">Stage 7 Dual-Head Multi-Hot Vector Architecture</text>
-                    
-                    <rect x="40" y="60" width="180" height="130" rx="8" fill="#16201d" stroke="var(--primary)" stroke-width="1.5"/>
-                    <text x="130" y="85" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">DistilBERT Encoder</text>
-                    <line x1="40" y1="95" x2="220" y2="95" stroke="var(--border)" stroke-width="0.5"/>
-                    <text x="50" y="120" fill="var(--text-secondary)" font-family="monospace" font-size="10">input_ids [1x128]</text>
-                    <text x="50" y="140" fill="var(--text-secondary)" font-family="monospace" font-size="10">attention_mask</text>
-                    <text x="50" y="165" fill="var(--primary)" font-family="sans-serif" font-size="10">CLS Embedding (768d)</text>
+            <h2>Feedback Enters a Review Queue</h2>
+            <p><code>POST /correct</code> appends a record with the original text, proposed labels, identity, content hash, review history, and a <code>pending_review</code> status. The serving path does not modify the active model or dataset. Two independent reviewers normalize their label decisions; matching reviews make a record eligible, while disagreement goes to a third reviewer for majority resolution. A three-way split is quarantined for manual handling.</p>
+            <p>We also avoid treating a tiny review batch as proof of reviewer agreement. Cohen's kappa is withheld until there are at least 50 paired reviews, and the Phase 6 promotion policy requires a batch kappa of at least 0.85 (or unanimous agreement under its explicit exception). Before promotion, a deterministic TF-IDF contamination guard compares text against frozen Seed Gold. Similarity of 0.85 or higher quarantines the record for audit rather than silently deleting it.</p>
 
-                    <path d="M 220,125 L 300,90" stroke="var(--primary)" stroke-width="2" fill="none"/>
-                    <path d="M 220,125 L 300,160" stroke="#f59e0b" stroke-width="2" fill="none"/>
-
-                    <rect x="300" y="60" width="310" height="60" rx="8" fill="#1e293b" stroke="var(--primary)" stroke-width="1.5"/>
-                    <text x="455" y="82" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="11" text-anchor="middle">Global Categories Head (Multi-Hot BCE)</text>
-                    <text x="455" y="102" fill="var(--primary-light)" font-family="monospace" font-size="10" text-anchor="middle">['ciqual', 'meta', 'user_profile', 'inventory']</text>
-
-                    <rect x="300" y="135" width="310" height="60" rx="8" fill="#2d1a0c" stroke="#f59e0b" stroke-width="1.5"/>
-                    <text x="455" y="157" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="11" text-anchor="middle">Sub-Intents Head (Masked Cross-Entropy)</text>
-                    <text x="455" y="177" fill="#fbbf24" font-family="monospace" font-size="10" text-anchor="middle">['food_composition_lookup', 'environmental_footprint']</text>
+            <figure style="margin: 2rem 0; text-align: center; overflow-x: auto;">
+                <svg viewBox="0 0 900 350" role="img" aria-labelledby="feedback-title feedback-desc" style="display: block; width: 100%; min-width: 760px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="feedback-title">Reviewed feedback to versioned dataset to model candidate</title>
+                    <desc id="feedback-desc">Corrections enter a pending review queue. Two-review consensus and contamination checks gate admission to a dataset release. The versioned dataset is compiled with a manifest and promotion ledger, then an isolated worker retrains and evaluates a candidate before compare-and-swap publication.</desc>
+                    <defs><marker id="feedback-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="38" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Corrections are reviewed before they can change a model</text>
+                    <rect x="28" y="78" width="165" height="76" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="110" y="108" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">POST /correct</text>
+                    <text x="110" y="132" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">UUID + text hash</text>
+                    <path d="M197 116 H225" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="232" y="78" width="160" height="76" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="312" y="108" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">Pending review</text>
+                    <text x="312" y="132" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">never training data yet</text>
+                    <path d="M396 116 H424" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="431" y="78" width="178" height="76" rx="8" fill="#17201d" stroke="#06b6d4"/>
+                    <text x="520" y="108" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">2-review consensus</text>
+                    <text x="520" y="132" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">3rd review if disputed</text>
+                    <path d="M613 116 H641" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="648" y="78" width="220" height="76" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="758" y="108" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">Eligibility + safeguards</text>
+                    <text x="758" y="132" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">kappa · dedupe · Gold contamination</text>
+                    <path d="M758 156 V207 H680" fill="none" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="462" y="218" width="215" height="82" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="569" y="249" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">Immutable dataset release</text>
+                    <text x="569" y="273" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">SemVer + manifest + ledger</text>
+                    <path d="M460 259 H428" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="235" y="218" width="185" height="82" rx="8" fill="#17201d" stroke="#06b6d4"/>
+                    <text x="327" y="249" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">Isolated MLOps worker</text>
+                    <text x="327" y="273" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">train · calibrate · evaluate</text>
+                    <path d="M233 259 H201" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="28" y="218" width="165" height="82" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="110" y="249" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">Gold gates + CAS</text>
+                    <text x="110" y="273" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">pass: publish · fail: keep active</text>
+                    <text x="450" y="330" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Only a validated candidate can replace the active immutable runtime bundle.</text>
                 </svg>
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The Stage 7 multi-intent dual-head architecture: CLS representations feed parallel multi-hot global category classification and masked sub-intent heads.</p>
-            </div>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The online API records feedback; adjudication, dataset publication, training, and model publication are separate gated steps.</p>
+            </figure>
 
-            <p>Retraining candidate v1.5.0 yielded dramatic improvements: <strong>Global Category accuracy increased from 45.8% to 79.2%</strong> on 24 multi-intent benchmark tests, with 100% activation of cross-global dual heads like <code>['ciqual', 'meta']</code> and <code>['ciqual', 'user_profile']</code>.</p>
+            <h2>Dataset Releases Have Identity and Lineage</h2>
+            <p>The compiler emits immutable, partitioned datasets and manifests rather than overwriting an anonymous training file. A manifest records the dataset and taxonomy versions, generator seed, configuration and registry hashes, Git revision, and a content build hash. The fixed-seed build is tested for byte-for-byte reproducibility. A promotion ledger records parent version and SHA-256 digests; the active-version pointer is derived state and can be repaired from that ledger after a crash.</p>
+            <p>Stage 6 promoted <code>dataset-v1.2.0</code> with 13,700 samples. Stage 7 then recorded a five-way training/calibration/test split: 8,904 train, 1,369 validation, 685 temperature-calibration, 685 threshold-calibration, and 2,057 synthetic-test samples. The two calibration halves stay disjoint: fit temperature on one, choose decision thresholds on the other, then evaluate calibration and model parity on held-out data.</p>
+            <p>Version numbers track data, not a promise that a model has consumed that data. The current dataset manifest is <code>2.1.0</code> (dated September 6), but <code>active_versions.json</code> records <code>active_model_dataset_version: null</code>. So the repository shows a newer active dataset release, not proof that the certified model was trained from it.</p>
+
+            <h2>Retraining Is a Job, Not a Request-Path Side Effect</h2>
+            <p><code>POST /retrain</code> queues a job in SQLite WAL and returns HTTP 202; clients can poll its status. A separate worker owns the PyTorch and Transformers stack, leaving the serving image focused on inference. Worker restarts reconcile abandoned running jobs as failed. Candidate publication is a separate API-key-authenticated compare-and-swap operation: it rejects stale registry generations and keeps the current model active if candidate validation or acceptance fails.</p>
+            <p>The Phase 5 progress report records eight focused adjudication, drift, and retraining tests passing, plus compile and lint checks. It also explicitly says the real worker training/calibration/export path and Docker image were not runnable on that host because dependencies and Docker were absent. That is why the architecture and unit tests are evidence of a guarded lifecycle, but not by themselves proof that every host can execute a full retraining job.</p>
+
+            <p>The next question was whether this lifecycle could support an accepted end-to-end release. Stage 8 and Stage 9 defined the evaluation and packaging contract; the later capstone and RC1.1 certification record would provide the final release evidence.</p>
         
                     </div>
                 </article>

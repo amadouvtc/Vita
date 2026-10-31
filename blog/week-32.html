@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 32: Streamlit Pipeline Control Center & WebGUI Diagnostics | VITA Blog</title>
-    <meta name="description" content="Integrating real-time intent visualization cards, multi-intent accordions, and Streamlit diagnostic controls connected to the C++ server REST API.">
+    <title>Week 32: Designing VITA Mobile - Color, Type, and Screen Language | VITA Blog</title>
+    <meta name="description" content="A concrete mobile visual system for VITA: existing emerald-and-ink tokens, a considered type pairing, real onboarding artwork, accessible controls, and a two-week build order.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,6 +160,10 @@
             grid-template-columns: 1fr 320px;
             gap: 3rem;
             margin-top: 2rem;
+        }
+
+        main {
+            min-width: 0;
         }
         
         /* Article Area */
@@ -363,15 +367,62 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Web Engineering</span>
+                        <span class="article-category">Mobile Visual System</span>
                         <span class="article-date">August 10, 2026</span>
                     </div>
-                    <h1>Week 32: Week 32: Streamlit Pipeline Control Center & WebGUI Diagnostics</h1>
+                    <h1>Week 32: Designing VITA Mobile - Color, Type, and Screen Language</h1>
                     <div class="article-body">
                         
-            <p>This week we focused on Phase 7: WebGUI Production Integration. We built an interactive Streamlit control panel running locally on port 8501 that connects directly to the C++ voice server REST API (port 9206).</p>
+            <p>Week 31 established what onboarding is for. Week 32 is about how it should feel and how we build it without losing clarity. The mobile app already has a six-stage controller, shared screen scaffold, accessible native controls, raster hero art, and a vector asset registry. This sprint is a visual-system pass over a working flow, not a claim that the mobile app starts here.</p>
+            <p>The mobile UI overhaul plan and forensic audit set an asset pipeline and performance target, but their headers do not give a reliable publication date. ADR-019 is dated August 30 and ADR-020 September 5. The current source confirms the theme and registry are present, while typography and on-device frame-rate acceptance still need an explicit decision or measurement.</p>
 
-            <p>The WebGUI features a real-time **Pipeline Diagnostics Tab** that visualizes incoming speech transcripts, breaking down multi-intent utterances into individual confidence score badges, intent categories, and executed C++ database queries.</p>
+            <h2>Color: Ink First, Emerald for Action</h2>
+            <p>The existing palette has a coherent base: near-black ink <code>#07070c</code>, raised slate panels <code>#12121c</code> and <code>#1a1a28</code>, cool readable text, and emerald <code>#34d399</code> for the primary action and selected state. Keep those as the product signature. Reserve red <code>#ef4444</code> for errors, keep violet <code>#7c3aed</code> in developer preview UI, and add one restrained warm amber <code>#f4b860</code> for caution or secondary emphasis only. Do not make every card glow; use color to communicate state.</p>
+
+            <figure style="margin: 2rem 0; text-align: center; overflow-x: auto;">
+                <svg viewBox="0 0 840 250" role="img" aria-labelledby="palette-title palette-desc" style="display: block; width: 100%; min-width: 680px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="palette-title">VITA mobile color tokens and semantic roles</title>
+                    <desc id="palette-desc">Ink and slate are the base surfaces, emerald is the primary interaction color, amber is proposed for caution, red signals errors, and violet is limited to developer preview.</desc>
+                    <text x="28" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">A small palette with clear jobs</text>
+                    <rect x="28" y="66" width="148" height="104" rx="8" fill="#07070c" stroke="#475569"/><text x="102" y="119" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="700">INK</text><text x="102" y="148" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">#07070c</text>
+                    <rect x="188" y="66" width="148" height="104" rx="8" fill="#12121c" stroke="#64748b"/><text x="262" y="119" text-anchor="middle" fill="#f1f5f9" font-family="sans-serif" font-size="12" font-weight="700">PANEL</text><text x="262" y="148" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">#12121c</text>
+                    <rect x="348" y="66" width="148" height="104" rx="8" fill="#34d399" stroke="#6ee7b7"/><text x="422" y="119" text-anchor="middle" fill="#04110c" font-family="sans-serif" font-size="12" font-weight="700">PRIMARY</text><text x="422" y="148" text-anchor="middle" fill="#04110c" font-family="monospace" font-size="10">#34d399</text>
+                    <rect x="508" y="66" width="148" height="104" rx="8" fill="#f4b860" stroke="#fcd34d"/><text x="582" y="119" text-anchor="middle" fill="#111816" font-family="sans-serif" font-size="12" font-weight="700">CAUTION*</text><text x="582" y="148" text-anchor="middle" fill="#111816" font-family="monospace" font-size="10">#f4b860</text>
+                    <rect x="668" y="66" width="148" height="104" rx="8" fill="#ef4444" stroke="#f87171"/><text x="742" y="119" text-anchor="middle" fill="#fff" font-family="sans-serif" font-size="12" font-weight="700">ERROR</text><text x="742" y="148" text-anchor="middle" fill="#fff" font-family="monospace" font-size="10">#ef4444</text>
+                    <text x="28" y="207" fill="#9ca3af" font-family="sans-serif" font-size="10">*Amber is a proposed token, not in theme.ts yet. Violet #7c3aed stays limited to developer preview.</text>
+                    <text x="28" y="228" fill="#9ca3af" font-family="sans-serif" font-size="10">Check text and control contrast in light-independent dark mode; selected state must not rely on color alone.</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Current token values are shown accurately; amber is the only proposed addition.</p>
+            </figure>
+
+            <h2>Typography: One Reading Face, One Instrument Face</h2>
+            <p><code>theme.ts</code> defines colors, spacing, radii, and image geometry, but no font family. The React Native screens therefore use platform defaults, and the app bundles no font files. For the next build, choose <strong>Manrope</strong> for headings and body copy, with <strong>IBM Plex Mono</strong> only for measurements, stage codes, and diagnostics. Bundle a small set of local weights through Expo rather than fetching fonts at runtime; keep long-form reading in the sans face, and keep numeric controls tabular and large enough to scan.</p>
+            <p>Proposed hierarchy: screen title 24-28 px / bold; body 16 px with comfortable line height; control labels at least 13-14 px; telemetry no smaller than 12 px. Use letter spacing sparingly, never to rescue tiny all-caps labels. This type decision needs a real-device pass for Android and iOS before it becomes a shared token.</p>
+
+            <h2>Keep the Art, Lower the Noise</h2>
+            <p>The app already bundles thirteen optimized JPEGs: six 750 by 380 stage heroes, one 380 by 380 Guardian portrait, and six 256 by 256 athlete portraits. <code>optimize-assets.js</code> crops deterministically at quality 82 and enforces a 2.5 MB total asset ceiling. Vector components handle the logo, arrows, allergen jars, cuisine badges, appliance glyphs, and status lights. Screens import them through one asset registry, and <code>ClippedRaster</code> provides a dimension-preserving fallback.</p>
+            <p>Use the hero artwork as a short, consistent banner rather than letting it compete with the control. Keep the sci-fi identity in the Guardian, glass-and-metal details, and stage illustrations; use plain-language titles so users do not have to decode the lore to make a health or preference choice. The current themed labels can become subtitles: “Allergies and sensitivities,” “Training preferences,” “Cuisines,” and “Kitchen equipment.”</p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 1.5rem 0;">
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/guardian_sentinel.jpg" alt="VITA Guardian portrait holding an emerald vitality sphere" loading="lazy" style="display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">Guardian · 380 × 380</figcaption></figure>
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/athlete_powerlifter.jpg" alt="Powerlifter avatar portrait used in training preferences" loading="lazy" style="display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">Power · 256 × 256</figcaption></figure>
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/athlete_runner.jpg" alt="Runner avatar portrait used in training preferences" loading="lazy" style="display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">Endurance · 256 × 256</figcaption></figure>
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/athlete_sprinter.jpg" alt="Sprinter avatar portrait used in training preferences" loading="lazy" style="display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">Speed · 256 × 256</figcaption></figure>
+            </div>
+
+            <h2>Build Order for the Two Weeks</h2>
+            <div style="overflow-x: auto; margin: 1.5rem 0;">
+                <table style="width: 100%; min-width: 660px; border-collapse: collapse; font-size: 0.9rem;">
+                    <thead><tr style="border-bottom: 1px solid var(--border); text-align: left;"><th style="padding: 0.65rem; color: #fff;">Week</th><th style="padding: 0.65rem; color: #fff;">Priority</th><th style="padding: 0.65rem; color: #fff;">Deliverable</th><th style="padding: 0.65rem; color: #fff;">Proof</th></tr></thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem; color: var(--primary-light);">31 · Decide</td><td style="padding: 0.65rem; color: var(--text-secondary);">Content, consent, data purpose, optionality, stage order</td><td style="padding: 0.65rem; color: var(--text-secondary);">One approved onboarding flow and plain-language copy</td><td style="padding: 0.65rem; color: var(--text-secondary);">API contract map; no silent defaults; parser edge cases</td></tr>
+                        <tr><td style="padding: 0.65rem; color: var(--primary-light);">32 · Design + verify</td><td style="padding: 0.65rem; color: var(--text-secondary);">Tokens, type, art crops, control states, accessibility</td><td style="padding: 0.65rem; color: var(--text-secondary);">Polished six-stage prototype on the existing controller</td><td style="padding: 0.65rem; color: var(--text-secondary);">Typecheck, Jest, DTO parity, iOS/Android walkthrough</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The overhaul plan sets sustained Android performance at 50 FPS or better, with no drops below 45 FPS during fast controls or transitions. That is an acceptance target, not a verified result in the reports we reviewed. The same applies to the planned iOS asset and vector smoke pass: run it on devices before calling the visual pass done.</p>
+
+            <p>VITA's visual identity should feel like a precise instrument, not a medical diagnosis screen. Let the user understand what is collected, why it is asked, and what VITA can actually do with it before asking for the next tap.</p>
         
                     </div>
                 </article>

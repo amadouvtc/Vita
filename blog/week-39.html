@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 39: Freeze the Contract, Not the Release Claim | VITA Blog</title>
+    <meta name="description" content="A code- and report-grounded distinction between VITA M1's frozen architecture, executable implementation, test evidence, synthetic qualification, and release approval.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#10b981; --primary-light:#34d399; --accent:#f59e0b; --background:#090d0c; --surface:#111816; --text-primary:#f3f4f6; --text-secondary:#9ca3af; --text-light:#6b7280; --border:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.4); --font-heading:'Poppins','Inter',-apple-system,sans-serif; --font-body:'Inter',-apple-system,sans-serif; --radius-md:12px; --radius-lg:20px; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:var(--font-body); background:var(--background); color:var(--text-primary); line-height:1.7; padding-top:6rem; }
+        h1,h2,h3 { font-family:var(--font-heading); color:#fff; font-weight:700; margin-bottom:1.2rem; }
+        h1 { font-size:2.5rem; line-height:1.2; } h2 { font-size:1.75rem; margin-top:2rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        p { margin-bottom:1.5rem; color:var(--text-secondary); }
+        .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
+        header { position:fixed; top:0; left:0; width:100%; background:rgba(9,13,12,.9); z-index:1000; padding:1.25rem 0; border-bottom:1px solid var(--border); }
+        .header-container { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-family:var(--font-heading); font-weight:700; font-size:1.6rem; color:var(--primary); text-decoration:none; }
+        .nav-links { display:flex; gap:2rem; align-items:center; } .nav-links a { color:var(--text-primary); text-decoration:none; font-weight:500; }
+        .nav-links a.active,.nav-links a:hover { color:var(--primary); } .nav-btn { padding:.6rem 1.25rem; background:var(--primary); color:#0c0f0e!important; border-radius:8px; font-weight:600; }
+        .mobile-nav-toggle { display:none; background:none; border:0; color:var(--text-primary); font-size:1.5rem; padding:.5rem; }
+        .layout-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:3rem; margin-top:2rem; } main { min-width:0; }
+        article,.sidebar-widget { background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow); }
+        article { padding:2.5rem; border-radius:var(--radius-lg); } .article-meta { display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem; }
+        .article-category { color:var(--primary); background:rgba(16,185,129,.1); padding:.25rem .75rem; border-radius:100px; font-size:.75rem; font-weight:600; text-transform:uppercase; }
+        .article-date { color:var(--text-light); font-size:.875rem; } .article-body { font-size:1.05rem; }
+        .article-body code { background:rgba(255,255,255,.06); padding:.15rem .35rem; border-radius:4px; color:var(--accent); font-family:monospace; font-size:.92em; }
+        .back-link { display:inline-flex; color:var(--primary); text-decoration:none; font-weight:600; margin-bottom:1.5rem; }
+        .sidebar { display:flex; flex-direction:column; gap:2rem; } .sidebar-widget { padding:2rem; border-radius:var(--radius-md); }
+        .sidebar-widget h3 { font-size:1.15rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        .subscribe-form input,.subscribe-form button { width:100%; padding:.75rem; border-radius:6px; margin-bottom:.75rem; }
+        .subscribe-form input { background:#151b18; border:1px solid var(--border); color:#fff; } .subscribe-form button { background:var(--primary); border:0; font-weight:700; }
+        figure { margin:2rem 0; text-align:center; overflow-x:auto; } figure svg { display:block; width:100%; min-width:740px; height:auto; background:#0d1210; border:1px solid var(--border); border-radius:8px; }
+        figcaption { color:var(--text-light); font-size:.875rem; margin-top:.5rem; }
+        pre { overflow-x:auto; padding:1rem 1.2rem; background:#080b0a; border:1px solid var(--border); border-radius:8px; color:#d1fae5; font-size:.88rem; line-height:1.55; margin:1.5rem 0; }
+        pre code { color:inherit!important; background:none!important; padding:0!important; }
+        .callout { padding:1rem 1.2rem; border-left:3px solid var(--accent); background:rgba(245,158,11,.08); border-radius:0 8px 8px 0; margin:1.5rem 0; color:var(--text-secondary); }
+        footer { background:#060807; padding:3rem 0; border-top:1px solid var(--border); margin-top:5rem; text-align:center; color:var(--text-light); } footer a { color:var(--text-secondary); text-decoration:none; margin:0 1rem; }
+        @media(max-width:900px) { .layout-grid { grid-template-columns:1fr; } body { padding-top:5rem; } }
+        @media(max-width:768px) { .mobile-nav-toggle { display:block; } .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#090d0cf5; flex-direction:column; justify-content:center; gap:2rem; padding:3rem; transition:right .3s ease; z-index:1050; } .nav-links.active { right:0; } .nav-links a { font-size:1.2rem; width:100%; text-align:center; } article { padding:1.5rem; } h1 { font-size:2rem; } }
+    </style>
+</head>
+<body>
+    <header><div class="container header-container"><a href="../index.html" class="logo">VITA</a><button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button><nav class="nav-links"><a href="../index.html">Home</a><a href="../blog.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../index.html#membership" class="nav-btn">Get the App</a></nav></div></header>
+    <div class="container"><div class="layout-grid"><main><a href="../blog.html" class="back-link">&larr; Back to Blog</a><article>
+        <div class="article-meta"><span class="article-category">Engineering Governance</span><span class="article-date">September 30, 2026</span></div>
+        <h1>Week 39: Freeze the Contract, Not the Release Claim</h1>
+        <div class="article-body">
+            <p>A frozen design is useful because teams can implement against one stable answer. It is not evidence that every specified behavior exists, that the whole acceptance suite has passed, or that a release is qualified. VITA's October 5 M1 Tri-CR report makes the distinction unusually visible: architecture, contracts, DTOs, numeric rules, and acceptance criteria are marked frozen and ratified; synthetic qualification is only ready to implement, the 30-day behavioral run is pending, and production contaminant dataset pinning still depends on an external snapshot.</p>
+            <p>This post carries the September 30 engineering-week date, but uses that later report as a dated record of the freeze. It is a status reading, not a claim that the October 5 report existed on September 30.</p>
+
+            <h2>Three Kinds of Evidence</h2>
+            <figure>
+                <svg viewBox="0 0 920 320" role="img" aria-labelledby="freeze-title freeze-desc">
+                    <title id="freeze-title">Three separate evidence gates from specification to release</title>
+                    <desc id="freeze-desc">A frozen contract defines required behavior. Implementation and focused tests demonstrate specific executable behavior. Independent or operational qualification and release governance determine whether a release claim is justified. Each gate needs its own evidence.</desc>
+                    <defs><marker id="freeze-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">A contract freeze is the first gate, not the finish line</text>
+                    <rect x="30" y="84" width="250" height="150" rx="8" fill="#17201d" stroke="#34d399" stroke-width="2"/>
+                    <text x="155" y="116" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13" font-weight="700">1 · SPECIFICATION</text>
+                    <text x="155" y="150" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Frozen contract</text>
+                    <text x="155" y="178" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">Architecture · DTOs · numeric rules</text>
+                    <text x="155" y="198" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">Acceptance fixtures and failure semantics</text>
+                    <path d="M286 158 H326" stroke="#9ca3af" marker-end="url(#freeze-arrow)"/>
+                    <rect x="340" y="84" width="250" height="150" rx="8" fill="#17201d" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="465" y="116" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">2 · IMPLEMENTATION</text>
+                    <text x="465" y="150" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Code + scoped tests</text>
+                    <text x="465" y="178" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">Proves only exercised behavior</text>
+                    <text x="465" y="198" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">Must be reconciled with the frozen contract</text>
+                    <path d="M596 158 H636" stroke="#9ca3af" marker-end="url(#freeze-arrow)"/>
+                    <rect x="650" y="84" width="240" height="150" rx="8" fill="#17201d" stroke="#fb7185" stroke-width="2"/>
+                    <text x="770" y="116" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="13" font-weight="700">3 · QUALIFICATION</text>
+                    <text x="770" y="150" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Runtime + release evidence</text>
+                    <text x="770" y="178" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">Synthetic · longitudinal · external data</text>
+                    <text x="770" y="198" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">Governance approval and scoped claim</text>
+                    <text x="30" y="278" fill="#9ca3af" font-family="sans-serif" font-size="11">A green status at one gate does not automatically transfer to the next.</text>
+                </svg>
+                <figcaption>Each stage answers a different question: what must happen, what does happen, and what has been qualified for the stated release scope?</figcaption>
+            </figure>
+
+            <h2>What the October 5 Freeze Actually Says</h2>
+            <p>The master report freezes the Tri-CR architecture and its contract chain, including the preserved <code>BASE -&gt; ADAPT -&gt; COMPLETE</code> flow, the M1 DTOs, Decimal and serialization rules, and an acceptance structure. Owner ratification is recorded at October 5 and October 7. That is a meaningful governance result: requirements stop shifting while implementation and evidence are gathered.</p>
+            <p>But the same status table says the synthetic suites for SOLVER-13 through SOLVER-40 are <strong>ready to implement</strong>, not passed. The planned 30-day simulation across the publication personas is pending execution. The architecture for external contaminant data is closed, but pinning the production provider snapshot is still pending. Those are explicit open evidence items, not footnotes to a completed release.</p>
+
+            <h2>Code Is a Separate Measurement</h2>
+            <p>The repository gives us a practical way to challenge the contract status. For example, the October M1 specification promotes meal ranking to a five-dimensional Pareto vector, adding <code>V_macro</code>. The current <code>core/planning/pareto.py</code> selector remains four-dimensional. The design can be frozen while this implementation difference remains real.</p>
+            <p>Likewise, <code>core/planning/physio.py</code> contains the daily target resolver and focused tests for several invariants. That demonstrates executable code in a bounded module. It does not by itself establish the M1 plan's synthetic persona coverage, end-to-end ordering, production data pinning, or 30-day behavioral result.</p>
+
+            <h2>Test Counts Need a Scope and a Date</h2>
+            <p>The October 26 Phase B report records 848 passed, 8 skipped, and 2 expected failures with zero failing tests. That is useful repository regression evidence for its stated baseline, not a blanket qualification for every newly frozen M1 contract. The newer October 30 closeouts then report Slice 1a at 43 passed, Slice 1b at 139 passed plus one expected failure, and Slice 1c at 98 passed with two skipped and three expected failures. Slice 1d is explicitly a <code>RED CONTRACT</code>, not a shipped repair feature.</p>
+            <p>These reports are dated snapshots, and their scopes are not interchangeable. The October 30 Slice 1c result supersedes the older Phase B report's pending note for that slice; it does not resolve Slice 1d or qualify every CR-02 requirement. A test count without its suite name, commit, and scope is a number with too much room to imply.</p>
+
+            <h2>Say Exactly What Passed</h2>
+            <p>There is another governance distinction worth keeping: the master report records owner ratification, while earlier data and recipe reviews include owner waivers for curator or food-safety review, licensing/IP review, and non-independent hand-transcribed oracle evidence. A waiver can be a valid owner decision. It should not be rewritten as independent external sign-off.</p>
+            <p>The useful release statement is therefore precise: <em>the M1 architecture and acceptance contracts are frozen and ratified; implementation and focused test evidence exist for named slices; synthetic and 30-day qualification, production contaminant snapshot pinning, and remaining RED contracts retain their own status.</em> That wording is not less confident. It is confidence attached to the evidence that actually exists.</p>
+        </div>
+    </article></main>
+    <aside class="sidebar"><div class="sidebar-widget"><h3>Follow Our Journey</h3><p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p><form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form></div><div class="sidebar-widget"><h3>VITA App</h3><p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p><a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a></div></aside></div></div>
+    <footer><div class="container"><p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p><p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p></div></footer>
+    <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Training the Intent Classifier for Phone Deployment | VITA Blog</title>
-    <meta name="description" content="Ditching the LLM orchestrator for a lightweight BERT classifier to route intents instantly, keeping the LLM focused on entity extraction.">
+    <title>Week 22: When One Utterance Contains Multiple Requests | VITA Blog</title>
+    <meta name="description" content="We returned to the classifier with a new problem: a single spoken sentence can contain several requests. This week we compared single-label, multi-label, and span-based ways to represent them before building the training data.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,71 +363,67 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">AI Engineering</span>
+                        <span class="article-category">Machine Learning & NLU</span>
                         <span class="article-date">June 2, 2026</span>
                     </div>
-                    <h1>Week 22: Training the Intent Classifier for Phone Deployment</h1>
+                    <h1>Week 22: When One Utterance Contains Multiple Requests</h1>
                     <div class="article-body">
                         
-            <p>In our initial architecture plan, we intended to use a large language model (LLM) as the core orchestrator. The LLM was supposed to read the raw input, classify the user's intent, and then route execution to the database nodes. This week, we realized that was a massive waste of mobile GPU compute and battery.</p>
-            <p>Instead, we built a multi-tier routing architecture. We trained a lightweight **BERT classifier** (specifically, the French **CamemBERT** model) and exported it to ONNX format (only 12MB). The classifier runs first, identifying the intent in under 50ms with virtually zero battery drain.</p>
-            
-            <div style="margin: 2rem 0; text-align: center;">
-                <svg viewBox="0 0 650 250" width="100%" height="auto" style="background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 10px 30px var(--shadow);">
-                    <!-- Title -->
-                    <text x="325" y="30" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="15" text-anchor="middle">Multi-Tier Intent Routing Flow (ONNX + LLM)</text>
+            <p>In Week 9, we deliberately trained and measured a single-intent classifier. It could recognize one intent in a sentence that contained extra context, but the output contract still expected one winning label. The mobile app now gave us a practical reason to revisit that limitation: people do not always speak in isolated test cases. One breath can contain more than one request.</p>
+            <p>Consider: <em>“How much protein is in 200 grams of chicken, and what is its carbon footprint?”</em> The first clause asks for nutrition; the second asks for environmental impact. A single-intent classifier must choose one and lose the other. We needed a training strategy that could preserve every request in the utterance, not just crown one winner.</p>
 
-                    <!-- Node 1: Input -->
-                    <rect x="20" y="90" width="110" height="50" rx="8" fill="#16201d" stroke="var(--border)" stroke-width="1"/>
-                    <text x="75" y="112" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="11" text-anchor="middle">User Input</text>
-                    <text x="75" y="128" fill="var(--text-light)" font-family="monospace" font-size="9" text-anchor="middle">"I ate yogurt"</text>
+            <h2>Why the Old Output Cannot Represent This</h2>
+            <p>A conventional multi-class softmax model treats labels as competitors. For logits <em>z</em><sub>k</sub>, it computes:</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.05rem;">p<sub>k</sub> = exp(z<sub>k</sub>) / &sum;<sub>j</sub> exp(z<sub>j</sub>), &nbsp; so &nbsp; &sum;<sub>k</sub> p<sub>k</sub> = 1</p>
+            <p>That is the right shape when exactly one category must win. It is the wrong shape when nutrition and environmental impact can both be active. One direction we evaluated was an independent sigmoid output for each intent:</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.05rem;">p<sub>k</sub> = &sigma;(z<sub>k</sub>) = 1 / (1 + exp(-z<sub>k</sub>))</p>
+            <p>Each output can then be above or below its own threshold. The target becomes a multi-hot vector; for example, if the active labels are composition and environmental impact:</p>
+            <pre style="overflow-x: auto; padding: 1rem 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.95rem;"><code>labels: [composition, allergen, trust, environmental, profile, meta, none]
+target: [1,           0,        0,     1,             0,       0,    0]</code></pre>
 
-                    <!-- Arrow 1 -->
-                    <path d="M 130,115 L 160,115" stroke="var(--border)" stroke-width="1.5" fill="none"/>
-                    <polygon points="160,115 153,111 153,119" fill="var(--text-secondary)"/>
-
-                    <!-- Node 2: ONNX Classifier -->
-                    <rect x="160" y="90" width="130" height="50" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-                    <text x="225" y="112" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="11" text-anchor="middle">ONNX Classifier</text>
-                    <text x="225" y="128" fill="#60a5fa" font-family="monospace" font-size="9" text-anchor="middle">BERT/CamemBERT (50ms)</text>
-
-                    <!-- Arrows from Classifier -->
-                    <!-- Route 1 (To LLM) -->
-                    <path d="M 290,105 L 350,75" stroke="var(--border)" stroke-width="1.5" fill="none"/>
-                    <polygon points="350,75 341,73 345,80" fill="var(--text-secondary)"/>
-                    <text x="320" y="85" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">Food Log</text>
-
-                    <!-- Route 2 (Direct Query) -->
-                    <path d="M 290,125 L 350,155" stroke="var(--border)" stroke-width="1.5" fill="none"/>
-                    <polygon points="350,155 345,150 341,157" fill="var(--text-secondary)"/>
-                    <text x="320" y="152" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">Stats check</text>
-
-                    <!-- Node 3: LLM Parsing -->
-                    <rect x="350" y="50" width="120" height="50" rx="8" fill="#2d1a0c" stroke="var(--accent)" stroke-width="1.5"/>
-                    <text x="410" y="72" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="11" text-anchor="middle">Local LLM</text>
-                    <text x="410" y="88" fill="var(--accent)" font-family="monospace" font-size="9" text-anchor="middle">Qwen 1.5B (JSON extraction)</text>
-
-                    <!-- Node 4: SQLite Database -->
-                    <rect x="510" y="90" width="110" height="50" rx="8" fill="#16201d" stroke="var(--primary)" stroke-width="1.5"/>
-                    <text x="565" y="112" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="11" text-anchor="middle">SQLite Database</text>
-                    <text x="565" y="128" fill="var(--primary)" font-family="monospace" font-size="9" text-anchor="middle">Local Storage</text>
-
-                    <!-- Connect Node 3 -> Database -->
-                    <path d="M 470,75 L 510,105" stroke="var(--border)" stroke-width="1.5" fill="none"/>
-                    <polygon points="510,105 501,103 505,110" fill="var(--text-secondary)"/>
-
-                    <!-- Connect Route 2 directly to Database -->
-                    <rect x="350" y="135" width="120" height="50" rx="8" fill="#16201d" stroke="var(--border)" stroke-width="1"/>
-                    <text x="410" y="157" fill="#ffffff" font-family="sans-serif" font-size="11" text-anchor="middle">Direct Query Node</text>
-                    <text x="410" y="173" fill="var(--text-light)" font-family="monospace" font-size="9" text-anchor="middle">SQL Select (2ms)</text>
-
-                    <path d="M 470,160 L 510,130" stroke="var(--border)" stroke-width="1.5" fill="none"/>
-                    <polygon points="510,130 505,125 501,132" fill="var(--text-secondary)"/>
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 900 390" role="img" aria-labelledby="candidate-title candidate-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="candidate-title">Candidate ways to represent a compound request</title>
+                    <desc id="candidate-desc">A single-label softmax chooses one winning intent and drops other requests. A flat multi-label sigmoid can return multiple distinct labels but loses clause spans and repeated instances. A compositional design detects a compound utterance, extracts exact clause spans, and classifies each span using the existing single-intent model.</desc>
+                    <defs><marker id="candidate-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Three output shapes, different information retained</text>
+                    <rect x="25" y="75" width="250" height="255" rx="10" fill="#111816" stroke="#ef4444"/>
+                    <text x="150" y="104" text-anchor="middle" fill="#fca5a5" font-family="sans-serif" font-size="13" font-weight="700">1 · SINGLE-LABEL SOFTMAX</text>
+                    <text x="150" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">protein + carbon question</text>
+                    <rect x="60" y="158" width="180" height="40" rx="6" fill="#17201d" stroke="#ef4444"/>
+                    <text x="150" y="183" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">winner: composition</text>
+                    <text x="150" y="224" text-anchor="middle" fill="#fca5a5" font-family="sans-serif" font-size="11">environmental request lost</text>
+                    <text x="150" y="275" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">exactly one class can win</text>
+                    <rect x="325" y="75" width="250" height="255" rx="10" fill="#111816" stroke="#f59e0b"/>
+                    <text x="450" y="104" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">2 · FLAT MULTI-LABEL</text>
+                    <text x="450" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">[composition, environmental]</text>
+                    <rect x="360" y="158" width="180" height="40" rx="6" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="450" y="183" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">both labels present</text>
+                    <text x="450" y="224" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11">but no clause or entity binding</text>
+                    <text x="450" y="275" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">a set cannot count duplicates</text>
+                    <rect x="625" y="75" width="250" height="255" rx="10" fill="#111816" stroke="#34d399"/>
+                    <text x="750" y="104" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13" font-weight="700">3 · COMPOSITIONAL ROUTE</text>
+                    <rect x="655" y="137" width="190" height="38" rx="6" fill="#17201d" stroke="#34d399"/>
+                    <text x="750" y="161" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">span 1 → atomic classifier</text>
+                    <rect x="655" y="190" width="190" height="38" rx="6" fill="#17201d" stroke="#34d399"/>
+                    <text x="750" y="214" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">span 2 → atomic classifier</text>
+                    <text x="750" y="260" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="11">clause boundaries retained</text>
+                    <text x="750" y="280" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">entities stay with their request</text>
                 </svg>
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The multi-tier orchestration pipeline: a lightweight ONNX BERT classifier handles intent routing instantly, skipping the LLM for simple queries to optimize battery life.</p>
-            </div>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">This week was architecture and training-strategy work. We had not built the compound dataset or trained the new path yet.</p>
+            </figure>
 
-            <p>Once the intent is determined, the heavy LLM's only job is to act as a structured parser to translate text into formatted JSON (entity extraction). By using CamemBERT and focusing our LLM tasks on Mistral, we establish a sovereign European AI architecture. This keeps VITA independent of overseas cloud providers, ensures complete local data handling, and makes the app fully compliant with GDPR regulations.</p>
+            <h2>The Set Is Not the Request</h2>
+            <p>Multi-label output was a useful candidate, but it answers only “which categories appear?” It does not answer “how many separate requests were made?” If the same intent occurs twice, set semantics collapse the duplicate:</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.05rem;">{composition, composition} = {composition}</p>
+            <p>That matters for: <em>“How many calories are in salmon, and how much protein is in chicken?”</em> Both clauses may map to the same broad food-composition intent, but they refer to different quantities and different foods. Downstream execution needs to know which text span and entities belong to each request.</p>
+
+            <h2>Keep the Single-Intent Baseline Safe</h2>
+            <p>We did not want to throw away the classifier that already handled ordinary and linguistically complex single requests. A query like <em>“What are the protein, carbohydrates, and fat in oats?”</em> contains conjunctions, but it is one request for several attributes. A comparison like <em>“Compare the protein in salmon and tuna”</em> is also one relational request, not two independent lookups.</p>
+            <p>Our first design rule was therefore conservative: keep the existing atomic classifier as the fast path for single-intent input, and send an utterance to a new decomposition path only when there is evidence of multiple independent communicative acts. That turned the problem from “make a bigger classifier” into “detect when to decompose, then preserve the parts accurately.”</p>
+
+            <h2>Week 23: Decide How to Split</h2>
+            <p>This week defined the representation problem and the candidates. We still needed to decide how to detect a compound turn without splitting every “and,” how to keep exact clause boundaries, and how to handle pronouns such as “does it contain gluten?” when “it” refers to the food in an earlier clause. Week 23 would focus on that detector-and-segmenter design. Only after that contract was clear would we build the complete supervised dataset and run training in Week 24.</p>
         
                     </div>
                 </article>

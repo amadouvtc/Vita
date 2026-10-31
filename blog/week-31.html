@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 31: Building the Active Learning Shadow Queue & Retraining Engine | VITA Blog</title>
-    <meta name="description" content="Constructing the SQLite shadow queue, automated Population Stability Index (PSI) drift detection, and human-in-the-loop adjudication workflows.">
+    <title>Week 31: VITA Onboarding - Scope, Sequence, and Trust | VITA Blog</title>
+    <meta name="description" content="A product-grounded onboarding plan for VITA: what to collect, which step comes first, how voice and privacy work, and what the app must not promise yet.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,6 +160,10 @@
             grid-template-columns: 1fr 320px;
             gap: 3rem;
             margin-top: 2rem;
+        }
+
+        main {
+            min-width: 0;
         }
         
         /* Article Area */
@@ -363,17 +367,93 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">MLOps & Active Learning</span>
+                        <span class="article-category">Mobile Product Design</span>
                         <span class="article-date">August 3, 2026</span>
                     </div>
-                    <h1>Week 31: Week 31: Building the Active Learning Shadow Queue & Retraining Engine</h1>
+                    <h1>Week 31: VITA Onboarding - Scope, Sequence, and Trust</h1>
                     <div class="article-body">
                         
-            <p>This week we implemented Phase 5 (MLOps Automation) and Phase 6 (Production Dataset Lifecycle). In production, user speech queries evolve over time. To handle new out-of-distribution queries without manual database rewrites, we built an active learning **Shadow Queue System** backed by <code>retrain_jobs.db</code>.</p>
+            <p>We are not starting from an empty mobile shell. <code>mobile-ui</code> is already a React Native and Expo voice client, and <code>app/onboarding.tsx</code> already runs a six-stage calibration flow. The next two weeks should make that experience easier to understand, safer to complete, and honest about what VITA can do today.</p>
+            <p>One chronology note: this archive slot is dated August 3. The implementation and audit records that now ground this plan were written later, including ADR-019 on August 30, ADR-020 on September 5, and the onboarding architecture audit. We keep those evidence dates separate from the weekly post date.</p>
 
-            <p>When the production C++ voice server processes low-confidence queries or unmapped intents, it logs the anonymized query to the shadow queue database. The MLOps engine continuously measures **Population Stability Index (PSI)** against the baseline distribution recorded during training:
-            $$PSI = \sum (P_i - Q_i) \times \ln\left(\frac{P_i}{Q_i}\right)$$
-            When PSI exceeds 0.25 (indicating significant dataset drift), an automated retraining job is staged.</p>
+            <h2>First, Explain What VITA Is</h2>
+            <p>VITA is a voice-first food and nutrition knowledge assistant. The phone records audio; over the configured local network it sends audio to speech-to-text, sends the transcript through the Core API, and can return spoken audio through text-to-speech. That is not the same as saying the app works with no reachable VITA host or service.</p>
+            <p>Onboarding is a separate, deterministic flow. Touch controls are always available; optional speech goes to the STT service and a page-specific parser with a closed vocabulary. It does <strong>not</strong> send onboarding speech to the intent classifier or an LLM. This keeps profile capture predictable and avoids letting a generative model invent a measurement or preference.</p>
+            <p>There is a documentation mismatch to clean up during this work: <code>mobile-ui/README.md</code> still describes a four-step setup and the older direct orchestration route. The current route and onboarding controller implement six stages, and ADR-020 moves assistant orchestration through Core API <code>/v1/orchestrate</code>. We use the executable code and the onboarding architecture record as the source of truth, then bring the README into line.</p>
+
+            <figure style="margin: 2rem 0; text-align: center; overflow-x: auto;">
+                <svg viewBox="0 0 920 310" role="img" aria-labelledby="vita-flows-title vita-flows-desc" style="display: block; width: 100%; min-width: 760px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="vita-flows-title">VITA onboarding and assistant use separate pipelines</title>
+                    <desc id="vita-flows-desc">Onboarding uses touch or optional speech to text, deterministic page parsers, temporary in-memory state, and a final profile registration to Core API. The assistant uses phone audio, speech to text, Core API orchestration, classifier and knowledge services, then text to speech.</desc>
+                    <defs><marker id="vita-flow-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="28" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Two modes, two different jobs</text>
+                    <text x="30" y="77" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">ONBOARDING: CAPTURE AND REGISTER</text>
+                    <rect x="30" y="94" width="145" height="58" rx="8" fill="#17201d" stroke="#34d399"/><text x="102" y="119" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Touch / optional STT</text><text x="102" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">phone mic only on request</text>
+                    <path d="M179 123 H205" stroke="#9ca3af" marker-end="url(#vita-flow-arrow)"/>
+                    <rect x="212" y="94" width="145" height="58" rx="8" fill="#17201d" stroke="#34d399"/><text x="284" y="119" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Page parser</text><text x="284" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">closed choices, no LLM</text>
+                    <path d="M361 123 H387" stroke="#9ca3af" marker-end="url(#vita-flow-arrow)"/>
+                    <rect x="394" y="94" width="145" height="58" rx="8" fill="#17201d" stroke="#34d399"/><text x="466" y="119" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Draft in memory</text><text x="466" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">nothing saved mid-flow</text>
+                    <path d="M543 123 H569" stroke="#9ca3af" marker-end="url(#vita-flow-arrow)"/>
+                    <rect x="576" y="94" width="145" height="58" rx="8" fill="#17201d" stroke="#34d399"/><text x="648" y="119" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Review + authorize</text><text x="648" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">name, email, idempotency key</text>
+                    <path d="M725 123 H751" stroke="#9ca3af" marker-end="url(#vita-flow-arrow)"/>
+                    <rect x="758" y="94" width="132" height="58" rx="8" fill="#17201d" stroke="#34d399"/><text x="824" y="119" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Core API :9100</text><text x="824" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">SQLite profile store</text>
+                    <text x="30" y="198" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">LIVE ASSISTANT: ASK, GROUND, RESPOND</text>
+                    <rect x="30" y="215" width="175" height="54" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="117" y="238" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Phone audio → STT</text><text x="117" y="255" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">:8000</text>
+                    <path d="M209 242 H239" stroke="#9ca3af" marker-end="url(#vita-flow-arrow)"/>
+                    <rect x="246" y="215" width="190" height="54" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="341" y="238" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Core API orchestration</text><text x="341" y="255" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">:9100/v1/orchestrate</text>
+                    <path d="M440 242 H470" stroke="#9ca3af" marker-end="url(#vita-flow-arrow)"/>
+                    <rect x="477" y="215" width="190" height="54" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="572" y="238" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Classifier + knowledge</text><text x="572" y="255" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">grounded response path</text>
+                    <path d="M671 242 H701" stroke="#9ca3af" marker-end="url(#vita-flow-arrow)"/>
+                    <rect x="708" y="215" width="182" height="54" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="799" y="238" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">TTS → phone speaker</text><text x="799" y="255" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">:8001</text>
+                    <text x="460" y="295" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Do not make the registration wizard depend on the conversational assistant.</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The diagram follows the mobile code and ADR-020's Core API boundary; onboarding does not call the classifier or Ollama.</p>
+            </figure>
+
+            <h2>Order the Questions by Trust and Consequence</h2>
+            <p>The existing code order is Welcome, Biometrics, Allergens, Training, Cuisines, Kitchen, then authorization. For the next design pass, our recommended user-facing order is slightly different: establish trust first, put safety barriers before optional preferences, explain sensitive body data before asking for it, and save only after a review screen.</p>
+            <figure style="margin: 1.5rem 0; text-align: center; overflow-x: auto;">
+                <svg viewBox="0 0 860 190" role="img" aria-labelledby="order-title order-desc" style="display: block; width: 100%; min-width: 720px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="order-title">Recommended onboarding order by user importance</title>
+                    <desc id="order-desc">First explain product and privacy, then record allergen barriers, collect only necessary body inputs with explicit confirmation, offer training cuisine and appliance preferences as optional, and finish with a review and registration commit.</desc>
+                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="16" font-weight="700">Recommended first-run sequence</text>
+                    <line x1="85" y1="103" x2="775" y2="103" stroke="#46505a" stroke-width="2"/>
+                    <circle cx="105" cy="103" r="18" fill="#34d399"/><text x="105" y="108" text-anchor="middle" fill="#04110c" font-family="sans-serif" font-size="12" font-weight="700">1</text>
+                    <circle cx="275" cy="103" r="18" fill="#34d399"/><text x="275" y="108" text-anchor="middle" fill="#04110c" font-family="sans-serif" font-size="12" font-weight="700">2</text>
+                    <circle cx="445" cy="103" r="18" fill="#10b981"/><text x="445" y="108" text-anchor="middle" fill="#04110c" font-family="sans-serif" font-size="12" font-weight="700">3</text>
+                    <circle cx="615" cy="103" r="18" fill="#f4b860"/><text x="615" y="108" text-anchor="middle" fill="#111816" font-family="sans-serif" font-size="12" font-weight="700">4</text>
+                    <circle cx="785" cy="103" r="18" fill="#f4b860"/><text x="785" y="108" text-anchor="middle" fill="#111816" font-family="sans-serif" font-size="12" font-weight="700">5</text>
+                    <text x="105" y="145" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">Value + privacy</text>
+                    <text x="275" y="145" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">Allergy barriers</text>
+                    <text x="445" y="145" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">Body inputs</text>
+                    <text x="615" y="145" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">Optional preferences</text>
+                    <text x="785" y="145" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">Review + save</text>
+                    <text x="28" y="174" fill="#9ca3af" font-family="sans-serif" font-size="10">Green = required for safe, honest setup · amber = skippable until VITA can use the preference</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">This is a proposed content order, not a claim that the current controller already uses it.</p>
+            </figure>
+
+            <h2>What Belongs in V1 - and What Can Wait</h2>
+            <p>The six current screens capture specific fields: body inputs (birth sex, age, height, weight, activity level); allergen barriers; selected training avatars; equipped and blacklisted cuisines; and equipped kitchen appliances. The profile contract sends these fields to <code>POST /user/profile</code>, which creates a server UUID and stores the profile. The app writes only the returned user ID and onboarding-complete flag to AsyncStorage after success.</p>
+            <p>But the onboarding audit draws an important boundary: the v1 profile store records raw values. It does not calculate BMR/TDEE, rank recipes, apply allergen-to-ingredient filters, add training targets, or inject profile facts into the assistant. Training, cuisine, and appliance choices are not yet interpreted by those deferred engines. We should either mark those choices optional and explain their future use, or defer them; we should not imply they personalize today's answers.</p>
+            <p>One concrete input risk needs to be addressed before polish: <code>INITIAL_DRAFT</code> starts with plausible measurements (female, 30, 170 cm, 70 kg, activity tier 2), and the current validator considers them valid. A user could register those values without ever selecting them. The design decision is firm: never present a sample as a confirmed profile. Replace defaults with an unconfirmed state, or require an explicit review-and-confirm step; if the API contract changes to make fields optional, update its schema and tests in the same change.</p>
+
+            <h2>Capture, Review, Commit</h2>
+            <p>Draft state currently lives in memory until the final name-and-email modal. Closing the app mid-flow restarts at Stage 1; that is intentional in the current privacy contract, but it should be disclosed and measured against the length of a six-step setup. Ask for microphone permission only after a user taps the voice control, keep touch as the complete fallback, and show exactly which phrases were not understood before accepting a partial voice parse.</p>
+            <p>At the commit step, show the collected fields in plain language, name where they are stored, and explain that VITA is registering a profile rather than calculating a diet plan. Use the existing idempotency key so a retry does not create duplicate profiles. Developer preview and reset are development-only tools; they must never submit a profile or erase network settings in production.</p>
+
+            <h2>The Six Screens We Are Starting From</h2>
+            <p>The app already ships stage-specific artwork. These are the current hero assets from <code>mobile-ui/assets/onboarding/heroes/</code>, not proposed stock imagery. They reveal the product's visual vocabulary: a Guardian arrival scene, biometrics lab, allergen cabinet, training floor, flavor matrix, and real kitchen hardware.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 14px; margin: 1.5rem 0;">
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/stage01_welcome.jpg" alt="VITA onboarding welcome corridor in emerald-lit medical technology setting" loading="lazy" style="display:block;width:100%;aspect-ratio:15/8;object-fit:cover;border-radius:8px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">01 · Welcome</figcaption></figure>
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/stage02_biometrics.jpg" alt="VITA biometrics calibration hero artwork" loading="lazy" style="display:block;width:100%;aspect-ratio:15/8;object-fit:cover;border-radius:8px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">02 · Body inputs</figcaption></figure>
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/stage03_apothecary.jpg" alt="VITA allergen apothecary cabinet artwork" loading="lazy" style="display:block;width:100%;aspect-ratio:15/8;object-fit:cover;border-radius:8px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">03 · Allergens</figcaption></figure>
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/stage04_training.jpg" alt="VITA training floor artwork" loading="lazy" style="display:block;width:100%;aspect-ratio:15/8;object-fit:cover;border-radius:8px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">04 · Training</figcaption></figure>
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/stage05_cuisines.jpg" alt="VITA cuisine flavor matrix artwork" loading="lazy" style="display:block;width:100%;aspect-ratio:15/8;object-fit:cover;border-radius:8px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">05 · Cuisines</figcaption></figure>
+                <figure style="margin: 0;"><img src="../assets/mobile-ui/stage06_kitchen.jpg" alt="VITA modern kitchen hardware artwork" loading="lazy" style="display:block;width:100%;aspect-ratio:15/8;object-fit:cover;border-radius:8px;"><figcaption style="margin-top:6px;color:var(--text-light);font-size:.8rem;">06 · Appliances</figcaption></figure>
+            </div>
+
+            <p>The first sprint outcome is therefore not “add more onboarding.” It is a short, trustworthy first run: tell people what VITA is, collect only justified inputs, keep optional preferences optional, and make the final write understandable and reversible in development.</p>
         
                     </div>
                 </article>

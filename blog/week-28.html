@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Optimizing Meal Plans and Launching the Diagnostics Web GUI | VITA Blog</title>
-    <meta name="description" content="Building the deterministic meal plan optimizer, training ONNX intent classifiers, and launching a Streamlit control panel.">
+    <title>Week 28: Serving Integration and Atomic Classifier Releases | VITA Blog</title>
+    <meta name="description" content="We integrated the multi-intent runtime into the FastAPI classifier service, made model bundles validate and publish atomically, and separated checks that passed locally from deployment gates blocked by missing tools.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,6 +160,10 @@
             grid-template-columns: 1fr 320px;
             gap: 3rem;
             margin-top: 2rem;
+        }
+
+        main {
+            min-width: 0;
         }
         
         /* Article Area */
@@ -363,51 +367,73 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">AI Engineering</span>
+                        <span class="article-category">ML Systems & Deployment</span>
                         <span class="article-date">July 13, 2026</span>
                     </div>
-                    <h1>Week 28: Optimizing Meal Plans and Launching the Diagnostics Web GUI</h1>
+                    <h1>Week 28: Serving Integration and Atomic Classifier Releases</h1>
                     <div class="article-body">
                         
-            <p>This week was all about integration and diagnostics. We implemented our core <code>libmealplan</code> optimizer in C++, designed fully deterministic scaling within slot windows, and connected our local voice pipelines into a sleek control panel.</p>
-            <p>To test these components end-to-end, we built a <strong>Web Diagnostic GUI</strong> using Streamlit that runs locally on port 8501. The GUI communicates directly with the C++ voice server's REST API on port 9206. It allows us to view and trigger Whisper engine toggles (local vs online), browse recipe lists with real-time fridge-stock availability badges (🟢/🟡/🔴), and debug multi-intent queries.</p>
-            
-            <div style="margin: 2rem 0; text-align: center;">
-                <svg viewBox="0 0 650 220" width="100%" height="auto" style="background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 10px 30px var(--shadow);">
-                    <!-- Title -->
-                    <text x="325" y="30" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="15" text-anchor="middle">Diagnostics GUI Pipeline & Voice Server (Streamlit <=> C++ REST)</text>
+            <p>The next chapter in the classifier work crossed another boundary: a model was not a release just because training produced weights. The serving container needed a complete, internally consistent artifact set, a runtime that could load it safely, and an API that the rest of VITA could call without knowing whether a model switch was happening.</p>
+            <p>The Phase 4 serving integration records how the multi-intent pipeline was wired into the FastAPI classifier service and how it starts, serves, and switches models. The runtime validates a candidate bundle before publishing it, warms the model, and then exposes classification and normalization endpoints. Slow inference runs off the async request loop, while requests already using an old bundle can finish against that immutable bundle during a switch.</p>
 
-                    <!-- Box 1: Streamlit Diagnostics Control Panel -->
-                    <rect x="30" y="60" width="220" height="130" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-                    <text x="140" y="85" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">Streamlit Control Panel (8501)</text>
-                    <line x1="30" y1="95" x2="250" y2="95" stroke="var(--border)" stroke-width="0.5"/>
-                    <rect x="45" y="110" width="190" height="25" rx="4" fill="rgba(59, 130, 246, 0.15)" stroke="#3b82f6" stroke-width="1"/>
-                    <text x="140" y="127" fill="#60a5fa" font-family="monospace" font-size="10" text-anchor="middle">Pipeline Diagnostics</text>
-                    <rect x="45" y="145" width="190" height="25" rx="4" fill="rgba(59, 130, 246, 0.05)" stroke="var(--border)" stroke-width="1"/>
-                    <text x="140" y="161" fill="var(--text-secondary)" font-family="monospace" font-size="10" text-anchor="middle">Multi-Intent Accordion</text>
+            <h2>Training Output Becomes a Release Bundle</h2>
+            <p>A deployable classifier is more than <code>model.onnx</code>. Runtime decisions also depend on ordered labels and thresholds, the exact tokenizer, a baseline label distribution for drift monitoring, a taxonomy, and a training manifest that records provenance and tokenizer verification. The release contract treats these pieces as one unit: if required files are missing or inconsistent, the service should stay not-ready instead of starting with a model that can silently interpret text or labels differently.</p>
 
-                    <!-- REST API Arrow -->
-                    <path d="M 250,110 L 400,110" stroke="var(--border)" stroke-width="2" fill="none"/>
-                    <polygon points="400,110 392,106 392,114" fill="var(--text-secondary)"/>
-                    <text x="325" y="100" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">POST /diag/pipeline</text>
-
-                    <path d="M 400,140 L 250,140" stroke="var(--border)" stroke-width="2" stroke-dasharray="4,4" fill="none"/>
-                    <polygon points="250,140 258,144 258,136" fill="var(--text-secondary)"/>
-                    <text x="325" y="155" fill="var(--text-light)" font-family="sans-serif" font-size="9" text-anchor="middle">multi-intent JSON</text>
-
-                    <!-- Box 2: C++ Voice Server (Apps / voice_server.cpp) -->
-                    <rect x="400" y="60" width="220" height="130" rx="8" fill="#16201d" stroke="var(--primary)" stroke-width="1.5"/>
-                    <text x="510" y="85" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">C++ Voice Server (9206)</text>
-                    <line x1="400" y1="95" x2="620" y2="95" stroke="var(--border)" stroke-width="0.5"/>
-                    <rect x="415" y="110" width="190" height="25" rx="4" fill="rgba(16, 185, 129, 0.15)" stroke="var(--primary)" stroke-width="1"/>
-                    <text x="510" y="127" fill="var(--primary)" font-family="monospace" font-size="10" text-anchor="middle">orchestrator_chat_multi()</text>
-                    <rect x="415" y="145" width="190" height="25" rx="4" fill="rgba(16, 185, 129, 0.05)" stroke="var(--border)" stroke-width="1"/>
-                    <text x="510" y="161" fill="var(--text-secondary)" font-family="monospace" font-size="10" text-anchor="middle">ONNX / Ciqual / Inventory</text>
+            <figure style="margin: 2rem 0; text-align: center; overflow-x: auto;">
+                <svg viewBox="0 0 900 390" role="img" aria-labelledby="bundle-title bundle-desc" style="display: block; width: 100%; min-width: 700px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="bundle-title">Atomic classifier release and runtime publication</title>
+                    <desc id="bundle-desc">Training and calibration export model, labels and thresholds, tokenizer, baseline distribution, and training manifest. The server validates files and tokenizer, warms the pipeline, and only then atomically publishes the immutable runtime bundle for requests.</desc>
+                    <defs><marker id="bundle-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Never serve a partial model release</text>
+                    <rect x="28" y="85" width="165" height="84" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="110" y="115" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Train + calibrate</text>
+                    <text x="110" y="139" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">checkpoint + thresholds</text>
+                    <path d="M197 127 H230" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#bundle-arrow)"/>
+                    <rect x="237" y="65" width="252" height="124" rx="8" fill="#111816" stroke="#06b6d4"/>
+                    <text x="363" y="91" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">Complete release bundle</text>
+                    <text x="256" y="117" fill="#d1d5db" font-family="sans-serif" font-size="10">model.onnx (+ external weights)</text>
+                    <text x="256" y="137" fill="#d1d5db" font-family="sans-serif" font-size="10">labels + thresholds + baseline distribution</text>
+                    <text x="256" y="157" fill="#d1d5db" font-family="sans-serif" font-size="10">tokenizer + taxonomy + manifest</text>
+                    <path d="M493 127 H526" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#bundle-arrow)"/>
+                    <rect x="533" y="65" width="160" height="124" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="613" y="91" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">Validate + warm</text>
+                    <text x="613" y="117" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">required files</text>
+                    <text x="613" y="137" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">labels + taxonomy</text>
+                    <text x="613" y="157" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">tokenizer probe</text>
+                    <path d="M697 127 H730" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#bundle-arrow)"/>
+                    <rect x="737" y="85" width="135" height="84" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="804" y="115" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Publish bundle</text>
+                    <text x="804" y="139" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">atomic registry swap</text>
+                    <path d="M804 171 V232 H110 V175" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#bundle-arrow)"/>
+                    <text x="455" y="254" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Only a validated, warmed bundle becomes active; failed candidates leave the current runtime untouched.</text>
+                    <rect x="120" y="290" width="660" height="52" rx="8" fill="#101715" stroke="rgba(255,255,255,0.16)"/>
+                    <text x="450" y="312" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">API stays stable while the runtime bundle changes</text>
+                    <text x="450" y="330" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">/health · /classify · /normalize · /correct · /retrain</text>
                 </svg>
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The real-time diagnostics workflow: a local Streamlit web application communicates directly with the C++ voice server over localhost port 9206, executing pipeline tests and returning ordered intent segments.</p>
-            </div>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Bundle validation belongs to training/export and serving—not to the WebGUI client.</p>
+            </figure>
 
-            <p>Furthermore, we completed the training of our lightweight <strong>BERT Sequence Classifier</strong>. The classifier fine-tunes a DistilBERT model on <code>dataset.json</code> containing custom health commands. The trained model is exported to ONNX format (<code>model.onnx</code>) and loaded via ONNX Runtime inside the voice server, allowing VITA to split compound utterances (e.g. <i>"check protein in chicken and log 150g rice"</i>) into distinct intents in under 50ms.</p>
+            <h2>Keep Inference Available During a Switch</h2>
+            <p>The server loads and validates a candidate before publishing it. Publication replaces the active immutable bundle reference; it does not edit model weights underneath requests already in flight. If a candidate fails validation, the active model remains available. Blocking inference is moved off the async HTTP event loop so the server can continue handling other requests.</p>
+            <p>The classifier also exposes health and readiness separately from the classification operation. At startup, the service validates the bundle, verifies tokenizer behavior when a reference probe is present, warms the pipeline, and only then reports ready. Corrections enter an append-only review queue; in-service <code>/retrain</code> is not allowed to mutate the active model directly.</p>
+
+            <h2>What We Could Actually Verify</h2>
+            <p>We split deployment evidence into checks that ran locally and checks that required a complete Docker/runtime environment. The Phase 4 progress report records Python compilation, Ruff, import-boundary checks, and targeted local tests as passing (2 passed, 1 skipped on Windows because POSIX file locking is unavailable).</p>
+            <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem;">
+                <thead><tr style="border-bottom: 1px solid var(--border); text-align: left;"><th style="padding: 0.65rem; color: #fff;">Check</th><th style="padding: 0.65rem; color: #fff;">Evidence</th><th style="padding: 0.65rem; color: #fff;">Status in the progress report</th></tr></thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem; color: var(--primary-light);">Compile + lint</td><td style="padding: 0.65rem; color: var(--text-secondary);">Python compile and Ruff checks on serving modules</td><td style="padding: 0.65rem; color: var(--text-secondary);">Passed</td></tr>
+                    <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem; color: var(--primary-light);">Local runtime tests</td><td style="padding: 0.65rem; color: var(--text-secondary);">Shadow queue, pipeline, runtime bundle tests</td><td style="padding: 0.65rem; color: var(--text-secondary);">2 passed; POSIX-lock test skipped on Windows</td></tr>
+                    <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.65rem; color: var(--accent);">ONNX startup + warmup</td><td style="padding: 0.65rem; color: var(--text-secondary);">Requires generated release bundle and runtime dependencies</td><td style="padding: 0.65rem; color: var(--text-secondary);">Blocked / pending</td></tr>
+                    <tr><td style="padding: 0.65rem; color: var(--accent);">Docker release + memory / concurrency</td><td style="padding: 0.65rem; color: var(--text-secondary);">Requires Docker, ONNX Runtime, HTTPX and bundle</td><td style="padding: 0.65rem; color: var(--text-secondary);">Not claimed complete in this progress report</td></tr>
+                </tbody>
+            </table>
+
+            <p>A later atomic-release report dated August 7 records a successful server bundle boot and 30/30 Docker tester tests. That is additional evidence for the release-bundle contract, but it does not retroactively mean every Phase 4 deployment gate was available on the earlier host or passed in that same run.</p>
+
+            <h2>What the Benchmark Did—and Did Not—Decide</h2>
+            <p>Week 27 showed Candidate B winning the benchmark and the next safety audit rejecting it for production. This serving work is a separate question: can the service start only with a valid bundle, serve requests safely, and publish replacements without corrupting in-flight work? The Phase 4 integration report describes the serving adapter and bundle lifecycle, but it also marks several live Docker and ONNX checks as pending in that environment.</p>
+            <p>The lesson was to keep three decisions distinct: benchmark performance, production safety certification, and deployment readiness. Passing one does not automatically pass the other two. The next reports would continue the MLOps and release lifecycle rather than treating this integration step as the end of classifier hardening.</p>
         
                     </div>
                 </article>

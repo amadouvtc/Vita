@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 36: One Food Identity Across Databases | VITA Blog</title>
+    <meta name="description" content="Follow CIQUAL alim_code across nutrient, allergen, hypersensitivity, and environmental data, and see why NULL links, missing measurements, and missing relationship rows are different states.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#10b981; --primary-light:#34d399; --accent:#f59e0b; --background:#090d0c; --surface:#111816; --text-primary:#f3f4f6; --text-secondary:#9ca3af; --text-light:#6b7280; --border:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.4); --font-heading:'Poppins','Inter',-apple-system,sans-serif; --font-body:'Inter',-apple-system,sans-serif; --radius-md:12px; --radius-lg:20px; --transition-normal:250ms ease; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:var(--font-body); background:var(--background); color:var(--text-primary); line-height:1.7; padding-top:6rem; }
+        h1,h2,h3 { font-family:var(--font-heading); color:#fff; font-weight:700; margin-bottom:1.2rem; }
+        h1 { font-size:2.5rem; line-height:1.2; }
+        h2 { font-size:1.75rem; margin-top:2rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        p { margin-bottom:1.5rem; color:var(--text-secondary); }
+        .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
+        header { position:fixed; top:0; left:0; width:100%; background:rgba(9,13,12,.9); z-index:1000; padding:1.25rem 0; border-bottom:1px solid var(--border); }
+        .header-container { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-family:var(--font-heading); font-weight:700; font-size:1.6rem; color:var(--primary); text-decoration:none; }
+        .nav-links { display:flex; gap:2rem; align-items:center; }
+        .nav-links a { color:var(--text-primary); text-decoration:none; font-weight:500; }
+        .nav-links a.active,.nav-links a:hover { color:var(--primary); }
+        .nav-btn { padding:.6rem 1.25rem; background:var(--primary); color:#0c0f0e!important; border-radius:8px; font-weight:600; }
+        .mobile-nav-toggle { display:none; background:none; border:0; color:var(--text-primary); font-size:1.5rem; padding:.5rem; }
+        .layout-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:3rem; margin-top:2rem; }
+        main { min-width:0; }
+        article,.sidebar-widget { background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow); }
+        article { padding:2.5rem; border-radius:var(--radius-lg); }
+        .article-meta { display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem; }
+        .article-category { color:var(--primary); background:rgba(16,185,129,.1); padding:.25rem .75rem; border-radius:100px; font-size:.75rem; font-weight:600; text-transform:uppercase; }
+        .article-date { color:var(--text-light); font-size:.875rem; }
+        .article-body { font-size:1.05rem; }
+        .article-body code { background:rgba(255,255,255,.06); padding:.15rem .35rem; border-radius:4px; color:var(--accent); font-family:monospace; font-size:.92em; }
+        .back-link { display:inline-flex; color:var(--primary); text-decoration:none; font-weight:600; margin-bottom:1.5rem; }
+        .sidebar { display:flex; flex-direction:column; gap:2rem; }
+        .sidebar-widget { padding:2rem; border-radius:var(--radius-md); }
+        .sidebar-widget h3 { font-size:1.15rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        .subscribe-form input,.subscribe-form button { width:100%; padding:.75rem; border-radius:6px; margin-bottom:.75rem; }
+        .subscribe-form input { background:#151b18; border:1px solid var(--border); color:#fff; }
+        .subscribe-form button { background:var(--primary); border:0; font-weight:700; }
+        figure { margin:2rem 0; text-align:center; }
+        figure svg { display:block; width:100%; height:auto; background:#0d1210; border:1px solid var(--border); border-radius:8px; }
+        figcaption { color:var(--text-light); font-size:.875rem; margin-top:.5rem; }
+        pre { overflow-x:auto; padding:1rem 1.2rem; background:#080b0a; border:1px solid var(--border); border-radius:8px; color:#d1fae5; font-size:.88rem; line-height:1.55; margin:1.5rem 0; }
+        pre code { color:inherit!important; background:none!important; padding:0!important; }
+        .evidence-table { width:100%; min-width:700px; border-collapse:collapse; text-align:left; font-size:.9rem; }
+        .evidence-table th,.evidence-table td { padding:.65rem; border-bottom:1px solid var(--border); vertical-align:top; }
+        .evidence-table th { color:#fff; }
+        .table-scroll { overflow-x:auto; margin:1.5rem 0; }
+        .callout { padding:1rem 1.2rem; border-left:3px solid var(--accent); background:rgba(245,158,11,.08); border-radius:0 8px 8px 0; margin:1.5rem 0; color:var(--text-secondary); }
+        footer { background:#060807; padding:3rem 0; border-top:1px solid var(--border); margin-top:5rem; text-align:center; color:var(--text-light); }
+        footer a { color:var(--text-secondary); text-decoration:none; margin:0 1rem; }
+        @media(max-width:900px) { .layout-grid { grid-template-columns:1fr; } body { padding-top:5rem; } }
+        @media(max-width:768px) { .mobile-nav-toggle { display:block; } .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#090d0cf5; flex-direction:column; justify-content:center; gap:2rem; padding:3rem; transition:right .3s ease; z-index:1050; } .nav-links.active { right:0; } .nav-links a { font-size:1.2rem; width:100%; text-align:center; } article { padding:1.5rem; } h1 { font-size:2rem; } }
+    </style>
+</head>
+<body>
+    <header><div class="container header-container"><a href="../index.html" class="logo">VITA</a><button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button><nav class="nav-links"><a href="../index.html">Home</a><a href="../blog.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../index.html#membership" class="nav-btn">Get the App</a></nav></div></header>
+    <div class="container"><div class="layout-grid"><main><a href="../blog.html" class="back-link">&larr; Back to Blog</a><article>
+        <div class="article-meta"><span class="article-category">Backend & Data Integrity</span><span class="article-date">September 9, 2026</span></div>
+        <h1>Week 36: One Food Identity Across Databases</h1>
+        <div class="article-body">
+            <p>A food has one canonical identity, but its facts live in different datasets. <code>alim_code</code> is the join key that lets VITA connect CIQUAL food identity to nutrient measurements, environmental scenarios, regulatory-allergen relationships, and clinical hypersensitivity references. A correct join is necessary, but it is not the same as complete coverage.</p>
+            <p>The September audit reported major identity and coverage defects. We checked the current repository and database files before carrying those numbers forward. The live files still contain the legacy hypersensitivity schema and the NULL rows; meanwhile, current fish counts use a different CIQUAL population from the earlier 240-food audit denominator. This post separates those snapshots instead of blending them.</p>
+
+            <h2>One Key, Several Evidence Domains</h2>
+            <figure style="overflow-x:auto;">
+                <svg viewBox="0 0 920 350" role="img" aria-labelledby="identity-title identity-desc" style="min-width:760px;">
+                    <title id="identity-title">How the CIQUAL alim_code links food facts across VITA databases</title>
+                    <desc id="identity-desc">The canonical food key alim_code in CIQUAL links to nutrient composition, Agribalyse environmental scenarios, regulatory allergen relationships, and food-linked intolerance and pollen maps. The KnowledgeFacade reads those sources through read-only repositories.</desc>
+                    <defs><marker id="identity-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Canonical identity is the join; evidence stays domain-specific</text>
+                    <rect x="34" y="132" width="188" height="84" rx="8" fill="#17201d" stroke="#34d399"/><text x="128" y="163" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="14" font-weight="700">CIQUAL alim_code</text><text x="128" y="188" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">canonical food identity</text>
+                    <path d="M224 174 H274 M274 174 V93 H314 M274 174 V255 H314" fill="none" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#identity-arrow)"/>
+                    <rect x="322" y="57" width="235" height="74" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="439" y="86" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">CIQUAL composition</text><text x="439" y="108" text-anchor="middle" fill="#d1d5db" font-family="monospace" font-size="10">(alim_code, const_code)</text>
+                    <rect x="322" y="218" width="235" height="74" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="439" y="247" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">Agribalyse LCA</text><text x="439" y="269" text-anchor="middle" fill="#d1d5db" font-family="monospace" font-size="10">(alim_code, code_agb, scenario_type)</text>
+                    <path d="M224 174 H594 M594 174 V93 H634 M594 174 V255 H634" fill="none" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#identity-arrow)"/>
+                    <rect x="642" y="57" width="238" height="74" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="761" y="86" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">Regulatory allergens</text><text x="761" y="108" text-anchor="middle" fill="#d1d5db" font-family="monospace" font-size="10">alim_code → relationship</text>
+                    <rect x="642" y="218" width="238" height="74" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="761" y="247" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">Intolerance / pollen links</text><text x="761" y="269" text-anchor="middle" fill="#d1d5db" font-family="monospace" font-size="10">food-linked maps + evidence</text>
+                    <path d="M440 296 V320 H792 V296" fill="none" stroke="#6b7280" stroke-dasharray="4 4"/>
+                    <text x="460" y="337" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">KnowledgeFacade combines read-only results; a missing join remains missing evidence, not a measured zero.</text>
+                </svg>
+                <figcaption>Current code composes these repositories in <code>KnowledgeFacade</code>; source identifiers and relationship semantics remain separate.</figcaption>
+            </figure>
+
+            <p>The current source manifest identifies ANSES CIQUAL as the food/nutrient source and ADEME/INRAE Agribalyse for lifecycle scenarios. EU 1169/2011 and US FALCPA/FASTER inform regulatory allergen relationships; WHO/IUIS and EAACI inform allergen nomenclature and clinical cross-reactivity references. Those authorities do not all answer the same question, so the relationship records need their own jurisdiction, evidence source, match method, and policy.</p>
+
+            <h2>What the Current Database Files Show</h2>
+            <p>We queried the repository’s on-disk SQLite files, not just the audit’s historical table. The current hypersensitivity database still contains the legacy v1 tables. Its NULL counts match the forensic report. The lactose values are in a different table: a NULL <code>teneur</code> means the analytical value is unmeasured, not that it is zero.</p>
+            <div class="table-scroll"><table class="evidence-table"><thead><tr><th>Current on-disk check</th><th>Observed</th><th>Interpretation</th></tr></thead><tbody>
+                <tr><td><code>intolerance_trigger_foods</code></td><td>21 NULL <code>alim_code</code> of 22 rows</td><td>Most trigger labels cannot join to a canonical CIQUAL food</td></tr>
+                <tr><td><code>pollen_cross_reactivity_map</code></td><td>15 NULL <code>alim_code</code> of 15 rows</td><td>No food-side CIQUAL identity in this legacy map</td></tr>
+                <tr><td>CIQUAL Group 05, lactose <code>const_code=32410</code></td><td>113 NULL measurements of 356 foods</td><td>Unmeasured lactose is not a measured zero</td></tr>
+                <tr><td>Current fish subgroups <code>0405</code> + <code>0406</code></td><td>165 foods; 23 have EU or US fish-map rows</td><td>The on-disk map is incomplete for this current subgroup population</td></tr>
+                <tr><td><code>food_allergen_map</code></td><td>1,037 rows; 0 NULL food keys</td><td>Key validity does not prove relationship coverage</td></tr>
+            </tbody></table></div>
+            <p>The September 11 audit’s “188 of 240 fish unmapped” is a historical result over its then-defined population. The current files expose 165 foods in the audited cooked/raw fish subgroups and 23 mapped codes in that set, so those denominators are not interchangeable. The config has taxonomic rules for 0405/0406, but the live resolver consumes persisted relationship rows; a rule in YAML is not proof that the current SQLite artifact contains its output.</p>
+
+            <h2>Why the Validator Missed the NULLs</h2>
+            <p>The integrity validator currently checks whether a non-NULL reference points to a real CIQUAL row. Its query deliberately filters NULL values before checking for orphaned keys:</p>
+            <pre><code>SELECT COUNT(*)
+FROM hyper.intolerance_trigger_foods AS t
+WHERE t.alim_code IS NOT NULL
+  AND NOT EXISTS (
+      SELECT 1 FROM ciqual.foods AS f
+      WHERE f.alim_code = t.alim_code
+  );</code></pre>
+            <p>That is a valid orphan check, but it cannot detect missing identities. A complete gate needs a separate NULL/completeness assertion and relationship-specific expected-set tests. Otherwise “zero orphan references” can pass while almost every row has no reference at all.</p>
+
+            <h2>Keep Absence, Zero, and Unknown Separate</h2>
+            <pre><code>SELECT COUNT(*) AS foods,
+       SUM(CASE WHEN c.teneur IS NULL THEN 1 ELSE 0 END) AS unmeasured
+FROM ciqual.composition AS c
+JOIN ciqual.foods AS f USING (alim_code)
+WHERE f.grp_code = '05'
+  AND c.const_code = 32410;</code></pre>
+            <p>There are three materially different states: no composition row, a composition row with NULL <code>teneur</code>, and a measured numeric value of zero. The typed v2 model can represent <code>positive</code>, <code>low_measurement</code>, <code>unmeasured</code>, and <code>uncertain</code>, but the current database files still use v1 tables without those typed evidence columns.</p>
+            <div class="callout"><strong>Current-code gap:</strong> <code>BarrierResolver</code> looks up persisted evidence. If a target relationship row is absent, it continues and can return <code>PERMITTED</code>; that conflicts with the negative-space contract that absence is not a safety guarantee. <code>KnowledgeFacade</code> separately labels empty association lists as missing data. These paths need one shared distinction between “verified absent” and “not evaluated.”</div>
+
+            <h2>The Fix Is a Contract, Not a Guess</h2>
+            <p>The next integrity pass should make food identity mandatory for food-linked mappings, count NULLs separately from orphans, compile the declarative taxonomy rules into a versioned database artifact, and compare generated memberships against independent exact-set fixtures for mixed groups. At runtime, missing relationship evidence should stay unknown or deferred until the relevant rule has actually been evaluated.</p>
+            <p>That is the practical value of <code>alim_code</code>: it makes every join auditable. It does not make the data complete by itself. Identity, evidence state, and coverage each need their own test.</p>
+        </div>
+    </article></main>
+    <aside class="sidebar"><div class="sidebar-widget"><h3>Follow Our Journey</h3><p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p><form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form></div><div class="sidebar-widget"><h3>VITA App</h3><p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p><a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a></div></aside></div></div>
+    <footer><div class="container"><p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p><p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p></div></footer>
+    <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
+</body>
+</html>

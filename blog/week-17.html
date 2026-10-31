@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Big Pivot: A $5 One-Time Purchase Local-First App | VITA Blog</title>
-    <meta name="description" content="Announcing the final product definition: VITA is now a fully local mobile app. We are ditching the $250 device price for a $5 one-time purchase.">
+    <title>Week 17: Extracting Reusable WebGUI Components | VITA Blog</title>
+    <meta name="description" content="We moved repeated Streamlit rendering out of the monolith into reusable UI components, keeping state and workflow decisions in the app while preserving the existing interface.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,15 +363,71 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Product Strategy</span>
+                        <span class="article-category">Software Architecture</span>
                         <span class="article-date">April 27, 2026</span>
                     </div>
-                    <h1>Week 17: The Big Pivot: A $5 One-Time Purchase Local-First App</h1>
+                    <h1>Week 17: Extracting Reusable WebGUI Components</h1>
                     <div class="article-body">
                         
-            <p>It's official. We have updated our roadmap and business model. VITA is no longer a $250 kitchen device. VITA is a mobile app. And because we have zero cloud hosting costs for AI models and user databases, we do not need to charge a monthly subscription.</p>
-            <p>We are launching VITA as a **$5 one-time purchase**. You buy the app once, and you own it forever. Your data is yours, stored locally on your device in SQLite. No tracking, no data selling, and no subscription fees. We believe this is the most honest business model in tech today.</p>
-            <p>We updated our landing page and waitlist details to reflect this change. The response from our early community has been overwhelmingly positive. Now, we must write the JNI plumbing code to link our C++ modules into the Kotlin app.</p>
+            <p>Week 16 gave the workflow logic a home outside the Streamlit monolith, but the page still carried a lot of visual code. The live transcript box, review form, intent badges, JSON expanders, health indicators, and latency cards were all rendered inline beside the rest of the application. Changing a visual detail meant navigating a large file that also handled session state and workflow decisions.</p>
+            <p>This week we started pulling those repeated presentation blocks into reusable components. The goal was to keep the screen looking and behaving exactly the same while making each visual element easier to find, reuse, and change on its own.</p>
+
+            <h2>Rendering Components, Not Mini-Applications</h2>
+            <p>Each component was designed as a rendering function with explicit inputs. The transcript renderer received the current text and recording flag. The intent-card renderer received typed predictions. The JSON viewer received the orchestrator response. The health and latency views received their corresponding data structures.</p>
+            <p>The important rule was that a component should render the information it was given, not reach out to a backend or take over application state. It could use Streamlit widgets to draw the interface, but it did not mutate <code>st.session_state</code> or decide what workflow should happen after a user action.</p>
+
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 840 340" role="img" aria-labelledby="component-title component-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="component-title">Week 17 UI component boundary</title>
+                    <desc id="component-desc">The Streamlit monolith supplies explicit data to reusable rendering components. Components render the transcript, intent cards, JSON view, health, and latency. Review components return typed user actions to the monolith, which remains the owner of session state and workflow decisions. Backend access remains through API clients.</desc>
+                    <defs><marker id="component-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Extract the visuals; keep workflow ownership in the app</text>
+                    <rect x="30" y="105" width="205" height="104" rx="9" fill="#17201d" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="132" y="135" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13" font-weight="700">Streamlit app.py</text>
+                    <text x="132" y="160" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">owns session state</text>
+                    <text x="132" y="181" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">decides next workflow</text>
+                    <path d="M240 139 H284" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#component-arrow)"/>
+                    <text x="262" y="125" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">typed props</text>
+                    <rect x="292" y="74" width="285" height="166" rx="9" fill="#111816" stroke="#06b6d4" stroke-width="1.5"/>
+                    <text x="434" y="101" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="13" font-weight="700">webgui/components/</text>
+                    <text x="434" y="128" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">transcript · review card</text>
+                    <text x="434" y="151" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">intent cards · JSON view</text>
+                    <text x="434" y="174" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">health · latency</text>
+                    <text x="434" y="214" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">render only · no HTTP · no session mutation</text>
+                    <path d="M288 222 H243" stroke="#fbbf24" stroke-width="1.7" marker-end="url(#component-arrow)"/>
+                    <text x="265" y="214" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="10">ReviewActions</text>
+                    <rect x="631" y="105" width="178" height="104" rx="9" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="720" y="135" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Backend clients</text>
+                    <text x="720" y="160" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">unchanged boundary</text>
+                    <text x="720" y="181" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">app still calls API</text>
+                    <path d="M132 214 V278 H720 V214" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#component-arrow)"/>
+                    <text x="420" y="298" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">app.py still calls API clients directly; components do not make network requests</text>
+                    <text x="420" y="318" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Later work would move workflow control out of app.py; that was not this week's change.</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">A component could return user actions as data; the app still decided how to update state and continue.</p>
+            </figure>
+
+            <h2>A Review Card That Returns Actions</h2>
+            <p>The review card was a useful example because it had several controls but did not need to own the resulting workflow. It rendered the original transcript, an editable field, an optional repair suggestion, and the confirm, suggest, and revert buttons. It returned the text and button states in a small <code>ReviewActions</code> model:</p>
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>actions = render_review_card(
+    raw_stt=raw_stt,
+    editable_text=editable_text,
+    llm_suggestion=llm_suggestion,
+    llm_reason=llm_reason,
+)
+
+# app.py keeps ownership of session state and workflow decisions
+if actions.confirm_clicked:
+    result = orchestrate_intent(actions.edited_text)</code></pre>
+            <p>That return value is the seam between presentation and behavior: the component reports what the user did, while the app decides what that action means. The component does not submit the transcript itself.</p>
+
+            <h2>More Than Cards</h2>
+            <p>We extracted components for the parts of the interface that needed consistent rendering: live transcript and review, color-coded intent predictions, expandable JSON outputs, service health badges, and per-stage latency metrics. These made the existing diagnostic screen easier to scan without changing which data the backend returned.</p>
+            <p>The visual contract mattered. We preserved the existing colors, CSS classes, card layouts, expanders, widget keys, and interaction flow. This was structural work, not a redesign. The Phase 4 report records manual checks for live transcript updates, transcript editing and repair, confidence-colored intent cards, JSON output, service status, and latency metrics.</p>
+
+            <h2>Keep the Components Honest</h2>
+            <p>We checked the boundaries directly: components had no <code>st.session_state</code> mutations and no HTTP imports. The package could render from explicit values, while the app remained the place that held state and chose the next step. The 41-test WebGUI suite still passed, and the component extraction preserved the existing behavior.</p>
+            <p>The later closeout report for this phase is dated July 31, 2026; it records completion of the extraction and verification, not a different user story. At the end of this step, API clients and services existed, and UI components existed, but the monolith still coordinated them. Week 18 would take the next step by giving each tab its own page controller.</p>
         
                     </div>
                 </article>

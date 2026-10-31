@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hardening the ETL Parsing Pipeline on Mobile | VITA Blog</title>
-    <meta name="description" content="Optimizing our local string parser. Handling complex conversational speech inputs and converting them into structured SQLite inserts.">
+    <title>Week 21: Building and Running the Expo Mobile Client | VITA Blog</title>
+    <meta name="description" content="We built the first Expo phone client for VITA's full voice pipeline, connecting phone audio to services running on the development computer and fixing the network, upload, and audio-session details along the way.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,15 +363,96 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Data Science</span>
+                        <span class="article-category">Mobile Engineering</span>
                         <span class="article-date">May 26, 2026</span>
                     </div>
-                    <h1>Week 21: Hardening the ETL Parsing Pipeline on Mobile</h1>
+                    <h1>Week 21: Building and Running the Expo Mobile Client</h1>
                     <div class="article-body">
                         
-            <p>With the speech-to-text pipeline working, we focused on hardening the ETL (Extract, Transform, Load) logic. When a user speaks a casual phrase like "I had a cup of coffee and two pieces of toast with a tablespoon of butter," the local AI must convert this statement into distinct, database-mappable logs.</p>
-            <p>We optimized our local parser grammar in <code>liborchestrator</code>. The local Qwen model extracts the food items, matches them to the closest CIQUAL database entries using full-text search, and estimates the weights based on standard serving sizes (e.g., 'cup of coffee' maps to 200g, 'tablespoon of butter' maps to 15g).</p>
-            <p>We wrote extensive unit tests to cover different speaking styles and regional accents. The parser successfully handles complex statements, normalizing names and measurements on-device before executing SQLite transactions. It runs fast and handles input errors gracefully.</p>
+            <p>Last week we chose React Native with Expo for the mobile test client. This week we put that choice on a phone. The goal was not to run Whisper, the classifier, an LLM, and TTS locally on the handset. It was to test the complete interaction as a mobile user would experience it, while the existing VITA services continued to run on my development computer.</p>
+            <p>That gave us two different tools for two different jobs. The WebGUI remained the engineering console for inspecting classifier results, model settings, retraining, JSON, and diagnostics. The Expo app was a thinner user-facing client: tap to record on the phone, send the audio to STT, send the transcript to Core API, receive the grounded result, request speech from TTS, and play it through the phone speaker.</p>
+
+            <h2>The First End-to-End Phone Run</h2>
+            <p>We used Expo Router for the screens and TypeScript for the mobile application and API clients. <code>expo-audio</code> handled microphone permission, recording, and playback. The app saved a temporary recording file, uploaded it to the STT container, and deleted it after a successful upload. It then sent the transcript to Core API, which kept the classifier, LLM, and knowledge databases behind the existing backend boundary.</p>
+
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 920 390" role="img" aria-labelledby="week21-title week21-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="week21-title">Week 21 Expo phone-to-computer voice pipeline</title>
+                    <desc id="week21-desc">The Expo app records with the phone microphone, uploads audio over local Wi-Fi to STT on the development computer, sends the transcript to Core API for orchestration with classifier, LLM, and knowledge databases, requests TTS, and plays the returned audio on the phone.</desc>
+                    <defs><marker id="week21-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">The first mobile client moves audio, not model weights</text>
+                    <rect x="30" y="82" width="205" height="245" rx="13" fill="#111816" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="132" y="111" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13" font-weight="700">ANDROID PHONE</text>
+                    <rect x="55" y="135" width="155" height="48" rx="7" fill="#17201d" stroke="#34d399"/>
+                    <text x="132" y="155" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Expo app</text>
+                    <text x="132" y="172" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">screens + workflow</text>
+                    <rect x="55" y="198" width="155" height="46" rx="7" fill="#17201d" stroke="#06b6d4"/>
+                    <text x="132" y="218" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Phone microphone</text>
+                    <text x="132" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">expo-audio records</text>
+                    <rect x="55" y="259" width="155" height="46" rx="7" fill="#17201d" stroke="#06b6d4"/>
+                    <text x="132" y="279" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Phone speaker</text>
+                    <text x="132" y="296" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">plays returned WAV</text>
+                    <path d="M238 173 H285" stroke="#06b6d4" stroke-width="1.8" marker-end="url(#week21-arrow)"/>
+                    <text x="261" y="159" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="9">M4A + text</text>
+                    <path d="M285 278 H238" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#week21-arrow)"/>
+                    <text x="261" y="298" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="9">WAV</text>
+                    <rect x="292" y="82" width="598" height="245" rx="13" fill="#111816" stroke="#f59e0b" stroke-width="1.5"/>
+                    <text x="591" y="111" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">DEVELOPMENT COMPUTER · SERVICES ALREADY RUNNING</text>
+                    <rect x="316" y="145" width="124" height="62" rx="7" fill="#17201d" stroke="#06b6d4"/>
+                    <text x="378" y="170" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">STT :8000</text>
+                    <text x="378" y="189" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">audio → transcript</text>
+                    <path d="M443 176 H470" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#week21-arrow)"/>
+                    <rect x="477" y="145" width="145" height="62" rx="7" fill="#17201d" stroke="#06b6d4"/>
+                    <text x="549" y="170" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Core API :9100</text>
+                    <text x="549" y="189" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">orchestration</text>
+                    <path d="M625 176 H652" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#week21-arrow)"/>
+                    <rect x="659" y="145" width="202" height="62" rx="7" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="760" y="170" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">TTS :8001</text>
+                    <text x="760" y="189" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">text → synthesized audio</text>
+                    <rect x="412" y="235" width="365" height="62" rx="7" fill="#0c1210" stroke="rgba(255,255,255,0.2)"/>
+                    <text x="594" y="260" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Classifier · LLM · knowledge databases</text>
+                    <text x="594" y="281" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">called behind Core API; not loaded into phone RAM</text>
+                    <path d="M549 210 V229" stroke="#9ca3af" stroke-width="1.4" marker-end="url(#week21-arrow)"/>
+                    <text x="591" y="318" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Phone and host must be reachable over the same LAN; localhost on the phone is not the computer.</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The phone captured and played audio; model inference and database access stayed on the host for this test.</p>
+            </figure>
+
+            <h2>The App Structure</h2>
+            <p>We kept the same separation-of-concerns idea from the WebGUI, but implemented it in TypeScript for a mobile client. Screens lived under <code>app/</code>; reusable visual pieces under <code>src/components/</code>; backend clients under <code>src/api/</code>; audio and voice-turn coordination under <code>src/services/</code>; host IP and port settings under <code>src/config/</code>; and API/state contracts under <code>src/types/</code>.</p>
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>mobile-ui/
+  app/                  # Expo Router screens
+  src/
+    components/         # push-to-talk, transcript, response cards
+    services/           # audioService + voiceWorkflowService
+    api/                # STT, Core API, classifier, TTS clients
+    config/             # saved host IP and service ports
+    types/              # API DTOs and workflow state
+    __tests__/          # mocked workflow and payload tests</code></pre>
+            <p>The point was not to duplicate the backend in TypeScript. The mobile app owned phone-specific presentation and audio, while the backend still owned transcription, intent handling, LLM work, and database queries.</p>
+
+            <h2>What Went Wrong at First</h2>
+            <p>The first practical issue was networking. A phone cannot reach the development computer at <code>localhost</code>; on the phone, that address means the phone itself. We added a host-IP setting and configurable ports so the app could point at the computer's LAN address. The phone and computer also had to be on a network that allowed those service ports through.</p>
+            <p>Audio upload was another platform-specific wrinkle. A browser-style <code>FormData</code> file part is not reliable in every React Native Android/Hermes runtime. The mobile client therefore used Expo FileSystem's native multipart upload path when available, while retaining a <code>fetch</code>/<code>FormData</code> fallback for web and tests. That kept one typed STT client usable across the environments we were testing.</p>
+            <p>We also had to treat microphone permission and audio-session setup as real application states, not assumptions. The phone can deny recording permission; recording and playback share a device audio session; temporary recordings need cleanup after upload. We added a bounded recording duration and surfaced stage-specific failures so an STT timeout could be retried without confusing it with a classifier or TTS failure.</p>
+
+            <h2>The Mobile Voice State Machine</h2>
+            <p>The voice workflow made the sequence explicit: idle, recording, transcription, orchestration, then playback. If recording or STT failed, the user could retry capture. If orchestration failed after a transcript existed, we could reuse that cached transcript instead of asking the user to say everything again.</p>
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>IDLE
+  → RECORDING        phone mic · expo-audio
+  → TRANSCRIBING     upload file to STT on host
+  → ORCHESTRATING    transcript to Core API
+  → TTS_PLAYBACK     WAV back to phone speaker
+  → IDLE</code></pre>
+            <p>That state machine also made error messages actionable: the client could name the stage that failed, rather than reducing the entire voice turn to “something went wrong.”</p>
+
+            <h2>What We Proved This Week</h2>
+            <p>We ran the Expo app on a physical Android phone through Expo Go and verified the complete working loop against the services on the computer. That was a meaningful milestone: the phone was no longer just a mockup or a settings screen. It could record, upload, receive a transcript, request orchestration, and play synthesized speech.</p>
+            <p>It was still a development client, not the finished product. We had not moved inference onto the phone, and we had not selected the final native implementation. The important proof was that a mobile user interface could exercise the same backend pipeline without turning the phone into a model host.</p>
+
+            <h2>What Comes Later</h2>
+            <p>Some phones already provide operating-system speech recognition and speech playback, and newer flagship devices can run local language models. A later Kotlin implementation could reach those platform capabilities more directly. We also kept two optional quality paths on the roadmap: hosted Whisper and Gemini TTS for users willing to pay API costs, and downloadable local models for users who prefer on-device processing.</p>
+            <p>Those were future choices, not part of this week's Expo prototype. Week 21 answered the first practical question: can we build a mobile interface and run the complete user journey against the backend we already have? The answer was yes. Next we could harden the parsing and data-handling path on top of a working phone client.</p>
         
                     </div>
                 </article>

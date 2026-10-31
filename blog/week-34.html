@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 34: Eliminating MLOps Bottlenecks: In-Memory Tokenization & GPU Acceleration | VITA Blog</title>
-    <meta name="description" content="How we audited our intent classifier training engine, resolved Docker CPU thread thrashing, unlocked PyTorch CUDA 12.1 for GTX 1050 GPUs, and achieved 6.5x training speedups with live telemetry.">
+    <title>Week 34: Making Backend Retraining Practical on the Host | VITA Blog</title>
+    <meta name="description" content="How pre-tokenization, Pascal-compatible CUDA wheels, bounded VRAM use, and live training logs made classifier retraining practical without changing model semantics.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,6 +160,10 @@
             grid-template-columns: 1fr 320px;
             gap: 3rem;
             margin-top: 2rem;
+        }
+
+        main {
+            min-width: 0;
         }
         
         /* Article Area */
@@ -363,61 +367,68 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">MLOps & Performance</span>
+                        <span class="article-category">Backend Performance</span>
                         <span class="article-date">August 26, 2026</span>
                     </div>
-                    <h1>Week 34: Week 34: Eliminating MLOps Bottlenecks: In-Memory Tokenization & GPU Acceleration</h1>
+                    <h1>Week 34: Making Backend Retraining Practical on the Host</h1>
                     <div class="article-body">
                         
-            <p>This week we conducted a complete performance and infrastructure audit of our MLOps training engine. While our multi-intent neural model achieved 79.2% global category accuracy on compound health queries, model training was taking hours and emitting zero terminal logs until pipeline completion. We set out to eliminate these bottlenecks permanently.</p>
-            
-            <p>Our audit revealed four major performance impediments:</p>
-            <ol>
-                <li><strong>On-the-Fly Tokenization Overhead:</strong> The dataset loader was re-running WordPiece subword tokenization for all 13,700 samples on every single epoch—costing 71,000+ redundant string parsing operations.</li>
-                <li><strong>PyTorch CUDA Architecture Mismatch:</strong> The default container PyTorch binary (<code>torch==2.13.0+cu130</code>) dropped compiled C++ kernels for Pascal architecture GPUs (Compute Capability 6.1 / GTX 1050), silently forcing training onto the CPU.</li>
-                <li><strong>Thread Thrashing:</strong> OpenMP CPU thread allocation inside Docker was unbounded, creating CPU scheduling contention.</li>
-                <li><strong>Buffered Output Logs:</strong> Python stdout buffering hid real-time epoch progress behind Docker's log stream until the script exited.</li>
-            </ol>
+            <p>Retraining is backend work too: if a model takes half an hour per step to train, feedback and dataset fixes become expensive to verify. The August 26 Phase PERF work targeted the classifier's <strong>training container</strong>, not its request-time serving path. Its scope was intentionally narrow: same tokenizer, tensors, dataset, model, optimizer, seed, and semantics; change the execution path and make it observable.</p>
+            <p>The audit found three bottlenecks. <code>IntentDataset</code> was tokenizing again on each sample access, producing more than 71,000 redundant tokenization calls across eight epochs. The container's PyTorch CUDA 13.0 wheel lacked kernels for the host GTX 1050's Pascal <code>sm_61</code> architecture, so GPU detection did not guarantee usable CUDA execution. Batch size 32 exceeded the card's roughly 1.95 GB VRAM budget, and buffered output hid training progress until the process finished.</p>
 
-            <div style="margin: 2rem 0; text-align: center;">
-                <svg viewBox="0 0 680 240" width="100%" height="auto" style="background-color: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); box-shadow: 0 10px 30px var(--shadow);">
-                    <text x="340" y="30" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="15" text-anchor="middle">MLOps Optimization Architecture (Phase PERF)</text>
-                    
-                    <!-- Pre-Tokenization Box -->
-                    <rect x="30" y="60" width="190" height="140" rx="8" fill="#16201d" stroke="var(--primary)" stroke-width="1.5"/>
-                    <text x="125" y="85" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">1. In-Memory Tensors</text>
-                    <line x1="30" y1="95" x2="220" y2="95" stroke="var(--border)" stroke-width="0.5"/>
-                    <text x="40" y="120" fill="var(--text-secondary)" font-family="monospace" font-size="10">pretokenize = True</text>
-                    <text x="40" y="140" fill="var(--text-light)" font-family="sans-serif" font-size="10">O(1) RAM Tensor Slicing</text>
-                    <text x="40" y="160" fill="var(--primary-light)" font-family="sans-serif" font-size="10">Zero Loop Tokenizer Work</text>
+            <h2>Move Repeated Work Out of the Batch Loop</h2>
+            <p>The fix pre-tokenizes the dataset once into in-memory <code>input_ids</code> and <code>attention_mask</code> tensors. The training batches then index the prepared tensors instead of asking the tokenizer to re-process the same text every epoch. The training runner also exposes an explicit device choice, tests CUDA allocation before committing to that path, and allows configurable CPU threads.</p>
 
-                    <!-- CUDA Hardware Box -->
-                    <rect x="245" y="60" width="190" height="140" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5"/>
-                    <text x="340" y="85" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">2. GPU Acceleration</text>
-                    <line x1="245" y1="95" x2="435" y2="95" stroke="var(--border)" stroke-width="0.5"/>
-                    <text x="255" y="120" fill="#60a5fa" font-family="monospace" font-size="10">torch 2.5.1+cu121</text>
-                    <text x="255" y="140" fill="var(--text-light)" font-family="sans-serif" font-size="10">GeForce GTX 1050 (sm_61)</text>
-                    <text x="255" y="160" fill="#60a5fa" font-family="sans-serif" font-size="10">1,048 MB VRAM Allocation</text>
+            <pre style="overflow-x:auto;padding:1rem 1.2rem;background:#080b0a;border:1px solid var(--border);border-radius:8px;color:#d1fae5;font-size:.88rem;line-height:1.55;"><code style="padding:0;background:none;color:inherit;"># Tokenize each split once; batches index the prepared tensors.
+train_ds = IntentDataset(
+    splits.train, tokenizer, registry, max_length=max_length, pretokenize=True
+)
+train_loader = DataLoader(
+    train_ds, batch_size=16, shuffle=True, pin_memory=is_cuda
+)
 
-                    <!-- Live Telemetry Box -->
-                    <rect x="460" y="60" width="190" height="140" rx="8" fill="#2d1b69" stroke="#8b5cf6" stroke-width="1.5"/>
-                    <text x="555" y="85" fill="#ffffff" font-weight="bold" font-family="sans-serif" font-size="12" text-anchor="middle">3. Real-Time Logs</text>
-                    <line x1="460" y1="95" x2="650" y2="95" stroke="var(--border)" stroke-width="0.5"/>
-                    <text x="470" y="120" fill="#c4b5fd" font-family="monospace" font-size="10">PYTHONUNBUFFERED=1</text>
-                    <text x="470" y="140" fill="var(--text-light)" font-family="sans-serif" font-size="10">Unbuffered flush=True</text>
-                    <text x="470" y="160" fill="#c4b5fd" font-family="sans-serif" font-size="10">Per-Epoch Loss & F1</text>
+# Keep device transfers asynchronous when CUDA is active.
+ids = batch["input_ids"].to(device, non_blocking=True)</code></pre>
+
+            <h2>Fit the Hardware, Then Measure</h2>
+            <p>PyTorch was pinned to <code>2.5.1+cu121</code>, which includes compatible kernels for Pascal <code>sm_61</code>. Batch size dropped from 32 to 16, bringing measured VRAM use to 1,048.6 MB out of 1,950 MB. The worker container enables unbuffered Python output so epoch loss, F1, throughput, and device allocation appear while the job is running.</p>
+
+            <figure style="margin: 2rem 0; text-align: center; overflow-x: auto;">
+                <svg viewBox="0 0 820 330" role="img" aria-labelledby="perf-title perf-desc" style="display: block; width: 100%; min-width: 700px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="perf-title">Classifier training performance before and after the Phase PERF changes</title>
+                    <desc id="perf-desc">Reported training step time fell from 2130 seconds on CPU to 327 seconds on a GTX 1050 GPU, a 6.5 times speedup. Validation evaluation time fell from 92.7 seconds to 20.9 seconds, a 4.4 times speedup.</desc>
+                    <text x="28" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Training got faster; the classifier contract stayed fixed</text>
+                    <text x="28" y="61" fill="#9ca3af" font-family="sans-serif" font-size="11">Measured training step time · seconds · lower is better</text>
+                    <line x1="220" y1="215" x2="740" y2="215" stroke="rgba(255,255,255,0.25)"/>
+                    <line x1="220" y1="90" x2="220" y2="215" stroke="rgba(255,255,255,0.25)"/>
+                    <line x1="350" y1="90" x2="350" y2="215" stroke="rgba(255,255,255,0.08)"/>
+                    <line x1="480" y1="90" x2="480" y2="215" stroke="rgba(255,255,255,0.08)"/>
+                    <line x1="610" y1="90" x2="610" y2="215" stroke="rgba(255,255,255,0.08)"/>
+                    <line x1="740" y1="90" x2="740" y2="215" stroke="rgba(255,255,255,0.08)"/>
+                    <text x="220" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">0</text>
+                    <text x="350" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">600</text>
+                    <text x="480" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">1,200</text>
+                    <text x="610" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">1,800</text>
+                    <text x="740" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">2,400 s</text>
+                    <text x="32" y="132" fill="#d1d5db" font-family="sans-serif" font-size="12" font-weight="700">CPU baseline</text>
+                    <rect x="220" y="110" width="461.5" height="30" rx="5" fill="#64748b"/>
+                    <text x="691" y="130" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">2,130 s</text>
+                    <text x="32" y="185" fill="#d1d5db" font-family="sans-serif" font-size="12" font-weight="700">GTX 1050 GPU</text>
+                    <rect x="220" y="163" width="70.85" height="30" rx="5" fill="#34d399"/>
+                    <text x="302" y="183" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">327 s</text>
+                    <rect x="602" y="258" width="172" height="34" rx="17" fill="#17201d" stroke="#34d399"/>
+                    <text x="688" y="280" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">6.5× faster</text>
+                    <text x="28" y="279" fill="#9ca3af" font-family="sans-serif" font-size="10">Validation: 92.7 s → 20.9 s (4.4×). Peak VRAM: 1,048.6 / 1,950 MB at batch size 16.</text>
+                    <text x="28" y="306" fill="#9ca3af" font-family="sans-serif" font-size="10">Timing gains are execution metrics—not accuracy gains or a production certification result.</text>
                 </svg>
-                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The Phase PERF optimization pipeline: in-memory tensor pre-computation, PyTorch CUDA 12.1 wheel installation for GTX 1050 (sm_61) GPUs, and unbuffered per-epoch progress logging.</p>
-            </div>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Phase PERF execution report measurements on the host's GTX 1050 training setup.</p>
+            </figure>
 
-            <p>We implemented three major engineering solutions:</p>
-            <ul>
-                <li><strong>In-Memory Pre-Tokenization:</strong> Updated <code>IntentDataset</code> to compute input IDs and attention masks once upfront in RAM, slicing pre-built PyTorch tensors in O(1) time during training batches.</li>
-                <li><strong>PyTorch CUDA 12.1 Upgrade:</strong> Upgraded the container environment to <code>torch==2.5.1+cu121</code> via the PyTorch CUDA 12.1 index, restoring full C++ kernel compilation for <code>sm_61</code> GPUs and enabling native execution on our GeForce GTX 1050.</li>
-                <li><strong>VRAM & Thread Optimization:</strong> Tuned batch size to <code>16</code> (consuming 1,048 MB VRAM out of 1.95 GB) and set <code>PYTHONUNBUFFERED: "1"</code> with <code>flush=True</code> to output live epoch throughput and F1 scores.</li>
-            </ul>
+            <h2>Parity Is the Guardrail</h2>
+            <p>A speedup only counts if it does not quietly become a different training experiment. PERF-GATE-1 checks that cached token IDs and attention masks match dynamic tokenization bit-for-bit. PERF-GATE-2 compares CPU and CUDA logits within a maximum absolute difference of <code>1e-4</code>. The broader audit also sets a validation F1 tolerance of <code>1e-3</code> for same-seed/configuration runs.</p>
+            <p>These are execution-path parity checks. They do not prove that the intent model is more accurate, fix its decision thresholds, or certify it for production. The gain is that backend retraining became practical to run and easier to observe while preserving the frozen model and dataset contract.</p>
 
-            <p>Training step times dropped from <strong>2,130 seconds (~35.5 minutes) on CPU</strong> to <strong>327 seconds (~5.4 minutes) on GPU</strong>—delivering a <strong>6.5x training speedup</strong> with full real-time terminal progress reporting.</p>
+            <p>The reported result: training step time moved from 2,130 seconds to 327 seconds, approximately <strong>6.5× faster</strong>; validation evaluation moved from 92.7 seconds to 20.9 seconds, approximately <strong>4.4× faster</strong>. CPU ONNX inference remains a separate serving path.</p>
         
                     </div>
                 </article>

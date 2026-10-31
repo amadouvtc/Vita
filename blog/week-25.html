@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hardening the End-to-End Daily Budget Flow | VITA Blog</title>
-    <meta name="description" content="Linking our static nutrition API and user profile module in the JNI layer to enable real-time calorie budget tracking.">
+    <title>Week 25: Training the Multi-Intent Detector and Span Segmenter | VITA Blog</title>
+    <meta name="description" content="We designed balanced train, validation, and calibration splits for the multi-intent detector and span segmenter, then evaluated baseline preservation, compound recall, conjunction rejection, and span boundaries.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,15 +363,63 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Software Architecture</span>
+                        <span class="article-category">Machine Learning & NLU</span>
                         <span class="article-date">June 23, 2026</span>
                     </div>
-                    <h1>Week 25: Hardening the End-to-End Daily Budget Flow</h1>
+                    <h1>Week 25: Training the Multi-Intent Detector and Span Segmenter</h1>
                     <div class="article-body">
                         
-            <p>This week, we successfully connected our static database engine (<code>libciqual_api</code>) and user profile engine (<code>libuser_profile</code>) at the JNI boundary on Android.</p>
-            <p>When the user logs a food item via voice, the app performs a three-step native flow: First, the static API queries the food composition and returns the nutrient JSON. Second, the profile module receives the nutrient values and inserts them into the daily log database. Third, the profile module recalculates the user's remaining calorie and nutrient budgets for the day.</p>
-            <p>This entire process happens inside local compiled C++ code in less than 2 milliseconds. The Kotlin UI layer simply observes the profile database and updates the progress bars in real-time. It is incredibly responsive, offline, and secure.</p>
+            <p>Week 24 built the multi-intent examples and trained Candidate B, the flat seven-label DistilBERT challenger. That model can report that composition and environmental intents are both present, but it does not identify the text span or entity that belongs to each request. This week we focused on the other half of the design from Weeks 22–23: detecting compound turns without breaking single-intent questions, then locating the separate communicative spans.</p>
+            <p>The existing v2.1.0 classifier had a valuable job: it handled ordinary single-intent requests reliably. Our first rule was not to replace it. A new detector would choose between that frozen fast path and a compound-query path; only when a turn looked genuinely multi-intent would we segment it and classify the resulting spans.</p>
+
+            <h2>Design the Splits Before the Training Run</h2>
+            <p>We generated deterministic, disjoint manifests for the detector and segmenter so that training, validation, and threshold calibration could not quietly reuse the same sample IDs. The detector split was balanced between single- and multi-intent examples. The segmenter split was balanced between one-span and multi-span examples.</p>
+
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 900 390" role="img" aria-labelledby="split-title split-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="split-title">Detector and span-segmenter training manifests</title>
+                    <desc id="split-desc">The detector manifest contains 18,000 training examples, 3,000 validation examples, and 3,000 threshold-calibration examples, balanced equally between single and multi-intent samples. The segmenter manifest contains 15,000 training, 2,500 validation, and 2,500 boundary-calibration examples, balanced between single-span and multi-span samples.</desc>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Two tasks need two independent, balanced split manifests</text>
+                    <text x="34" y="78" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">MULTI-INTENT DETECTOR</text>
+                    <text x="34" y="100" fill="#9ca3af" font-family="sans-serif" font-size="10">Single vs multi · balanced 50/50 within each split</text>
+                    <rect x="250" y="64" width="360" height="40" rx="6" fill="#06b6d4"/>
+                    <rect x="610" y="64" width="60" height="40" fill="#3b82f6"/>
+                    <rect x="670" y="64" width="60" height="40" rx="0 6 6 0" fill="#8b5cf6"/>
+                    <text x="430" y="89" text-anchor="middle" fill="#082f49" font-family="sans-serif" font-size="11" font-weight="700">Train 18,000 (9k + 9k)</text>
+                    <text x="640" y="89" text-anchor="middle" fill="#eff6ff" font-family="sans-serif" font-size="9" font-weight="700">Val 3k</text>
+                    <text x="700" y="89" text-anchor="middle" fill="#f5f3ff" font-family="sans-serif" font-size="9" font-weight="700">Cal 3k</text>
+                    <text x="34" y="160" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">COMMUNICATIVE-SPAN SEGMENTER</text>
+                    <text x="34" y="182" fill="#9ca3af" font-family="sans-serif" font-size="10">One span vs multiple spans · disjoint IDs</text>
+                    <rect x="250" y="146" width="360" height="40" rx="6" fill="#10b981"/>
+                    <rect x="610" y="146" width="60" height="40" fill="#3b82f6"/>
+                    <rect x="670" y="146" width="60" height="40" rx="0 6 6 0" fill="#8b5cf6"/>
+                    <text x="430" y="171" text-anchor="middle" fill="#052e22" font-family="sans-serif" font-size="11" font-weight="700">Train 15,000 (7.5k + 7.5k)</text>
+                    <text x="640" y="171" text-anchor="middle" fill="#eff6ff" font-family="sans-serif" font-size="9" font-weight="700">Val 2.5k</text>
+                    <text x="700" y="171" text-anchor="middle" fill="#f5f3ff" font-family="sans-serif" font-size="9" font-weight="700">Cal 2.5k</text>
+                    <rect x="30" y="228" width="840" height="122" rx="8" fill="#101715" stroke="rgba(255,255,255,0.16)"/>
+                    <text x="54" y="257" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Why split by task?</text>
+                    <text x="54" y="282" fill="#d1d5db" font-family="sans-serif" font-size="11">The detector chooses a route. The segmenter predicts where each request begins and ends.</text>
+                    <text x="54" y="304" fill="#d1d5db" font-family="sans-serif" font-size="11">Separate calibration sets tune the detector threshold and assess boundary quality without training leakage.</text>
+                    <text x="54" y="330" fill="#9ca3af" font-family="sans-serif" font-size="10">Split manifests are deterministic and cryptographically checked for overlap.</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Manifest sizes and balancing rules from the Phase 3 split builder.</p>
+            </figure>
+
+            <h2>Do Not Split on Every “And”</h2>
+            <p>The detector needed to preserve difficult single requests as negatives: attribute lists like <em>“protein, carbs, and fat in oats”</em>, comparisons like <em>“compare protein in salmon and tuna”</em>, and operational phrasing like <em>“look in the database and tell me if eggs have gluten.”</em> The positive set focused on independent predicates, cross-domain follow-ups, pronouns, and unsupported second clauses.</p>
+            <p>The phase report records a calibrated detector threshold of <em>&tau;<sub>multi</sub> = 0.35</em>. The quality gates required no false positives on 303 historical single-intent prompts, full recall on 300 multi-intent gold positives, and at most one false positive among 100 hard conjunction negatives. The reported results were 0/303, 300/300, and 0/100 respectively; the calibration split selected the threshold by maximizing recall-weighted <em>F<sub>2</sub></em>.</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.02rem;">F<sub>2</sub> = 5PR / (4P + R)</p>
+
+            <h2>Boundary Quality Is More Than Split Accuracy</h2>
+            <p>For the segmenter, a “correct” label is not enough if the character offsets are wrong. We evaluated boundary precision and recall with a two-character tolerance, combined them into F<sub>1</sub>, and measured overlap between predicted and gold spans with Intersection over Union:</p>
+            <p style="font-family: monospace; color: var(--primary-light); font-size: 1.02rem;">IoU = |predicted span &cap; gold span| / |predicted span &cup; gold span|</p>
+            <p>The Phase 3.3 report records 99.32% boundary precision, 97.33% recall, 98.32% F<sub>1</sub>, and mean span IoU of 0.9887 on 300 multi-clause gold prompts. It also checked the exact round trip: <code>query[start:end] == span.text</code>.</p>
+
+            <h2>Important Code/Report Reconciliation</h2>
+            <p>The reports describe this as a learned BIO segmenter, and the split builder creates train, validation, and calibration manifests for it. However, the checked-in <code>SpanSegmenter</code> currently uses deterministic boundary patterns, and the checked-in <code>MultiIntentDetector</code> uses explicit cue rules; I did not find a detector/segmenter model trainer or trained weight artifact in this repository. The evaluation harness imports those implementations directly.</p>
+            <p>So the gate scores above are the results reported for the implementation under test, but the repository does not currently substantiate a trained neural detector or span-tagging model. I’m keeping that distinction visible rather than turning a report label into a claim about a model artifact.</p>
+
+            <p>Next week we would connect these pieces into the complete multi-intent pipeline: resolve pronouns, classify each span with the frozen atomic model, preserve unsupported and ambiguous clauses, and make sure no request is silently dropped or dispatched unsafely.</p>
         
                     </div>
                 </article>

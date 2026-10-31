@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Breakthrough: On-Device Speech and Inference on Phones | VITA Blog</title>
-    <meta name="description" content="We successfully run Whisper and Qwen on device, and outline our target to retrain Mistral 3B and adopt native speech APIs.">
+    <title>Week 16: Extracting Testable Application Services | VITA Blog</title>
+    <meta name="description" content="We extracted recording, orchestration, training, and configuration workflows from the Streamlit monolith into pure Python services with typed DTOs and WorkflowResult contracts.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -363,16 +363,97 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">AI Engineering</span>
+                        <span class="article-category">Software Architecture</span>
                         <span class="article-date">April 20, 2026</span>
                     </div>
-                    <h1>Week 16: Breakthrough: On-Device Speech and Inference on Phones</h1>
+                    <h1>Week 16: Extracting Testable Application Services</h1>
                     <div class="article-body">
                         
-            <p>This was a breakthrough week. We set up an instrumented test environment on a physical Android phone to benchmark local AI model execution. We compiled Whisper Tiny and Qwen 2.5 1.5B (using llama.cpp) for the mobile CPU and NPU architecture.</p>
-            <p>The phone recorded audio, transcribed it via Whisper, and parsed it through Qwen in under 1 second fully offline. However, this success is just our first milestone. We've outlined two major goals for our future production releases:</p>
-            <p>1. **Retraining Mistral 3B:** While Qwen 1.5B is fast, a distilled **Mistral 3B** model would offer far superior reasoning. We plan to retrain and compress Mistral 3B to fit into low RAM limits on older smartphones.</p>
-            <p>2. **On-Device OS Speech APIs:** Currently, we deploy Whisper locally. In the future, we will transition directly to the phone's built-in native speech APIs (Apple Speech / Android Speech). This removes external speech libraries completely, saving battery and ensuring execution remains 100% free for the user.</p>
+            <p>In Week 15, we pulled raw HTTP calls out of the Streamlit monolith and gave each backend a clear API client. That made requests easier to locate, but the monolith still decided what happened next: start recording, keep the current transcript after a polling hiccup, move into review, classify the edited text, build a response for TTS, or report a failure.</p>
+            <p>This week we extracted those application workflows into ordinary Python classes. The goal was to keep the Streamlit interface responsible for interaction, the API clients responsible for transport, and put the steps between them somewhere we could test without launching a browser or live backend.</p>
+
+            <h2>Transport Is Not the Workflow</h2>
+            <p>An API client knows how to send <code>POST /record/stop</code> and return the response. It should not decide that a valid transcript moves the conversation into review, convert a missing response into a user-facing error, or decide which text the assistant should speak. Those are application decisions, not HTTP mechanics.</p>
+            <p>We defined a small set of services around the work the GUI already performed:</p>
+            <ul>
+                <li><strong><code>RecordingService</code>:</strong> starts and stops recording, turns the final transcript into a typed result, and keeps the workflow in recording state when a partial-transcript poll temporarily fails.</li>
+                <li><strong><code>OrchestrationService</code>:</strong> normalizes or repairs transcript text, submits it to the Core API, converts intent and JSON output to typed objects, and selects the text to send to TTS.</li>
+                <li><strong><code>TrainingService</code>:</strong> validates and submits corrections, then requests classifier retraining.</li>
+                <li><strong><code>ConfigurationService</code>:</strong> combines service health, lists available models and voices, and handles runtime selections and thresholds.</li>
+            </ul>
+
+            <figure style="margin: 2rem 0; text-align: center;">
+                <svg viewBox="0 0 840 350" role="img" aria-labelledby="service-title service-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="service-title">Week 16 application-service workflow boundary</title>
+                    <desc id="service-desc">The Streamlit monolith still calls API clients directly at this stage. In parallel, newly extracted Python services accept injected API clients, convert transport data to DTOs, apply workflow rules, and return a typed WorkflowResult. UI integration is planned for a later phase.</desc>
+                    <defs><marker id="service-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Extract the use case before rewiring the UI</text>
+                    <rect x="28" y="85" width="180" height="78" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="118" y="113" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Streamlit monolith</text>
+                    <text x="118" y="136" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">still owns live UI flow</text>
+                    <path d="M210 125 H245" stroke="#6b7280" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#service-arrow)"/>
+                    <rect x="252" y="85" width="150" height="78" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="327" y="113" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">API clients</text>
+                    <text x="327" y="136" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">HTTP + JSON</text>
+                    <path d="M404 125 H439" stroke="#6b7280" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#service-arrow)"/>
+                    <rect x="446" y="85" width="150" height="78" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="521" y="113" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Backend APIs</text>
+                    <text x="521" y="136" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">STT · Core · TTS</text>
+                    <text x="327" y="190" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">existing runtime path</text>
+                    <rect x="252" y="231" width="285" height="75" rx="8" fill="#111816" stroke="#06b6d4" stroke-width="1.5"/>
+                    <text x="394" y="258" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="13" font-weight="700">New pure-Python service</text>
+                    <text x="394" y="281" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11">workflow rules + failure mapping + DTO conversion</text>
+                    <path d="M394 226 V198" stroke="#06b6d4" stroke-width="1.7" marker-end="url(#service-arrow)"/>
+                    <rect x="570" y="231" width="225" height="75" rx="8" fill="#111816" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="682" y="258" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">WorkflowResult[T]</text>
+                    <text x="682" y="281" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11">success · next state · payload · error</text>
+                    <path d="M540 269 H563" stroke="#fbbf24" stroke-width="1.7" marker-end="url(#service-arrow)"/>
+                    <text x="30" y="268" fill="#9ca3af" font-family="sans-serif" font-size="11">Tested with mocked clients</text>
+                    <text x="30" y="287" fill="#9ca3af" font-family="sans-serif" font-size="11">No Streamlit runtime needed</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The service layer was extracted and tested first; connecting page controllers to it was deliberately left for a later integration step.</p>
+            </figure>
+
+            <h2>A Stable Result Shape</h2>
+            <p>Every service returned the same generic contract. Instead of making each page interpret a different raw dictionary, a workflow could say whether it succeeded, what UI state should follow, what typed data it produced, and what went wrong. That made a transient polling issue different from a failed final transcript, and a valid response different from an unreachable service.</p>
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>response = self._core_client.orchestrate(
+    text=text,
+    threshold=threshold,
+    timeout=90.0,
+)
+if response is None:
+    return WorkflowResult(
+        success=False,
+        next_state=AppState.ERROR,
+        error="Intent orchestration failed or timed out.",
+    )
+
+payload = orchestrator_response_from_dict(response)
+return WorkflowResult(
+    success=True,
+    next_state=AppState.DISPLAY_RESULTS,
+    payload=payload,
+)</code></pre>
+            <p>The response model was created from the backend's actual JSON shape: intent predictions, JSON outputs, and the active LLM name. The conversion happened once at the boundary, so code above it could reason about an <code>OrchestratorResponse</code> instead of repeatedly indexing loosely structured dictionaries.</p>
+
+            <h2>Test the Workflow Without the UI</h2>
+            <p>Once a service accepted API clients through its constructor, tests could replace those clients with mocks. We could verify which endpoint method was called, how successful JSON became a DTO, which next state was returned, and what happened when a service timed out, all without starting Streamlit or Docker.</p>
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>core_client.orchestrate.return_value = {
+    "intents": [{"label": "query_calories", "confidence": 0.90}],
+    "json_outputs": [{"spoken_response": "100 kcal"}],
+    "llm_model": "qwen",
+}
+
+result = service.orchestrate_intent("apples")
+
+assert result.success
+assert result.next_state is AppState.DISPLAY_RESULTS
+assert isinstance(result.payload, OrchestratorResponse)</code></pre>
+            <p>The Phase 3 suite covered DTO conversion and all four services with 41 passing unit tests. We also audited the service directory: zero Streamlit imports and zero <code>st.session_state</code> references. Those checks mattered because a service that secretly depends on the UI is not independently testable.</p>
+
+            <h2>Foundation First, Integration Later</h2>
+            <p>This was not yet the week the page controllers started using these services. The Streamlit monolith still called the API clients directly while we built the new workflow layer alongside it. That kept the end-to-end test console usable while we checked the service contracts independently. Wiring the services into pages was a later step.</p>
+            <p>By the end of this extraction, recording, transcript repair, orchestration, TTS feedback, training, and configuration had explicit Python workflow objects. Week 17 would take the next piece out of the monolith: reusable UI components that render data without owning workflow decisions or application state.</p>
         
                     </div>
                 </article>

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 33: Capstone Architecture Reconciliation & End-to-End Verification | VITA Blog</title>
-    <meta name="description" content="Finalizing end-to-end integration contracts across C++ JNI boundaries, SQLite database drivers, and ONNX Runtime inference layers.">
+    <title>Week 33: Backend Integration - From Contracts to End-to-End Proof | VITA Blog</title>
+    <meta name="description" content="How VITA's backend service boundaries were verified through voice, feedback, retraining, publication, and live Docker end-to-end scenarios.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,6 +160,10 @@
             grid-template-columns: 1fr 320px;
             gap: 3rem;
             margin-top: 2rem;
+        }
+
+        main {
+            min-width: 0;
         }
         
         /* Article Area */
@@ -363,15 +367,60 @@
                 <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
                 <article>
                     <div class="article-meta">
-                        <span class="article-category">Systems Architecture</span>
+                        <span class="article-category">Backend Integration</span>
                         <span class="article-date">August 17, 2026</span>
                     </div>
-                    <h1>Week 33: Week 33: Capstone Architecture Reconciliation & End-to-End Verification</h1>
+                    <h1>Week 33: Backend Integration - From Contracts to End-to-End Proof</h1>
                     <div class="article-body">
                         
-            <p>This week we completed our Capstone Architecture Reconciliation across all microservices. We conducted end-to-end integration testing linking the Android Kotlin app, JNI C++ libraries (<code>libciqual_api</code>, <code>libuser_profile</code>, <code>libinventory</code>, <code>libmealplan</code>), and the local ONNX intent classification engine.</p>
+            <p>A backend is integrated when its contracts survive real requests, failures, retries, and state changes, not just when each service starts. This week we traced VITA's voice path from speech recognition through intent routing and grounded response generation, then tested the separate feedback-to-model-publication path. The evidence is from the Phase 8 Docker end-to-end report and the later capstone closeout, so this story stays with the verified service and container boundaries.</p>
+            <p>The important design choice was to keep responsibilities distinct: STT turns audio into text; the classifier routes intent; orchestration coordinates the request and its structured facts; knowledge access supplies the database-grounded answer; TTS returns audio. The correction path does not mutate the running model: it records a review item, passes through adjudication and dataset gates, and only then asks the model registry to publish a validated candidate.</p>
 
-            <p>All automated test suites across C++, Kotlin, Python, and Docker passed 100%, verifying strict data contract alignment across memory boundaries.</p>
+            <h2>Two Backend Paths, One Set of Contracts</h2>
+            <figure style="margin: 2rem 0; text-align: center; overflow-x: auto;">
+                <svg viewBox="0 0 920 420" role="img" aria-labelledby="backend-title backend-desc" style="display: block; width: 100%; min-width: 760px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
+                    <title id="backend-title">VITA backend voice and feedback-to-release flows</title>
+                    <desc id="backend-desc">The voice request moves from STT through classifier intent routing and orchestration to grounded knowledge and a language model, then TTS. A separate path records corrections, adjudicates them, versions the dataset, retrains and evaluates a candidate, then publishes it through compare-and-swap.</desc>
+                    <defs><marker id="backend-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="28" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Integration is two governed flows, not one monolith</text>
+                    <text x="30" y="76" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">REQUEST PATH · LIVE VOICE TURN</text>
+                    <rect x="30" y="92" width="145" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="102" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Audio → STT</text><text x="102" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">transcript DTO</text>
+                    <path d="M179 122 H205" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="212" y="92" width="145" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="284" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Classifier</text><text x="284" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">intent DTO</text>
+                    <path d="M361 122 H387" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="394" y="92" width="160" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="474" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Orchestrator</text><text x="474" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">typed execution state</text>
+                    <path d="M558 122 H584" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="591" y="92" width="145" height="60" rx="8" fill="#17201d" stroke="#34d399"/><text x="663" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Knowledge + LLM</text><text x="663" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">retrieved facts → response</text>
+                    <path d="M740 122 H766" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="773" y="92" width="117" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="831" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">TTS → audio</text><text x="831" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">phone speaker</text>
+
+                    <text x="30" y="207" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">LEARNING PATH · CORRECTION TO CONTROLLED PUBLICATION</text>
+                    <rect x="30" y="224" width="145" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="102" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Correction</text><text x="102" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">pending review</text>
+                    <path d="M179 254 H205" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="212" y="224" width="145" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="284" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Adjudication</text><text x="284" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">consensus + screening</text>
+                    <path d="M361 254 H387" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="394" y="224" width="145" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="466" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Dataset release</text><text x="466" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">version + manifest</text>
+                    <path d="M543 254 H569" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="576" y="224" width="145" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="648" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">MLOps worker</text><text x="648" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">train + evaluate</text>
+                    <path d="M725 254 H751" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="758" y="224" width="132" height="60" rx="8" fill="#17201d" stroke="#34d399"/><text x="824" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">CAS publish</text><text x="824" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">atomic bundle swap</text>
+                    <rect x="110" y="325" width="700" height="54" rx="8" fill="#101715" stroke="rgba(255,255,255,0.16)"/><text x="460" y="348" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Phase 8 evidence: 6/6 fast-contract tests · 18/18 Docker E2E tests</text><text x="460" y="367" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">A test result belongs to its exact suite and execution environment.</text>
+                </svg>
+                <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The request path serves a turn; the learning path changes future model behavior only after review, evaluation, and guarded publication.</p>
+            </figure>
+
+            <h2>What the E2E Suite Actually Proved</h2>
+            <p>The August 10 Phase 8 report records <strong>6/6 fast contract integration tests</strong> and <strong>18/18 full-stack Docker E2E tests</strong>, plus clean Ruff and Mypy results. The scenarios cover a full voice turn, correction logging, contamination screening, asynchronous retraining, five-file bundle validation, compare-and-swap publication under a five-worker race, live serving during model swap, rollback, memory soak, and provenance checks.</p>
+            <p>That is stronger evidence than “all modules import”: it checks both the success path and important failure boundaries. For example, a complete candidate bundle is accepted while a bundle missing <code>model.onnx</code> is rejected; a publication race produces one successful generation increment and four stale-generation conflicts; and live requests continue while the active runtime bundle changes.</p>
+
+            <pre style="overflow-x:auto;padding:1rem 1.2rem;background:#080b0a;border:1px solid var(--border);border-radius:8px;color:#d1fae5;font-size:.88rem;line-height:1.55;"><code style="padding:0;background:none;color:inherit;"># Candidate validation happens before registry publication.
+candidate = await asyncio.to_thread(_build_bundle, name, bundle_root)
+await asyncio.to_thread(_registry.publish, candidate)</code></pre>
+            <p>The implementation loads a candidate away from the request path, validates its release bundle, and then publishes it through the registry. This keeps model loading and request serving on distinct responsibilities.</p>
+
+            <h2>Keep Test Counts Attached to Their Reports</h2>
+            <p>The capstone report published August 18 later summarized a broad local run as <strong>207 passed, 8 skipped, 0 failures</strong>, while its phase matrix says <strong>206 passed</strong>. It separately lists <strong>165 containerized tests</strong>. We are preserving that one-test discrepancy rather than silently reconciling totals from different suites. The Phase 8 result remains the narrower, directly attributable 6/6 and 18/18 report.</p>
+            <p>The engineering lesson is simple: report the suite, environment, and boundary with every number. Unit tests establish local invariants; Docker E2E tests establish the tested container journeys; neither number should be widened into an unsupported claim about every mobile device, deployment, or release candidate.</p>
         
                     </div>
                 </article>
