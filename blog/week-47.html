@@ -4,179 +4,321 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 47: VITA Kitchen v4.3 — Live Culinary Intelligence, Custom Recipes, and the Off-Plan Rebalancer | VITA Blog</title>
-    <meta name="description" content="Shipping VITA Kitchen Culinary Intelligence v4.3 on Expo Go with zero fake state, real WebP recipe photography, closed-loop Groceries-to-Pantry sync, user custom recipes (TSK-KITCHEN-08), off-plan dining-out rebalancing (TSK-KITCHEN-09), and GDPR Art. 9 electrolyte gates.">
+    <meta name="description" content="Shipping VITA Kitchen Culinary Intelligence v4.3 on Android Expo Go with zero fake state, real WebP recipe photography, closed-loop Groceries-to-Pantry sync, user custom recipes (TSK-KITCHEN-08), off-plan dining-out rebalancing (TSK-KITCHEN-09), and GDPR Art. 9 electrolyte gates.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --primary:#10b981; --primary-light:#34d399; --accent:#f59e0b; --background:#090d0c; --surface:#111816; --text-primary:#f3f4f6; --text-secondary:#9ca3af; --text-light:#6b7280; --border:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.4); --font-heading:'Poppins','Inter',-apple-system,sans-serif; --font-body:'Inter',-apple-system,sans-serif; --radius-md:12px; --radius-lg:20px; }
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family:var(--font-body); background:var(--background); color:var(--text-primary); line-height:1.7; padding-top:6rem; }
-        h1,h2,h3 { font-family:var(--font-heading); color:#fff; font-weight:700; margin-bottom:1.2rem; }
-        h1 { font-size:2.5rem; line-height:1.2; } h2 { font-size:1.75rem; margin-top:2.2rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
-        h3 { font-size:1.2rem; margin-top:1.5rem; color:var(--primary-light); }
-        p { margin-bottom:1.5rem; color:var(--text-secondary); }
-        ul,ol { margin:0 0 1.5rem 1.5rem; color:var(--text-secondary); } li { margin-bottom:.5rem; }
-        .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
-        header { position:fixed; top:0; left:0; width:100%; background:rgba(9,13,12,.9); z-index:1000; padding:1.25rem 0; border-bottom:1px solid var(--border); }
-        .header-container { display:flex; justify-content:space-between; align-items:center; }
-        .logo { font-family:var(--font-heading); font-weight:700; font-size:1.6rem; color:var(--primary); text-decoration:none; }
-        .nav-links { display:flex; gap:2rem; align-items:center; } .nav-links a { color:var(--text-primary); text-decoration:none; font-weight:500; }
-        .nav-links a.active,.nav-links a:hover { color:var(--primary); } .nav-btn { padding:.6rem 1.25rem; background:var(--primary); color:#0c0f0e!important; border-radius:8px; font-weight:600; }
-        .mobile-nav-toggle { display:none; background:none; border:0; color:var(--text-primary); font-size:1.5rem; padding:.5rem; }
-        .layout-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:3rem; margin-top:2rem; } main { min-width:0; }
-        article,.sidebar-widget { background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow); }
-        article { padding:2.5rem; border-radius:var(--radius-lg); } .article-meta { display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; }
-        .article-category { color:var(--primary); background:rgba(16,185,129,.1); padding:.25rem .75rem; border-radius:100px; font-size:.75rem; font-weight:600; text-transform:uppercase; }
-        .article-date { color:var(--text-light); font-size:.875rem; } .article-body { font-size:1.05rem; }
-        .article-body code { background:rgba(255,255,255,.06); padding:.15rem .35rem; border-radius:4px; color:var(--accent); font-family:monospace; font-size:.92em; }
-        .back-link { display:inline-flex; color:var(--primary); text-decoration:none; font-weight:600; margin-bottom:1.5rem; }
-        .sidebar { display:flex; flex-direction:column; gap:2rem; } .sidebar-widget { padding:2rem; border-radius:var(--radius-md); }
-        .sidebar-widget h3 { font-size:1.15rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; color:#fff; margin-top:0; }
-        .subscribe-form input,.subscribe-form button { width:100%; padding:.75rem; border-radius:6px; margin-bottom:.75rem; }
-        .subscribe-form input { background:#151b18; border:1px solid var(--border); color:#fff; } .subscribe-form button { background:var(--primary); border:0; font-weight:700; cursor:pointer; }
-        figure { margin:2rem 0; text-align:center; overflow-x:auto; } figure svg { display:block; width:100%; min-width:740px; height:auto; background:#0d1210; border:1px solid var(--border); border-radius:8px; }
-        figcaption { color:var(--text-light); font-size:.875rem; margin-top:.5rem; }
-        pre { overflow-x:auto; padding:1rem 1.2rem; background:#080b0a; border:1px solid var(--border); border-radius:8px; color:#d1fae5; font-size:.88rem; line-height:1.55; margin:1.5rem 0; }
-        pre code { color:inherit!important; background:none!important; padding:0!important; }
-        .callout { padding:1rem 1.2rem; border-left:3px solid var(--accent); background:rgba(245,158,11,.08); border-radius:0 8px 8px 0; margin:1.5rem 0; color:var(--text-secondary); }
-        .user-story { padding:1.15rem 1.35rem; border-left:3px solid var(--primary); background:rgba(16,185,129,.07); border-radius:0 10px 10px 0; margin:1.5rem 0; }
-        .user-story-label { font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--primary-light); margin-bottom:.4rem; display:block; }
-        .user-story p { margin-bottom:0; color:var(--text-primary); font-size:.98rem; }
-        .metrics-table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:.92rem; }
-        .metrics-table th,.metrics-table td { padding:.7rem .85rem; border:1px solid var(--border); text-align:left; }
-        .metrics-table th { background:rgba(16,185,129,.1); color:#fff; font-weight:600; }
-        .metrics-table td { color:var(--text-secondary); }
-        .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--border); flex-wrap:wrap; }
-        .post-nav a { color:var(--primary); text-decoration:none; font-weight:600; }
-        footer { background:#060807; padding:3rem 0; border-top:1px solid var(--border); margin-top:5rem; text-align:center; color:var(--text-light); } footer a { color:var(--text-secondary); text-decoration:none; margin:0 1rem; }
-        @media(max-width:900px) { .layout-grid { grid-template-columns:1fr; } body { padding-top:5rem; } }
-        @media(max-width:768px) { .mobile-nav-toggle { display:block; } .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#090d0cf5; flex-direction:column; justify-content:center; gap:2rem; padding:3rem; transition:right .3s ease; z-index:1050; } .nav-links.active { right:0; } .nav-links a { font-size:1.2rem; width:100%; text-align:center; } article { padding:1.5rem; } h1 { font-size:2rem; } }
+        :root {
+            --primary: #10b981;
+            --primary-light: #34d399;
+            --accent: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --danger: #ef4444;
+            --background: #090d0c;
+            --surface: #111816;
+            --surface-card: #131d1a;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-light: #6b7280;
+            --border: rgba(255, 255, 255, .08);
+            --shadow: rgba(0, 0, 0, .4);
+            --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
+            --font-body: 'Inter', -apple-system, sans-serif;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background: var(--background); color: var(--text-primary); line-height: 1.75; padding-top: 6rem; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); color: #fff; font-weight: 700; margin-bottom: 1.15rem; letter-spacing: -0.015em; }
+        h1 { font-size: 2.4rem; line-height: 1.22; background: linear-gradient(135deg, #fff 45%, var(--primary-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 1.65rem; margin-top: 2.6rem; border-bottom: 1px solid var(--border); padding-bottom: .55rem; display: flex; align-items: center; gap: .65rem; }
+        h2 i { color: var(--primary); font-size: 1.3rem; }
+        h3 { font-size: 1.2rem; margin-top: 1.75rem; color: var(--primary-light); }
+        p { margin-bottom: 1.35rem; color: #d1d5db; font-size: 1.03rem; }
+        ul, ol { margin: 0 0 1.45rem 1.5rem; color: #d1d5db; }
+        li { margin-bottom: .55rem; }
+        .container { max-width: 1220px; margin: 0 auto; padding: 0 1.5rem; }
+        header { position: fixed; top: 0; left: 0; width: 100%; background: rgba(9, 13, 12, .92); backdrop-filter: blur(12px); z-index: 1000; padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
+        .header-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.6rem; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: var(--text-primary); text-decoration: none; font-weight: 500; }
+        .nav-links a.active, .nav-links a:hover { color: var(--primary); }
+        .nav-btn { padding: .6rem 1.25rem; background: var(--primary); color: #0c0f0e !important; border-radius: 8px; font-weight: 600; }
+        .mobile-nav-toggle { display: none; background: none; border: 0; color: var(--text-primary); font-size: 1.5rem; padding: .5rem; cursor: pointer; }
+        .layout-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 2.75rem; margin-top: 2rem; }
+        main { min-width: 0; }
+        article, .sidebar-widget { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 30px var(--shadow); }
+        article { padding: 2.6rem; border-radius: var(--radius-lg); }
+        .article-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.35rem; flex-wrap: wrap; }
+        .article-category { color: var(--primary); background: rgba(16, 185, 129, .12); padding: .28rem .8rem; border-radius: 100px; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+        .article-date { color: var(--text-light); font-size: .875rem; }
+        .article-body code { background: rgba(255, 255, 255, .07); padding: .15rem .4rem; border-radius: 4px; color: var(--accent); font-family: monospace; font-size: .9em; }
+        .back-link { display: inline-flex; color: var(--primary); text-decoration: none; font-weight: 600; margin-bottom: 1.4rem; }
+        .sidebar { display: flex; flex-direction: column; gap: 1.8rem; }
+        .sidebar-widget { padding: 1.75rem; border-radius: var(--radius-md); }
+        .sidebar-widget h3 { font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: .5rem; color: #fff; margin-top: 0; margin-bottom: 1rem; }
+        .toc-list { list-style: none; margin: 0; padding: 0; }
+        .toc-list li { margin-bottom: .55rem; font-size: .9rem; }
+        .toc-list a { color: var(--text-secondary); text-decoration: none; transition: color .2s; }
+        .toc-list a:hover { color: var(--primary-light); }
+        .subscribe-form input, .subscribe-form button { width: 100%; padding: .75rem; border-radius: 6px; margin-bottom: .75rem; }
+        .subscribe-form input { background: #151b18; border: 1px solid var(--border); color: #fff; }
+        .subscribe-form button { background: var(--primary); border: 0; font-weight: 700; cursor: pointer; color: #062118; }
+        figure { margin: 2rem 0; text-align: center; overflow-x: auto; }
+        figure svg { display: block; width: 100%; min-width: 740px; height: auto; background: #0d1210; border: 1px solid var(--border); border-radius: 10px; }
+        figcaption { color: var(--text-light); font-size: .875rem; margin-top: .6rem; }
+        .code-block { margin: 1.6rem 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #080b0a; }
+        .code-header { background: #121a17; padding: .55rem 1rem; font-family: monospace; font-size: .82rem; color: var(--primary-light); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+        pre { overflow-x: auto; padding: 1.1rem 1.25rem; background: #080b0a; color: #d1fae5; font-size: .86rem; line-height: 1.58; margin: 0; }
+        pre code { color: inherit !important; background: none !important; padding: 0 !important; }
+        .callout { padding: 1.15rem 1.35rem; border-left: 3px solid var(--accent); background: rgba(245, 158, 11, .08); border-radius: 0 10px 10px 0; margin: 1.6rem 0; color: #e5e7eb; }
+        .user-story { padding: 1.2rem 1.4rem; border-left: 3px solid var(--primary); background: rgba(16, 185, 129, .08); border-radius: 0 10px 10px 0; margin: 1.6rem 0; }
+        .user-story-label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-light); margin-bottom: .45rem; display: block; }
+        .user-story p { margin-bottom: 0; color: #f3f4f6; font-size: .98rem; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.75rem 0; }
+        .kpi-card { background: var(--surface-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; text-align: center; }
+        .kpi-value { font-family: var(--font-heading); font-size: 1.55rem; font-weight: 700; color: var(--primary-light); display: block; }
+        .kpi-label { font-size: .8rem; color: var(--text-secondary); margin-top: .25rem; display: block; }
+        .metrics-table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; font-size: .9rem; }
+        .metrics-table th, .metrics-table td { padding: .72rem .85rem; border: 1px solid var(--border); text-align: left; }
+        .metrics-table th { background: rgba(16, 185, 129, .12); color: #fff; font-weight: 600; }
+        .metrics-table td { color: #d1d5db; }
+        .metrics-table tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
+        .post-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+        .post-nav a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        footer { background: #060807; padding: 3rem 0; border-top: 1px solid var(--border); margin-top: 5rem; text-align: center; color: var(--text-light); }
+        footer a { color: var(--text-secondary); text-decoration: none; margin: 0 1rem; }
+        @media(max-width:960px) { .layout-grid { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, 1fr); } body { padding-top: 5rem; } }
+        @media(max-width:768px) { .mobile-nav-toggle { display: block; } .nav-links { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: #090d0cf5; flex-direction: column; justify-content: center; gap: 2rem; padding: 3rem; transition: right .3s ease; z-index: 1050; } .nav-links.active { right: 0; } .nav-links a { font-size: 1.2rem; width: 100%; text-align: center; } article { padding: 1.5rem; } h1 { font-size: 1.9rem; } }
     </style>
 </head>
 <body>
-    <header><div class="container header-container"><a href="../index.html" class="logo">VITA</a><button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button><nav class="nav-links"><a href="../index.html">Home</a><a href="../blog.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../index.html#membership" class="nav-btn">Get the App</a></nav></div></header>
-    <div class="container"><div class="layout-grid"><main><a href="../blog.html" class="back-link">&larr; Back to Blog</a><article>
-        <div class="article-meta"><span class="article-category">Kitchen OS &amp; Mobile UI</span><span class="article-date">November 25, 2026</span></div>
-        <h1>Week 47: VITA Kitchen v4.3 — Live Culinary Intelligence, Custom Recipes, and the Off-Plan Rebalancer</h1>
-        <div class="article-body">
-            <p>Week 47 was the week VITA Kitchen stopped looking like a prototype and became a live, closed-loop culinary operating system running on real Android phones over Expo Go. We eliminated every hardcoded demo value—no fake pre-consumed breakfasts, no fabricated supermarket prices, and zero Unicode emojis (replaced with custom <code>react-native-svg</code> vector icons). Every macro, recipe photo, cooking step, grocery sum, and pantry countdown now flows straight from SQLite.</p>
-
-            <h2>Zero-Fake Daily Ledgers, Real WebP Media &amp; Closed-Loop Groceries</h2>
-            <p>When a user opens Kitchen in the morning, their day now begins honestly at <code>0 kcal</code> consumed (<code>locked_consumed = 0</code>), backed by a dynamic personalized plan generated from our 7,314-recipe catalog and hydrated directly from ANSES CIQUAL 2025 composition codes (<code>25000</code>, <code>31000</code>, <code>40000</code>, <code>34100</code>, <code>10110</code>). To eliminate midnight rollover collisions, we scoped allocation primary keys by ISO date (<code>alloc_{uid}_{YYYY-MM-DD}_{slot_index}</code>).</p>
-            <ul>
-                <li><strong>Real WebP Photography Pipeline (<code>core/kitchen/media_fetcher.py</code>):</strong> Fetches and caches optimized RGB WebP photos (480px dishes / 360px CIQUAL staples) served from <code>/recipe-media</code> and <code>/ciqual-media</code>, with curated staple queries so flour, butter, and spices never pull mismatched photos.</li>
-                <li><strong>Interactive Guided Cooking:</strong> Extracts real <code>directions_en</code> steps starting cleanly at Step 1 (zero pre-completed steps), supports tapping any step pill, and computes real cooked mass when logging 50% + leftover storage.</li>
-                <li><strong>N-Day Rolling Planner (3 / 5 / 7 / 14 Days) &amp; Auto-Pantry Sync:</strong> <code>POST /api/v1/procurement/knapsack?days=N</code> sums identical ingredients across all upcoming unconsumed meals, filters out tap water, and deducts active pantry lots. Tapping an item bought immediately classifies its storage zone (<code>CHILLED</code> / <code>AMBIENT</code>) and shelf-life countdown and persists it straight into <code>inventory_lots</code>.</li>
-            </ul>
-
-            <figure>
-                <svg viewBox="0 0 920 300" role="img" aria-labelledby="w47-loop-title w47-loop-desc">
-                    <title id="w47-loop-title">VITA Kitchen v4.3 Closed-Loop Culinary Lifecycle</title>
-                    <desc id="w47-loop-desc">Closed loop connecting N-day meal planning, summed grocery checklist, toggle-bought auto-pantry sync with shelf-life clocks, guided cooking, and Mark Eaten or Off-Plan Rebalancer.</desc>
-                    <defs><marker id="arr47" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Closed-Loop Kitchen OS: Plan → Shop → Pantry → Cook → Rebalance</text>
-
-                    <rect x="24" y="68" width="160" height="92" rx="8" fill="#17201d" stroke="#67e8f9"/>
-                    <text x="104" y="96" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="11.5" font-weight="700">1. N-DAY PLAN</text>
-                    <text x="104" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">3 / 5 / 7 / 14 days</text>
-                    <text x="104" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">0 kcal start · real DB</text>
-                    <path d="M188 114 H210" stroke="#9ca3af" marker-end="url(#arr47)"/>
-
-                    <rect x="218" y="68" width="168" height="92" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="302" y="96" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="11.5" font-weight="700">2. GROCERIES</text>
-                    <text x="302" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">Summed net demand</text>
-                    <text x="302" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">0 fake prices</text>
-                    <path d="M390 114 H412" stroke="#9ca3af" marker-end="url(#arr47)"/>
-
-                    <rect x="420" y="68" width="168" height="92" rx="8" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="504" y="96" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11.5" font-weight="700">3. AUTO-PANTRY</text>
-                    <text x="504" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">toggle-bought → lot</text>
-                    <text x="504" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">CHILLED / AMBIENT</text>
-                    <path d="M592 114 H614" stroke="#9ca3af" marker-end="url(#arr47)"/>
-
-                    <rect x="622" y="68" width="274" height="92" rx="8" fill="#17201d" stroke="#10b981"/>
-                    <text x="759" y="96" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="11.5" font-weight="700">4. COOK / OFF-PLAN REBALANCE</text>
-                    <text x="759" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">Step 1..N · 50% leftover · Mark Eaten</text>
-                    <text x="759" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">or Off-Plan Log → Rebalance / Shift</text>
-
-                    <path d="M759 164 V212 H104 V166" fill="none" stroke="#34d399" stroke-dasharray="6 4" marker-end="url(#arr47)"/>
-                    <rect x="255" y="194" width="410" height="36" rx="18" fill="#0d1210" stroke="#34d399"/>
-                    <text x="460" y="217" text-anchor="middle" fill="#d1fae5" font-family="sans-serif" font-size="11">Bidirectional Event Bus: MEAL_LOGGED &amp; WORKOUT_LOGGED keep Home, Gym &amp; Kitchen in sync</text>
-                    <text x="28" y="274" fill="#9ca3af" font-family="sans-serif" font-size="11">All 25 real cuisines &amp; 822 recipe-grounded CIQUAL ingredients hard-enforced by alim_code across Plan and Swap.</text>
-                </svg>
-                <figcaption>Buying an item in Groceries creates a live tracked Pantry lot; eating or dining off-plan updates the same daily ledger across Home and Kitchen.</figcaption>
-            </figure>
-
-            <h2>User Custom Recipes (TSK-KITCHEN-08) &amp; Off-Plan Rebalancer (TSK-KITCHEN-09)</h2>
-            <p>Two of the biggest user-facing milestones landed back-to-back on November 22–23:</p>
-
-            <div class="user-story">
-                <span class="user-story-label">User Story · Bringing Your Own Family Recipe (TSK-KITCHEN-08)</span>
-                <p>“As Nadia, I want to add my grandmother's stew into VITA, see its exact CIQUAL 2025 macros and thermal protein safety targets (e.g., poultry 74.0°C), get flagged immediately if an ingredient clashes with my allergen profile, tap a 1-tap safe swap tagged <code>ADAPTED</code>, and slot it straight into today's dinner.”</p>
-            </div>
-
-            <div class="user-story">
-                <span class="user-story-label">User Story · Dining Out Without Derailing the Week (TSK-KITCHEN-09)</span>
-                <p>“As Camille, when a friend invites me out for an unplanned restaurant lunch, I want to log the off-plan meal from CIQUAL search or custom macros, preview the exact calorie/macro impact, and choose either <em>Rebalance Today</em> (adjusting my remaining unlocked meals) or <em>Shift to Tomorrow</em> with safe capped carryover.”</p>
-            </div>
-
-            <pre><code># core/kitchen/custom_recipes.py — Clinical safety grounding &amp; 1-tap ADAPTED provenance
-POST /api/v1/recipes/custom/screen-ingredients
-# -&gt; Hydrates CIQUAL 2025 macros, screens food_allergens_v2.db + hypersensitivities_v2.db,
-#    checks user dislikes, and classifies admissibility_mode: DIRECT | ADAPTED | BLOCKED.
-#    Also persists 21 real appliances from database/appliances.db &amp; unlimited steps_json.</code></pre>
-
-            <h2>GDPR Art. 9 Clinical Electrolyte Gates &amp; Shelf-Life Matrix</h2>
-            <p>On November 23 (commit <code>28b3c96d4</code>), we wired fail-closed <strong>GDPR Article 9 clinical electrolyte gates</strong> (hypertension, CKD, and ACE-inhibitor potassium/sodium screening) directly into <code>kitchen_v43_router.py</code>, consolidated user routines and schedules into <code>vita_user.db</code> as the single source of truth, and shipped phone voice I/O, workout periodization, and body fat % tracking (commit <code>31e450989</code>).</p>
-
-            <figure>
-                <svg viewBox="0 0 920 300" role="img" aria-labelledby="w47-shelf-title w47-shelf-desc">
-                    <title id="w47-shelf-title">Auto-Pantry Shelf-Life Classification and Kitchen v4.3 Verification Scorecard</title>
-                    <desc id="w47-shelf-desc">Visual scale of automatic shelf-life countdowns assigned when grocery items move to pantry: Fish 2d, Raw Meat/Poultry 3d, Herbs/Greens 5d, Dairy 7-14d, Root Veg 21d, Dry Staples 180d, alongside the Kitchen v4.3 live verification scorecard.</desc>
-                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Auto-Pantry Shelf-Life Classification (Groceries → Pantry Sync)</text>
-
-                    <text x="28" y="82" fill="#9ca3af" font-family="sans-serif" font-size="12">Fresh Fish (CHILLED)</text>
-                    <rect x="235" y="67" width="45" height="19" rx="4" fill="#fb7185"/>
-                    <text x="292" y="81" fill="#f3f4f6" font-family="monospace" font-size="12">2 days</text>
-
-                    <text x="28" y="114" fill="#9ca3af" font-family="sans-serif" font-size="12">Raw Meat / Poultry</text>
-                    <rect x="235" y="99" width="68" height="19" rx="4" fill="#fb923c"/>
-                    <text x="315" y="113" fill="#f3f4f6" font-family="monospace" font-size="12">3 days</text>
-
-                    <text x="28" y="146" fill="#9ca3af" font-family="sans-serif" font-size="12">Herbs &amp; Leafy Greens</text>
-                    <rect x="235" y="131" width="110" height="19" rx="4" fill="#f59e0b"/>
-                    <text x="357" y="145" fill="#f3f4f6" font-family="monospace" font-size="12">5 days</text>
-
-                    <text x="28" y="178" fill="#9ca3af" font-family="sans-serif" font-size="12">Dairy &amp; Eggs</text>
-                    <rect x="235" y="163" width="210" height="19" rx="4" fill="#67e8f9"/>
-                    <text x="457" y="177" fill="#f3f4f6" font-family="monospace" font-size="12">7–14 days</text>
-
-                    <text x="28" y="210" fill="#9ca3af" font-family="sans-serif" font-size="12">Root Vegetables</text>
-                    <rect x="235" y="195" width="315" height="19" rx="4" fill="#34d399"/>
-                    <text x="562" y="209" fill="#f3f4f6" font-family="monospace" font-size="12">21 days</text>
-
-                    <text x="28" y="242" fill="#9ca3af" font-family="sans-serif" font-size="12">Dry Staples (AMBIENT)</text>
-                    <rect x="235" y="227" width="560" height="19" rx="4" fill="#10b981"/>
-                    <text x="807" y="241" fill="#34d399" font-family="monospace" font-size="12">180 days</text>
-
-                    <text x="28" y="280" fill="#d1fae5" font-family="monospace" font-size="11.5">Live Verification: 10/10 Backend Acceptance PASS · 0 TypeScript Errors · 0 Unicode Emojis · Verified on Android Expo Go</text>
-                </svg>
-                <figcaption>Every bought grocery item automatically receives a storage zone, shelf-life clock, and CIQUAL staple photo in Pantry.</figcaption>
-            </figure>
-
-            <h2>Looking Ahead to Week 48</h2>
-            <p>With Kitchen v4.3 running live on device, two foundational pillars remain for V1: replacing simple calorie targets with a deterministic, science-based <strong>Goal &amp; Timeline Engine</strong> (backed by full GDPR erasure tombstones and security hardening), and migrating our mobile SPA modals into a true <strong>Native Stack UX</strong>.</p>
-
-            <div class="post-nav">
-                <a href="week-46.html">&larr; Week 46: Unifying vitaGym &amp; VITA Kitchen OS</a>
-                <a href="week-48.html">Week 48: Goal Engine, Security &amp; Native Mobile UX &rarr;</a>
-            </div>
+    <header>
+        <div class="container header-container">
+            <a href="../index.html" class="logo">VITA</a>
+            <button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html" class="active">Blog</a>
+                <a href="../contact.html">Contact</a>
+                <a href="../privacy.html">Privacy</a>
+                <a href="../index.html#membership" class="nav-btn">Get the App</a>
+            </nav>
         </div>
-    </article></main>
-    <aside class="sidebar"><div class="sidebar-widget"><h3>Follow Our Journey</h3><p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p><form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form></div><div class="sidebar-widget"><h3>VITA App</h3><p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p><a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a></div></aside></div></div>
-    <footer><div class="container"><p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p><p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p></div></footer>
+    </header>
+
+    <div class="container">
+        <div class="layout-grid">
+            <main>
+                <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
+                <article>
+                    <div class="article-meta">
+                        <span class="article-category">Kitchen OS &amp; Mobile UI</span>
+                        <span class="article-date">November 25, 2026</span>
+                        <span class="article-date">&middot; 16 min read</span>
+                    </div>
+                    <h1>Week 47: VITA Kitchen v4.3 — Live Culinary Intelligence, Custom Recipes, and the Off-Plan Rebalancer</h1>
+
+                    <div class="article-body">
+                        <p>Week 47 (November 20–26) was the week VITA Kitchen crossed from mockup into a live, closed-loop culinary operating system running on real Android phones over Expo Go. We stripped out every last trace of demo theater: no fake pre-consumed morning meals, no fabricated supermarket <code>&euro;</code> prices, no fallback workouts, and <strong>zero Unicode emojis</strong> (replaced everywhere by custom <code>react-native-svg</code> vector icons in <code>Icon.tsx</code>).</p>
+                        <p>Every macro ledger, meal plan, WebP dish photo, guided cooking step, grocery sum, pantry countdown, custom recipe, and off-plan rebalance now executes dynamically against our authoritative SQLite stores (<code>recipes.db</code>, <code>ciqual.db</code>, <code>agribalyse.db</code>, <code>vitagym.db</code>, and per-user <code>vita_user.db</code>).</p>
+
+                        <div class="kpi-grid">
+                            <div class="kpi-card"><span class="kpi-value">10 / 10</span><span class="kpi-label">Kitchen v4.3 Acceptance Tests</span></div>
+                            <div class="kpi-card"><span class="kpi-value">822</span><span class="kpi-label">Recipe-Grounded CIQUAL Dislikes</span></div>
+                            <div class="kpi-card"><span class="kpi-value">21</span><span class="kpi-label">Real Appliances + Switch Matrix</span></div>
+                            <div class="kpi-card"><span class="kpi-value">0</span><span class="kpi-label">Unicode Emojis &amp; TS Errors</span></div>
+                        </div>
+
+                        <h2 id="sec-engine"><i class="fas fa-utensils"></i> 1. Zero-Fake Daily State, Real WebP Media &amp; Guided Cooking</h2>
+                        <p>Opening the Kitchen tab at 08:00 now starts cleanly at <code>0 kcal</code> consumed (<code>locked_consumed = 0</code>) with explicit <strong>Mark Eaten / Undo</strong> toggles (<code>POST /api/v1/nutrition/slots/{slot_index}/toggle-consumed</code>). To eliminate midnight rollover primary-key collisions, we scoped every allocation key by ISO date (<code>alloc_{uid}_{YYYY-MM-DD}_{slot_index}</code>) and switched initial mobile hydration from <code>Promise.all</code> to <code>Promise.allSettled</code> with a graceful retry banner (commits <code>eac27833c</code>, <code>3332aa00e</code>, <code>1f629da7e</code>).</p>
+                        <ul>
+                            <li><strong>Culinary Engine Guarantees (<code>core/kitchen/culinary_engine.py</code>):</strong> Uncertainty-adjusted thermal verification (<code>T_ver = T_meas - &delta;T &ge; T_req</code>) over 61 monotonic 1.0 Hz samples (resetting strictly on gaps &gt; 1.5s), 5-route EU Reg 853/2004 parasite-control eligibility, fail-closed 4-gate Celiac verification (&le; 20 mg/kg), and dual energy calculation (VITA Operational 4/4/9 with &Delta; = 0.0 kcal + EU-1169 Calculated).</li>
+                            <li><strong>Real Online WebP Image Pipeline (<code>core/kitchen/media_fetcher.py</code>):</strong> Fetches dish and staple food photography, converts to optimized RGB WebP (<code>480px</code> recipes / <code>360px</code> foods), caches on disk under <code>/recipe-media</code> and <code>/ciqual-media</code>, and pairs curated staple queries with <code>humanize_ciqual_name()</code> so flour, butter, and spices always show accurate imagery.</li>
+                            <li><strong>Interactive Step-by-Step Guided Cooking (Screen 3B):</strong> Extracts real <code>directions_en</code> steps from <code>recipes.db</code> starting at Step 1 with zero pre-completed steps, lets users tap any step pill via <code>POST /api/v1/cooking/session/{session_id}/step</code>, and computes real cooked leftover mass when logging 50% + leftover storage.</li>
+                        </ul>
+
+                        <h2 id="sec-loop"><i class="fas fa-sync-alt"></i> 2. N-Day Rolling Planner &amp; Closed-Loop Groceries &rarr; Pantry</h2>
+                        <p>Users can now choose a <strong>3, 5, 7, or 14-day planning &amp; grocery horizon</strong> (<code>POST /api/v1/procurement/knapsack?days=N</code>). The backend generates or loads all <code>N</code> upcoming days of personalized meals, sums identical ingredients across unconsumed slots, strips tap water, and deducts active pantry stock.</p>
+
+                        <div class="user-story">
+                            <span class="user-story-label">User Story 1 &middot; Checking Off Groceries Straight Into a Live Pantry</span>
+                            <p>&ldquo;As a busy shopper standing in the supermarket aisle, when I tap <em>Bought</em> on 600 g of fresh salmon and 1 kg of brown rice in my summed 7-day checklist, I want VITA to automatically move them into my Pantry with the right storage zone (<code>CHILLED</code> vs. <code>AMBIENT</code>) and shelf-life countdown (2 days vs. 180 days)—without double-entering anything.&rdquo;</p>
+                        </div>
+
+                        <figure>
+                            <svg viewBox="0 0 920 310" role="img" aria-labelledby="w47-loop-title w47-loop-desc">
+                                <title id="w47-loop-title">VITA Kitchen v4.3 Closed-Loop Culinary Lifecycle</title>
+                                <desc id="w47-loop-desc">Closed loop connecting N-day meal planning, summed grocery checklist, toggle-bought auto-pantry sync with shelf-life clocks, guided cooking, and Mark Eaten or Off-Plan Rebalancer via the Home-Gym-Kitchen event bus.</desc>
+                                <defs><marker id="arr47a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                                <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Closed-Loop Kitchen OS: Plan &rarr; Shop &rarr; Pantry &rarr; Cook &rarr; Rebalance</text>
+
+                                <rect x="24" y="66" width="160" height="96" rx="8" fill="#17201d" stroke="#67e8f9"/>
+                                <text x="104" y="94" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="11.5" font-weight="700">1. N-DAY PLAN</text>
+                                <text x="104" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">3 / 5 / 7 / 14 days</text>
+                                <text x="104" y="136" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">0 kcal start &middot; real DB</text>
+                                <path d="M188 114 H210" stroke="#9ca3af" marker-end="url(#arr47a)"/>
+
+                                <rect x="218" y="66" width="168" height="96" rx="8" fill="#17201d" stroke="#34d399"/>
+                                <text x="302" y="94" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="11.5" font-weight="700">2. GROCERIES</text>
+                                <text x="302" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">Summed net demand</text>
+                                <text x="302" y="136" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">0 fake &euro; prices</text>
+                                <path d="M390 114 H412" stroke="#9ca3af" marker-end="url(#arr47a)"/>
+
+                                <rect x="420" y="66" width="168" height="96" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                                <text x="504" y="94" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11.5" font-weight="700">3. AUTO-PANTRY</text>
+                                <text x="504" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">toggle-bought &rarr; lot</text>
+                                <text x="504" y="136" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">CHILLED / AMBIENT</text>
+                                <path d="M592 114 H614" stroke="#9ca3af" marker-end="url(#arr47a)"/>
+
+                                <rect x="622" y="66" width="274" height="96" rx="8" fill="#17201d" stroke="#10b981"/>
+                                <text x="759" y="94" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="11.5" font-weight="700">4. COOK / OFF-PLAN REBALANCE</text>
+                                <text x="759" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">Step 1..N &middot; 50% leftover &middot; Mark Eaten</text>
+                                <text x="759" y="136" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">or Off-Plan Log &rarr; Rebalance / Shift</text>
+
+                                <path d="M759 166 V218 H104 V168" fill="none" stroke="#34d399" stroke-dasharray="6 4" marker-end="url(#arr47a)"/>
+                                <rect x="235" y="200" width="450" height="36" rx="18" fill="#0d1210" stroke="#34d399"/>
+                                <text x="460" y="223" text-anchor="middle" fill="#d1fae5" font-family="sans-serif" font-size="11">Bidirectional Event Bus: MEAL_LOGGED &amp; WORKOUT_LOGGED keep Home, Gym &amp; Kitchen in parity</text>
+
+                                <text x="28" y="280" fill="#9ca3af" font-family="sans-serif" font-size="11">25 real cuisines &amp; 822 recipe-grounded CIQUAL ingredients hard-enforced by alim_code across Plan and Swap.</text>
+                            </svg>
+                            <figcaption>Marking a grocery line bought creates a tracked Pantry lot; eating or dining off-plan updates the exact same daily ledger across Home and Kitchen.</figcaption>
+                        </figure>
+
+                        <h2 id="sec-custom"><i class="fas fa-book-open"></i> 3. User Custom Recipes &amp; Appliance Switching (TSK-KITCHEN-08)</h2>
+                        <p>Users don't only eat catalog dishes—they cook family recipes. In commit <code>4eebadbaf</code>, we built <code>core/kitchen/custom_recipes.py</code> and the per-user <code>user_recipes</code> table in <code>vita_user.db</code> (included in our 3-stage GDPR erasure) so custom recipes have <strong>100% clinical parity</strong> with governed catalog recipes:</p>
+
+                        <div class="user-story">
+                            <span class="user-story-label">User Story 2 &middot; Grounding a Grandmother's Recipe With 1-Tap Safe Swaps</span>
+                            <p>&ldquo;As Nadia, when I enter my grandmother's stew into <em>My Custom Recipes</em>, I want live CIQUAL 2025 macros, automatic screening against EU-14 allergens and pollen cross-reactivity, a 1-tap safe swap tagged <code>ADAPTED</code>, compatible appliance switches (e.g., Convection Oven &rarr; Air Fryer), and unlimited cooking steps.&rdquo;</p>
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header"><span>core/kitchen/custom_recipes.py</span><span>Directed Appliance Switch Matrix &amp; Clinical Grounding</span></div>
+                            <pre><code>_APPLIANCE_SWITCH_GROUPS = {
+    "oven_convection": [
+        {"applianceId": "air_fryer", "name": "Air fryer",
+         "tempDeltaC": -15, "timeRatio": 0.78,
+         "note": "Reduce temp by 15°C and cook ~22% faster"},
+        {"applianceId": "frying_pan_stainless_steel", "name": "Stainless steel frying pan",
+         "tempDeltaC": 0, "timeRatio": 0.65, "note": "Medium heat stovetop sear/saute"},
+    ],
+    "multi_cooker": [
+        {"applianceId": "stove_top_induction", "name": "Induction stovetop",
+         "tempDeltaC": 0, "timeRatio": 1.4, "note": "Simmer covered in heavy saucepan"},
+        {"applianceId": "oven_convection", "name": "Convection oven",
+         "tempDeltaC": 0, "timeRatio": 1.5, "note": "Braise covered in Dutch oven at 170°C"},
+    ],
+}
+# 6 new endpoints: GET /kitchen/appliances, POST /recipes/custom/screen-ingredients,
+# and full GET/POST/PATCH/DELETE /recipes/custom pooled directly into Plan, Swap &amp; Groceries.</code></pre>
+                        </div>
+
+                        <h2 id="sec-rebalance"><i class="fas fa-balance-scale-right"></i> 4. Off-Plan Dining-Out Logger &amp; Dynamic Rebalancer (TSK-KITCHEN-09)</h2>
+                        <p>Life happens: someone invites you out for a spontaneous restaurant lunch. In commit <code>fc5d9bd76</code>, we implemented <code>core/kitchen/off_plan_rebalancer.py</code> so an off-plan meal is treated as a first-class mathematical event rather than a broken day:</p>
+
+                        <div class="user-story">
+                            <span class="user-story-label">User Story 3 &middot; Rebalancing Today or Shifting to Tomorrow</span>
+                            <p>&ldquo;As Camille, when I log a spontaneous restaurant lunch from CIQUAL search or custom macros, I want to preview the exact calorie surplus against today's workout-adjusted target and choose either <em>Rebalance Today</em> (scaling down non-protein carriers first while protecting my protein floor) or <em>Shift Replaced Meal to Tomorrow</em> with a safe capped carryover.&rdquo;</p>
+                        </div>
+
+                        <div class="code-block">
+                            <div class="code-header"><span>core/kitchen/off_plan_rebalancer.py</span><span>Signed-Off Rebalancer Contract</span></div>
+                            <pre><code># Single operational 4/4/9 energy basis (Delta = 0.0 kcal) + informational EU-1169 alcohol pill
+# Role-aware scale-down re-portioning: protein carriers held first, non-protein snapped to step_g
+# Decoupled 1-or-2-day gentle carryover with cumulative cap: min(250 kcal, 15% TDEE)
+# LIFO today-only Undo with full-row tomorrow restore &amp; rebalanced_slots_after match guard
+DEFAULT_LEDGER_CARB_FLOOR_G = 30
+ALCOHOL_CONST_CODE = 60000</code></pre>
+                        </div>
+
+                        <p>We also wired fail-closed <strong>GDPR Article 9 clinical electrolyte gates</strong> (hypertension, CKD, and ACE-inhibitor screening) into <code>kitchen_v43_router.py</code> (commit <code>28b3c96d4</code>), consolidated user routines/schedules into <code>vita_user.db</code> (<code>9d8b3f5a8</code>), and shipped phone voice I/O, workout periodization, and body fat % tracking (<code>31e450989</code>).</p>
+
+                        <h2 id="sec-metrics"><i class="fas fa-chart-bar"></i> 5. Shelf-Life Classification Matrix &amp; Live Verification</h2>
+                        <figure>
+                            <svg viewBox="0 0 920 315" role="img" aria-labelledby="w47-shelf-title w47-shelf-desc">
+                                <title id="w47-shelf-title">Auto-Pantry Shelf-Life Classification Matrix</title>
+                                <desc id="w47-shelf-desc">Horizontal bar chart showing automatic shelf-life tracking days assigned on toggle-bought: Fresh Fish 2d, Raw Meat and Poultry 3d, Herbs and Greens 5d, Dairy and Eggs 7-14d, Root Vegetables 21d, and Dry Staples 180d.</desc>
+                                <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Auto-Pantry Shelf-Life Classification (Groceries &rarr; Pantry Sync)</text>
+
+                                <text x="28" y="82" fill="#9ca3af" font-family="sans-serif" font-size="12">Fresh Fish (CHILLED)</text>
+                                <rect x="235" y="67" width="45" height="20" rx="4" fill="#fb7185"/>
+                                <text x="292" y="81" fill="#f3f4f6" font-family="monospace" font-size="12">2 days</text>
+
+                                <text x="28" y="116" fill="#9ca3af" font-family="sans-serif" font-size="12">Raw Meat / Poultry (CHILLED)</text>
+                                <rect x="235" y="101" width="68" height="20" rx="4" fill="#fb923c"/>
+                                <text x="315" y="115" fill="#f3f4f6" font-family="monospace" font-size="12">3 days</text>
+
+                                <text x="28" y="150" fill="#9ca3af" font-family="sans-serif" font-size="12">Herbs &amp; Leafy Greens</text>
+                                <rect x="235" y="135" width="110" height="20" rx="4" fill="#f59e0b"/>
+                                <text x="357" y="149" fill="#f3f4f6" font-family="monospace" font-size="12">5 days</text>
+
+                                <text x="28" y="184" fill="#9ca3af" font-family="sans-serif" font-size="12">Dairy &amp; Eggs</text>
+                                <rect x="235" y="169" width="210" height="20" rx="4" fill="#67e8f9"/>
+                                <text x="457" y="183" fill="#f3f4f6" font-family="monospace" font-size="12">7–14 days</text>
+
+                                <text x="28" y="218" fill="#9ca3af" font-family="sans-serif" font-size="12">Root Vegetables</text>
+                                <rect x="235" y="203" width="315" height="20" rx="4" fill="#34d399"/>
+                                <text x="562" y="217" fill="#f3f4f6" font-family="monospace" font-size="12">21 days</text>
+
+                                <text x="28" y="252" fill="#9ca3af" font-family="sans-serif" font-size="12">Dry Staples (AMBIENT)</text>
+                                <rect x="235" y="237" width="560" height="20" rx="4" fill="#10b981"/>
+                                <text x="807" y="251" fill="#34d399" font-family="monospace" font-size="12">180 days</text>
+
+                                <text x="28" y="292" fill="#d1fae5" font-family="monospace" font-size="11.5">Verified Live on Android Expo Go: 10/10 Acceptance PASS &middot; 0 TS Errors &middot; 0 Emojis &middot; All HTTP 200 OK</text>
+                            </svg>
+                            <figcaption>Every bought grocery item lands directly in Pantry with storage zone, countdown badge, and CIQUAL staple photography.</figcaption>
+                        </figure>
+
+                        <h2 id="sec-next"><i class="fas fa-arrow-right"></i> 6. Looking Ahead to Week 48</h2>
+                        <p>With Kitchen v4.3 live on device, we are ready for our final V1 engineering sprint: building a pure, deterministic <strong>Science-Based Goal &amp; Timeline Engine</strong> with GDPR erasure tombstones and process isolation, adding FEFO pantry deduction and Post-Workout Refuel slots, and migrating our mobile modals into true <strong>Expo Router Native Stack</strong> routes.</p>
+
+                        <div class="post-nav">
+                            <a href="week-46.html">&larr; Week 46: Unifying vitaGym &amp; VITA Kitchen OS</a>
+                            <a href="week-48.html">Week 48: Goal Engine, Security &amp; Native Mobile UX &rarr;</a>
+                        </div>
+                    </div>
+                </article>
+            </main>
+
+            <aside class="sidebar">
+                <div class="sidebar-widget">
+                    <h3>Table of Contents</h3>
+                    <ul class="toc-list">
+                        <li><a href="#sec-engine">1. Zero-Fake State &amp; WebP Media</a></li>
+                        <li><a href="#sec-loop">2. N-Day Planner &amp; Auto-Pantry</a></li>
+                        <li><a href="#sec-custom">3. Custom Recipes (TSK-KITCHEN-08)</a></li>
+                        <li><a href="#sec-rebalance">4. Off-Plan Rebalancer (TSK-KITCHEN-09)</a></li>
+                        <li><a href="#sec-metrics">5. Shelf-Life Matrix &amp; Verification</a></li>
+                        <li><a href="#sec-next">6. Looking Ahead to Week 48</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-widget">
+                    <h3>Follow Our Journey</h3>
+                    <p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p>
+                    <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="sidebar-widget">
+                    <h3>VITA App</h3>
+                    <p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p>
+                    <a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p>
+            <p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p>
+        </div>
+    </footer>
     <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
 </body>
 </html>

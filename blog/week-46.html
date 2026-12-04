@@ -4,186 +4,358 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Week 46: Unifying vitaGym and VITA Kitchen into One Multi-User Mobile OS | VITA Blog</title>
-    <meta name="description" content="Merging the 5-layer vitaGym engine and 5,632-exercise catalog into VITADEVICE, upgrading to Expo SDK 58 and React 19.3, promoting HMAC multi-user auth to platform core, and wiring a reactive Home-Gym-Kitchen event bus with universal voice.">
+    <meta name="description" content="Merging the 5-layer vitaGym engine and 5,632-exercise catalog into VITADEVICE, upgrading to Expo SDK 58 and React 19.3.0, promoting HMAC multi-user auth and per-user SQLite routing to platform core, and wiring a reactive Home-Gym-Kitchen event bus with universal voice.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root { --primary:#10b981; --primary-light:#34d399; --accent:#f59e0b; --background:#090d0c; --surface:#111816; --text-primary:#f3f4f6; --text-secondary:#9ca3af; --text-light:#6b7280; --border:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.4); --font-heading:'Poppins','Inter',-apple-system,sans-serif; --font-body:'Inter',-apple-system,sans-serif; --radius-md:12px; --radius-lg:20px; }
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family:var(--font-body); background:var(--background); color:var(--text-primary); line-height:1.7; padding-top:6rem; }
-        h1,h2,h3 { font-family:var(--font-heading); color:#fff; font-weight:700; margin-bottom:1.2rem; }
-        h1 { font-size:2.5rem; line-height:1.2; } h2 { font-size:1.75rem; margin-top:2.2rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
-        h3 { font-size:1.2rem; margin-top:1.5rem; color:var(--primary-light); }
-        p { margin-bottom:1.5rem; color:var(--text-secondary); }
-        ul,ol { margin:0 0 1.5rem 1.5rem; color:var(--text-secondary); } li { margin-bottom:.5rem; }
-        .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
-        header { position:fixed; top:0; left:0; width:100%; background:rgba(9,13,12,.9); z-index:1000; padding:1.25rem 0; border-bottom:1px solid var(--border); }
-        .header-container { display:flex; justify-content:space-between; align-items:center; }
-        .logo { font-family:var(--font-heading); font-weight:700; font-size:1.6rem; color:var(--primary); text-decoration:none; }
-        .nav-links { display:flex; gap:2rem; align-items:center; } .nav-links a { color:var(--text-primary); text-decoration:none; font-weight:500; }
-        .nav-links a.active,.nav-links a:hover { color:var(--primary); } .nav-btn { padding:.6rem 1.25rem; background:var(--primary); color:#0c0f0e!important; border-radius:8px; font-weight:600; }
-        .mobile-nav-toggle { display:none; background:none; border:0; color:var(--text-primary); font-size:1.5rem; padding:.5rem; }
-        .layout-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:3rem; margin-top:2rem; } main { min-width:0; }
-        article,.sidebar-widget { background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow); }
-        article { padding:2.5rem; border-radius:var(--radius-lg); } .article-meta { display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; }
-        .article-category { color:var(--primary); background:rgba(16,185,129,.1); padding:.25rem .75rem; border-radius:100px; font-size:.75rem; font-weight:600; text-transform:uppercase; }
-        .article-date { color:var(--text-light); font-size:.875rem; } .article-body { font-size:1.05rem; }
-        .article-body code { background:rgba(255,255,255,.06); padding:.15rem .35rem; border-radius:4px; color:var(--accent); font-family:monospace; font-size:.92em; }
-        .back-link { display:inline-flex; color:var(--primary); text-decoration:none; font-weight:600; margin-bottom:1.5rem; }
-        .sidebar { display:flex; flex-direction:column; gap:2rem; } .sidebar-widget { padding:2rem; border-radius:var(--radius-md); }
-        .sidebar-widget h3 { font-size:1.15rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; color:#fff; margin-top:0; }
-        .subscribe-form input,.subscribe-form button { width:100%; padding:.75rem; border-radius:6px; margin-bottom:.75rem; }
-        .subscribe-form input { background:#151b18; border:1px solid var(--border); color:#fff; } .subscribe-form button { background:var(--primary); border:0; font-weight:700; cursor:pointer; }
-        figure { margin:2rem 0; text-align:center; overflow-x:auto; } figure svg { display:block; width:100%; min-width:740px; height:auto; background:#0d1210; border:1px solid var(--border); border-radius:8px; }
-        figcaption { color:var(--text-light); font-size:.875rem; margin-top:.5rem; }
-        pre { overflow-x:auto; padding:1rem 1.2rem; background:#080b0a; border:1px solid var(--border); border-radius:8px; color:#d1fae5; font-size:.88rem; line-height:1.55; margin:1.5rem 0; }
-        pre code { color:inherit!important; background:none!important; padding:0!important; }
-        .callout { padding:1rem 1.2rem; border-left:3px solid var(--accent); background:rgba(245,158,11,.08); border-radius:0 8px 8px 0; margin:1.5rem 0; color:var(--text-secondary); }
-        .user-story { padding:1.15rem 1.35rem; border-left:3px solid var(--primary); background:rgba(16,185,129,.07); border-radius:0 10px 10px 0; margin:1.5rem 0; }
-        .user-story-label { font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--primary-light); margin-bottom:.4rem; display:block; }
-        .user-story p { margin-bottom:0; color:var(--text-primary); font-size:.98rem; }
-        .metrics-table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:.92rem; }
-        .metrics-table th,.metrics-table td { padding:.7rem .85rem; border:1px solid var(--border); text-align:left; }
-        .metrics-table th { background:rgba(16,185,129,.1); color:#fff; font-weight:600; }
-        .metrics-table td { color:var(--text-secondary); }
-        .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--border); flex-wrap:wrap; }
-        .post-nav a { color:var(--primary); text-decoration:none; font-weight:600; }
-        footer { background:#060807; padding:3rem 0; border-top:1px solid var(--border); margin-top:5rem; text-align:center; color:var(--text-light); } footer a { color:var(--text-secondary); text-decoration:none; margin:0 1rem; }
-        @media(max-width:900px) { .layout-grid { grid-template-columns:1fr; } body { padding-top:5rem; } }
-        @media(max-width:768px) { .mobile-nav-toggle { display:block; } .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#090d0cf5; flex-direction:column; justify-content:center; gap:2rem; padding:3rem; transition:right .3s ease; z-index:1050; } .nav-links.active { right:0; } .nav-links a { font-size:1.2rem; width:100%; text-align:center; } article { padding:1.5rem; } h1 { font-size:2rem; } }
+        :root {
+            --primary: #10b981;
+            --primary-light: #34d399;
+            --accent: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --danger: #ef4444;
+            --background: #090d0c;
+            --surface: #111816;
+            --surface-card: #131d1a;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-light: #6b7280;
+            --border: rgba(255, 255, 255, .08);
+            --shadow: rgba(0, 0, 0, .4);
+            --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
+            --font-body: 'Inter', -apple-system, sans-serif;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-body); background: var(--background); color: var(--text-primary); line-height: 1.75; padding-top: 6rem; }
+        h1, h2, h3, h4 { font-family: var(--font-heading); color: #fff; font-weight: 700; margin-bottom: 1.15rem; letter-spacing: -0.015em; }
+        h1 { font-size: 2.4rem; line-height: 1.22; background: linear-gradient(135deg, #fff 45%, var(--primary-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { font-size: 1.65rem; margin-top: 2.6rem; border-bottom: 1px solid var(--border); padding-bottom: .55rem; display: flex; align-items: center; gap: .65rem; }
+        h2 i { color: var(--primary); font-size: 1.3rem; }
+        h3 { font-size: 1.2rem; margin-top: 1.75rem; color: var(--primary-light); }
+        p { margin-bottom: 1.35rem; color: #d1d5db; font-size: 1.03rem; }
+        ul, ol { margin: 0 0 1.45rem 1.5rem; color: #d1d5db; }
+        li { margin-bottom: .55rem; }
+        .container { max-width: 1220px; margin: 0 auto; padding: 0 1.5rem; }
+        header { position: fixed; top: 0; left: 0; width: 100%; background: rgba(9, 13, 12, .92); backdrop-filter: blur(12px); z-index: 1000; padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
+        .header-container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.6rem; color: var(--primary); text-decoration: none; }
+        .nav-links { display: flex; gap: 2rem; align-items: center; }
+        .nav-links a { color: var(--text-primary); text-decoration: none; font-weight: 500; }
+        .nav-links a.active, .nav-links a:hover { color: var(--primary); }
+        .nav-btn { padding: .6rem 1.25rem; background: var(--primary); color: #0c0f0e !important; border-radius: 8px; font-weight: 600; }
+        .mobile-nav-toggle { display: none; background: none; border: 0; color: var(--text-primary); font-size: 1.5rem; padding: .5rem; cursor: pointer; }
+        .layout-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 2.75rem; margin-top: 2rem; }
+        main { min-width: 0; }
+        article, .sidebar-widget { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 30px var(--shadow); }
+        article { padding: 2.6rem; border-radius: var(--radius-lg); }
+        .article-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.35rem; flex-wrap: wrap; }
+        .article-category { color: var(--primary); background: rgba(16, 185, 129, .12); padding: .28rem .8rem; border-radius: 100px; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+        .article-date { color: var(--text-light); font-size: .875rem; }
+        .article-body code { background: rgba(255, 255, 255, .07); padding: .15rem .4rem; border-radius: 4px; color: var(--accent); font-family: monospace; font-size: .9em; }
+        .back-link { display: inline-flex; color: var(--primary); text-decoration: none; font-weight: 600; margin-bottom: 1.4rem; }
+        .sidebar { display: flex; flex-direction: column; gap: 1.8rem; }
+        .sidebar-widget { padding: 1.75rem; border-radius: var(--radius-md); }
+        .sidebar-widget h3 { font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: .5rem; color: #fff; margin-top: 0; margin-bottom: 1rem; }
+        .toc-list { list-style: none; margin: 0; padding: 0; }
+        .toc-list li { margin-bottom: .55rem; font-size: .9rem; }
+        .toc-list a { color: var(--text-secondary); text-decoration: none; transition: color .2s; }
+        .toc-list a:hover { color: var(--primary-light); }
+        .subscribe-form input, .subscribe-form button { width: 100%; padding: .75rem; border-radius: 6px; margin-bottom: .75rem; }
+        .subscribe-form input { background: #151b18; border: 1px solid var(--border); color: #fff; }
+        .subscribe-form button { background: var(--primary); border: 0; font-weight: 700; cursor: pointer; color: #062118; }
+        figure { margin: 2rem 0; text-align: center; overflow-x: auto; }
+        figure svg { display: block; width: 100%; min-width: 740px; height: auto; background: #0d1210; border: 1px solid var(--border); border-radius: 10px; }
+        figcaption { color: var(--text-light); font-size: .875rem; margin-top: .6rem; }
+        .code-block { margin: 1.6rem 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #080b0a; }
+        .code-header { background: #121a17; padding: .55rem 1rem; font-family: monospace; font-size: .82rem; color: var(--primary-light); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+        pre { overflow-x: auto; padding: 1.1rem 1.25rem; background: #080b0a; color: #d1fae5; font-size: .86rem; line-height: 1.58; margin: 0; }
+        pre code { color: inherit !important; background: none !important; padding: 0 !important; }
+        .callout { padding: 1.15rem 1.35rem; border-left: 3px solid var(--accent); background: rgba(245, 158, 11, .08); border-radius: 0 10px 10px 0; margin: 1.6rem 0; color: #e5e7eb; }
+        .user-story { padding: 1.2rem 1.4rem; border-left: 3px solid var(--primary); background: rgba(16, 185, 129, .08); border-radius: 0 10px 10px 0; margin: 1.6rem 0; }
+        .user-story-label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-light); margin-bottom: .45rem; display: block; }
+        .user-story p { margin-bottom: 0; color: #f3f4f6; font-size: .98rem; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.75rem 0; }
+        .kpi-card { background: var(--surface-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; text-align: center; }
+        .kpi-value { font-family: var(--font-heading); font-size: 1.55rem; font-weight: 700; color: var(--primary-light); display: block; }
+        .kpi-label { font-size: .8rem; color: var(--text-secondary); margin-top: .25rem; display: block; }
+        .metrics-table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; font-size: .9rem; }
+        .metrics-table th, .metrics-table td { padding: .72rem .85rem; border: 1px solid var(--border); text-align: left; }
+        .metrics-table th { background: rgba(16, 185, 129, .12); color: #fff; font-weight: 600; }
+        .metrics-table td { color: #d1d5db; }
+        .metrics-table tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
+        .post-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+        .post-nav a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        footer { background: #060807; padding: 3rem 0; border-top: 1px solid var(--border); margin-top: 5rem; text-align: center; color: var(--text-light); }
+        footer a { color: var(--text-secondary); text-decoration: none; margin: 0 1rem; }
+        @media(max-width:960px) { .layout-grid { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, 1fr); } body { padding-top: 5rem; } }
+        @media(max-width:768px) { .mobile-nav-toggle { display: block; } .nav-links { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: #090d0cf5; flex-direction: column; justify-content: center; gap: 2rem; padding: 3rem; transition: right .3s ease; z-index: 1050; } .nav-links.active { right: 0; } .nav-links a { font-size: 1.2rem; width: 100%; text-align: center; } article { padding: 1.5rem; } h1 { font-size: 1.9rem; } }
     </style>
 </head>
 <body>
-    <header><div class="container header-container"><a href="../index.html" class="logo">VITA</a><button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button><nav class="nav-links"><a href="../index.html">Home</a><a href="../blog.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../index.html#membership" class="nav-btn">Get the App</a></nav></div></header>
-    <div class="container"><div class="layout-grid"><main><a href="../blog.html" class="back-link">&larr; Back to Blog</a><article>
-        <div class="article-meta"><span class="article-category">Platform Unification</span><span class="article-date">November 18, 2026</span></div>
-        <h1>Week 46: Unifying vitaGym and VITA Kitchen into One Multi-User Mobile OS</h1>
-        <div class="article-body">
-            <p>Up to Week 45, VITA's nutrition and planning backend lived in <code>VITADEVICE</code> while our strength-training and biometrics app lived in a separate <code>openGym</code> repository. Keeping them apart meant two apps, two auth systems, and zero real-time feedback between what you lift and what you eat. This week, we executed the full unification: migrating the 5-layer training engine into <code>VITADEVICE</code> as <strong><code>vitaGym</code></strong>, upgrading mobile to <strong>Expo SDK 58 / React 19.3.0</strong>, promoting multi-user HMAC authentication and per-user SQLite routing to platform core, and wiring a unified 4-tab + center <strong>Speak</strong> interface.</p>
-
-            <h2>Merging Two Backends Without Collisions</h2>
-            <p>Integrating two active FastAPI codebases required surgical isolation rather than copy-pasting directories. Copying <code>openGym/core_api/schemas/</code> directly would have shadowed <code>VITADEVICE/core_api/schemas.py</code> and broken every nutrition endpoint. Instead, we ran a clean checkpointed migration (commits <code>51ee04ff6</code>, <code>1a79a4d71</code>, <code>37bd01638</code>):</p>
-            <ul>
-                <li><strong>WAL Database Checkpoint:</strong> Executed <code>PRAGMA wal_checkpoint(TRUNCATE)</code> before migrating into <code>database/vitagym.db</code> so every historical workout, weigh-in, and user account transferred cleanly.</li>
-                <li><strong>Zero Hardcoded Paths:</strong> Replaced four hardcoded external media paths with dynamic resolution under <code>data/gym_media/</code> mounted at <code>/exercise-media</code> (serving MP4 clips, WebP stills, and biomechanical keyframes for 5,632 exercises).</li>
-                <li><strong>Platform-Core Multi-User Auth:</strong> Promoted HMAC-SHA256 Bearer authentication and per-user database routing (<code>database/users/{user_id}/vita_user.db</code>) so both Kitchen and Gym share one identity boundary with strict <code>401 Unauthorized</code> enforcement and user-scoped <code>AsyncStorage</code> keys.</li>
-            </ul>
-
-            <div class="user-story">
-                <span class="user-story-label">User Story · Two Users, One Shared Backend</span>
-                <p>“As a household running VITA on one self-hosted backend (reachable via Cloudflare HTTPS tunnel), when I sign in with my account and my partner signs in on their phone, our workouts, weigh-ins, allergens, and meal plans must live in completely isolated per-user SQLite databases with zero cross-user leakage.”</p>
-            </div>
-
-            <figure>
-                <svg viewBox="0 0 920 350" role="img" aria-labelledby="w46-arch-title w46-arch-desc">
-                    <title id="w46-arch-title">Unified VITA Kitchen and vitaGym Platform Architecture</title>
-                    <desc id="w46-arch-desc">Expo SDK 58 mobile client with 4 tabs (Home, Plan, Stats, Kitchen) and center Speak button connects over Cloudflare HTTPS tunnel to the unified FastAPI backend, which routes authenticated requests to per-user vita_user.db, vitagym.db, recipes.db, ciqual.db, and local gym_media.</desc>
-                    <defs><marker id="arr46" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Unified VITA OS: Expo SDK 58 Mobile + FastAPI + Per-User SQLite</text>
-
-                    <rect x="24" y="58" width="245" height="260" rx="10" fill="#17201d" stroke="#34d399"/>
-                    <text x="146" y="84" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">MOBILE CLIENT (EXPO SDK 58)</text>
-                    <rect x="42" y="100" width="210" height="44" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
-                    <text x="147" y="119" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="600">Home · Plan · Stats · Kitchen</text>
-                    <text x="147" y="135" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">7-view Kitchen Hub + Gear Modal</text>
-                    <rect x="42" y="156" width="210" height="44" rx="6" fill="#0d1210" stroke="#f59e0b"/>
-                    <text x="147" y="175" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11" font-weight="600">Center SPEAK Button</text>
-                    <text x="147" y="191" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Universal Voice → STT/Classifier</text>
-                    <rect x="42" y="212" width="210" height="44" rx="6" fill="#0d1210" stroke="#67e8f9"/>
-                    <text x="147" y="231" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="11" font-weight="600">Reactive Event Bus</text>
-                    <text x="147" y="247" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">MEAL_LOGGED · WORKOUT_LOGGED</text>
-                    <rect x="42" y="268" width="210" height="36" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
-                    <text x="147" y="290" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Scoped AsyncStorage + Bearer Auth</text>
-
-                    <path d="M273 188 H326" stroke="#9ca3af" stroke-width="2" marker-end="url(#arr46)"/>
-                    <text x="299" y="178" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9.5">HTTPS</text>
-
-                    <rect x="334" y="58" width="265" height="260" rx="10" fill="#17201d" stroke="#67e8f9"/>
-                    <text x="466" y="84" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">UNIFIED FASTAPI (:9200)</text>
-                    <rect x="352" y="100" width="229" height="40" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
-                    <text x="466" y="124" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">auth_router (HMAC-SHA256)</text>
-                    <rect x="352" y="150" width="229" height="40" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
-                    <text x="466" y="174" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">gym_router (/api/v1/* + 5x5)</text>
-                    <rect x="352" y="200" width="229" height="40" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
-                    <text x="466" y="224" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">kitchen_router &amp; planning</text>
-                    <rect x="352" y="250" width="229" height="52" rx="6" fill="#0d1210" stroke="#f59e0b"/>
-                    <text x="466" y="272" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11">voice_router + Orchestrator</text>
-                    <text x="466" y="290" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">STT → BERT Classifier → Domain</text>
-
-                    <path d="M603 188 H648" stroke="#9ca3af" stroke-width="2" marker-end="url(#arr46)"/>
-
-                    <rect x="656" y="58" width="240" height="260" rx="10" fill="#17201d" stroke="#10b981"/>
-                    <text x="776" y="84" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">PERSISTENCE &amp; CATALOGS</text>
-                    <rect x="674" y="102" width="204" height="44" rx="6" fill="#0d1210" stroke="#10b981"/>
-                    <text x="776" y="121" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="11" font-weight="600">users/{uid}/vita_user.db</text>
-                    <text x="776" y="137" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">isolated per-user WAL store</text>
-                    <rect x="674" y="158" width="204" height="44" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
-                    <text x="776" y="177" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">database/vitagym.db</text>
-                    <text x="776" y="193" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">workouts, weigh-ins, effort</text>
-                    <rect x="674" y="214" width="204" height="44" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
-                    <text x="776" y="233" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">recipes.db + ciqual.db</text>
-                    <text x="776" y="249" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">7,314 recipes · 3,483 foods</text>
-                    <rect x="674" y="270" width="204" height="34" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
-                    <text x="776" y="291" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">/exercise-media (5,632 exercises)</text>
-                </svg>
-                <figcaption>One FastAPI server, one mobile shell, and strict per-user SQLite isolation across training, nutrition, and voice.</figcaption>
-            </figure>
-
-            <h2>Tab 4 Kitchen Hub, Center Speak Button &amp; Reactive Weigh-In Sync</h2>
-            <p>We evolved the UI/UX specification to v3.2 (commits <code>35827b622</code>, <code>ff80b364f</code>, <code>56e30ee46</code>): Tab 4 became the dedicated <strong>7-view Kitchen Hub</strong>, settings consolidated into a top-right Gear modal, and a floating center <strong>Speak</strong> button connected directly to our universal voice transcription and multi-domain orchestrator—routing spoken requests across both gym logging and kitchen queries.</p>
-
-            <div class="user-story">
-                <span class="user-story-label">User Story · Intra-Day Weigh-Ins &amp; Live Formula Derivation</span>
-                <p>“As Alex (hybrid athlete), if I weigh myself twice today—once at 07:00 and once after training—I want both entries preserved in my history, while my Home card and nutrition TDEE formula automatically compute from my latest weigh-in without manually refreshing screens.”</p>
-            </div>
-
-            <pre><code>// mobile-ui/src/storage/localState.ts &amp; reactive event bus
-export const scopedKey = (userId: string, key: string) =&gt; `vita_${userId}_${key}`;
-
-// Emitted across Home, Gym, and Kitchen on every durable write:
-appEvents.emit(APP_EVENTS.WORKOUT_LOGGED, { date: todayIso, setsCount });
-appEvents.emit(APP_EVENTS.MEAL_LOGGED, { date: todayIso, slotIndex });</code></pre>
-
-            <figure>
-                <svg viewBox="0 0 920 265" role="img" aria-labelledby="w46-metrics-title w46-metrics-desc">
-                    <title id="w46-metrics-title">Unified Platform Catalog and Capability Footprint</title>
-                    <desc id="w46-metrics-desc">Bar chart comparing the unified catalog scale inside VITADEVICE: 7,314 recipes, 5,632 exercises, 3,483 CIQUAL foods, and 14/14 passing multi-user gym auth isolation tests.</desc>
-                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Unified VITA + vitaGym Footprint Inside One Repository</text>
-
-                    <text x="28" y="84" fill="#9ca3af" font-family="sans-serif" font-size="12">Global Recipes (recipes.db)</text>
-                    <rect x="255" y="69" width="540" height="22" rx="4" fill="#10b981"/>
-                    <text x="807" y="84" fill="#f3f4f6" font-family="monospace" font-size="12">7,314</text>
-
-                    <text x="28" y="122" fill="#9ca3af" font-family="sans-serif" font-size="12">ExerciseDB Catalog (vitaGym)</text>
-                    <rect x="255" y="107" width="416" height="22" rx="4" fill="#67e8f9"/>
-                    <text x="683" y="122" fill="#f3f4f6" font-family="monospace" font-size="12">5,632</text>
-
-                    <text x="28" y="160" fill="#9ca3af" font-family="sans-serif" font-size="12">CIQUAL 2025 Foods (ciqual.db)</text>
-                    <rect x="255" y="145" width="257" height="22" rx="4" fill="#34d399"/>
-                    <text x="524" y="160" fill="#f3f4f6" font-family="monospace" font-size="12">3,483</text>
-
-                    <text x="28" y="198" fill="#9ca3af" font-family="sans-serif" font-size="12">Gym Auth Isolation Suite</text>
-                    <rect x="255" y="183" width="140" height="22" rx="4" fill="#f59e0b"/>
-                    <text x="407" y="198" fill="#fcd34d" font-family="monospace" font-size="12">14 / 14 PASS (incl. multi-user isolation)</text>
-
-                    <text x="28" y="242" fill="#9ca3af" font-family="sans-serif" font-size="11">Mobile Stack: Expo SDK 58 · React 19.3.0 · SafeAreaContext (deprecated SafeAreaView &amp; expo-av removed)</text>
-                </svg>
-                <figcaption>VITADEVICE now runs 100% independently of the legacy openGym folder, with full remote tunnel support via start-remote.sh.</figcaption>
-            </figure>
-
-            <h2>Looking Ahead to Week 47</h2>
-            <p>With the unified shell, multi-user auth, and event bus live on Expo SDK 58, our Kitchen tab is ready for its full dynamic backend. Next week, we build <strong>VITA Kitchen Culinary Intelligence v4.3</strong>: real WebP recipe photography, zero-fake daily ledgers, closed-loop Groceries-to-Pantry sync, user custom recipes, and an off-plan dining-out rebalancer.</p>
-
-            <div class="post-nav">
-                <a href="week-45.html">&larr; Week 45: Standardizing 7,314 Recipes &amp; Quality Gates</a>
-                <a href="week-47.html">Week 47: VITA Kitchen v4.3 Live Culinary Intelligence &rarr;</a>
-            </div>
+    <header>
+        <div class="container header-container">
+            <a href="../index.html" class="logo">VITA</a>
+            <button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+            <nav class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../blog.html" class="active">Blog</a>
+                <a href="../contact.html">Contact</a>
+                <a href="../privacy.html">Privacy</a>
+                <a href="../index.html#membership" class="nav-btn">Get the App</a>
+            </nav>
         </div>
-    </article></main>
-    <aside class="sidebar"><div class="sidebar-widget"><h3>Follow Our Journey</h3><p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p><form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form></div><div class="sidebar-widget"><h3>VITA App</h3><p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p><a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a></div></aside></div></div>
-    <footer><div class="container"><p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p><p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p></div></footer>
+    </header>
+
+    <div class="container">
+        <div class="layout-grid">
+            <main>
+                <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
+                <article>
+                    <div class="article-meta">
+                        <span class="article-category">Platform Unification</span>
+                        <span class="article-date">November 18, 2026</span>
+                        <span class="article-date">&middot; 15 min read</span>
+                    </div>
+                    <h1>Week 46: Unifying vitaGym and VITA Kitchen into One Multi-User Mobile OS</h1>
+
+                    <div class="article-body">
+                        <p>Up until Week 45, VITA's nutrition engine and our companion strength-training app (<code>openGym</code>) lived in separate repositories, ran separate servers, and maintained separate user states. That split created an artificial wall right through the middle of human physiology: your workouts directly dictate your energy expenditure and protein needs, yet logging a 5&times;5 squat session couldn't immediately inform your Kitchen ledger.</p>
+                        <p>Week 46 (November 15–18) tore down that wall. We executed the complete <strong><code>openGym</code> &rarr; <code>vitaGym</code> unification</strong> directly inside <code>VITADEVICE</code>, upgraded the mobile stack to <strong>Expo SDK 58 &amp; React 19.3.0</strong>, promoted <strong>multi-user HMAC authentication and per-user SQLite routing</strong> to platform core, transformed Tab 4 into a <strong>7-view Kitchen Hub</strong>, wired a floating center <strong>Speak</strong> button to our multi-domain voice orchestrator, and connected Home, Gym, and Kitchen through a reactive event bus.</p>
+
+                        <div class="kpi-grid">
+                            <div class="kpi-card"><span class="kpi-value">5,632</span><span class="kpi-label">Exercises Unified in vitaGym</span></div>
+                            <div class="kpi-card"><span class="kpi-value">SDK 58</span><span class="kpi-label">Expo + React 19.3.0 Upgrade</span></div>
+                            <div class="kpi-card"><span class="kpi-value">14 / 14</span><span class="kpi-label">Multi-User Auth Isolation Tests</span></div>
+                            <div class="kpi-card"><span class="kpi-value">11</span><span class="kpi-label">Typed Reactive App Events</span></div>
+                        </div>
+
+                        <h2 id="sec-unify"><i class="fas fa-code-branch"></i> 1. Six Surgical Problems Solved During Unification</h2>
+                        <p>Merging two live full-stack codebases without breaking either one is where subtle bugs hide. Before writing a single commit, we audited both repositories (documented in <code>vitadevice_opengym_unified_integration_plan.md</code>) and resolved six concrete hazards (commits <code>51ee04ff6</code>, <code>1a79a4d71</code>, <code>025db7699</code>):</p>
+                        <ol>
+                            <li><strong>WAL Database Checkpointing:</strong> FastAPI writes active gym data into SQLite WAL journals (<code>-wal</code> / <code>-shm</code>). We ran <code>PRAGMA wal_checkpoint(TRUNCATE)</code> prior to migrating into <code>database/vitagym.db</code> so zero workouts, weigh-ins, or accounts were lost.</li>
+                            <li><strong>Eliminating Hardcoded Media Paths:</strong> Four endpoints previously pointed to an external <code>/home/ahmed/Desktop/openGym/catalogue/media</code> folder. Every clip, WebP still, and biomechanical keyframe now resolves dynamically from <code>VITADEVICE/data/gym_media</code> mounted at <code>/exercise-media</code>.</li>
+                            <li><strong>Preventing <code>schemas.py</code> Namespace Shadowing:</strong> Copying a <code>core_api/schemas/</code> package would have shadowed VITA's existing <code>core_api/schemas.py</code>. We cleanly separated the 5-layer gym backend into <code>core_api/gym_schemas.py</code>, <code>core_api/repositories/</code>, <code>core_api/services/</code>, and <code>core_api/routers/gym_router.py</code>.</li>
+                            <li><strong>Router Mounting Priority:</strong> Mounted <code>gym_router</code> ahead of <code>auth_router</code> (commit <code>99a61c99d</code>) and added <code>/auth/me</code> + <code>/api/user/analytics/effort</code> aliases so legacy and v1 clients both resolve cleanly.</li>
+                            <li><strong>Expo SDK 58 &amp; React 19.3.0 Migration:</strong> Removed the broken <code>expo-av</code> dependency, exported <code>ErrorBoundary</code>, and replaced deprecated React Native <code>SafeAreaView</code> with <code>react-native-safe-area-context</code>.</li>
+                            <li><strong>Worldwide Remote Access:</strong> Updated <code>start-remote.sh</code> to run directly from <code>VITADEVICE</code>, launching FastAPI <code>:9200</code>, a Cloudflare HTTPS tunnel, Expo Metro <code>:8082</code> over ngrok, and a live bookmark notification to <code>ntfy.sh</code>.</li>
+                        </ol>
+
+                        <div class="user-story">
+                            <span class="user-story-label">User Story 1 &middot; Two Accounts on One Self-Hosted Backend</span>
+                            <p>&ldquo;As two partners sharing a single self-hosted VITA server over Cloudflare HTTPS, when I sign in on my phone and my partner signs in on theirs, our workouts, weigh-ins, allergens, and meal plans must live in completely isolated per-user SQLite files—and every unauthenticated or cross-user request must fail closed with HTTP 401.&rdquo;</p>
+                        </div>
+
+                        <figure>
+                            <svg viewBox="0 0 920 360" role="img" aria-labelledby="w46-arch-title w46-arch-desc">
+                                <title id="w46-arch-title">Unified VITA Kitchen and vitaGym Five-Layer Architecture</title>
+                                <desc id="w46-arch-desc">Expo SDK 58 mobile app with Home, Plan, Stats, Kitchen tabs and center Speak button connects over Cloudflare HTTPS to unified FastAPI backend with HMAC auth, gym_router, kitchen_router, voice_router, and isolated per-user SQLite plus shared catalogs.</desc>
+                                <defs><marker id="arr46a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                                <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Unified VITA OS: Expo SDK 58 Mobile + FastAPI + Per-User SQLite</text>
+
+                                <rect x="24" y="58" width="248" height="276" rx="10" fill="#17201d" stroke="#34d399"/>
+                                <text x="148" y="84" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">MOBILE CLIENT (EXPO SDK 58)</text>
+                                <rect x="42" y="100" width="212" height="46" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
+                                <text x="148" y="120" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="600">Home &middot; Plan &middot; Stats &middot; Kitchen</text>
+                                <text x="148" y="136" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">7-view Kitchen Hub + Gear Modal</text>
+                                <rect x="42" y="158" width="212" height="46" rx="6" fill="#0d1210" stroke="#f59e0b"/>
+                                <text x="148" y="178" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11" font-weight="600">Floating Center SPEAK</text>
+                                <text x="148" y="194" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">STT &rarr; BERT Classifier &rarr; Domain</text>
+                                <rect x="42" y="216" width="212" height="46" rx="6" fill="#0d1210" stroke="#67e8f9"/>
+                                <text x="148" y="236" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="11" font-weight="600">Reactive Event Bus (11 Events)</text>
+                                <text x="148" y="252" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">MEAL_LOGGED &middot; WORKOUT_LOGGED</text>
+                                <rect x="42" y="274" width="212" height="42" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
+                                <text x="148" y="294" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">User-Scoped AsyncStorage + Bearer</text>
+                                <text x="148" y="308" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9.5">AuthScreen + Server URL Switcher</text>
+
+                                <path d="M276 196 H326" stroke="#9ca3af" stroke-width="2" marker-end="url(#arr46a)"/>
+                                <text x="301" y="186" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9.5">HTTPS</text>
+
+                                <rect x="334" y="58" width="265" height="276" rx="10" fill="#17201d" stroke="#67e8f9"/>
+                                <text x="466" y="84" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">UNIFIED FASTAPI (:9200)</text>
+                                <rect x="352" y="100" width="229" height="42" rx="6" fill="#0d1210" stroke="#10b981"/>
+                                <text x="466" y="125" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="11" font-weight="600">Platform Core HMAC Auth (401)</text>
+                                <rect x="352" y="152" width="229" height="42" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
+                                <text x="466" y="177" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">gym_router (/api/v1/* + 5&times;5)</text>
+                                <rect x="352" y="204" width="229" height="42" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
+                                <text x="466" y="229" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">kitchen_router &amp; weekly planning</text>
+                                <rect x="352" y="256" width="229" height="60" rx="6" fill="#0d1210" stroke="#f59e0b"/>
+                                <text x="466" y="280" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11" font-weight="600">voice_router &amp; Orchestrator</text>
+                                <text x="466" y="298" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Universal transcription &rarr; Gym / Kitchen</text>
+
+                                <path d="M603 196 H648" stroke="#9ca3af" stroke-width="2" marker-end="url(#arr46a)"/>
+
+                                <rect x="656" y="58" width="240" height="276" rx="10" fill="#17201d" stroke="#10b981"/>
+                                <text x="776" y="84" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">PERSISTENCE &amp; CATALOGS</text>
+                                <rect x="674" y="100" width="204" height="46" rx="6" fill="#0d1210" stroke="#10b981"/>
+                                <text x="776" y="120" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="11" font-weight="600">users/{uid}/vita_user.db</text>
+                                <text x="776" y="136" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Isolated per-user WAL store</text>
+                                <rect x="674" y="158" width="204" height="46" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
+                                <text x="776" y="178" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">database/vitagym.db</text>
+                                <text x="776" y="194" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Workouts, weigh-ins, streaks</text>
+                                <rect x="674" y="216" width="204" height="46" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
+                                <text x="776" y="236" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">recipes.db + ciqual.db</text>
+                                <text x="776" y="252" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">7,314 recipes &middot; 3,483 foods</text>
+                                <rect x="674" y="274" width="204" height="42" rx="6" fill="#0d1210" stroke="rgba(255,255,255,0.12)"/>
+                                <text x="776" y="294" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">/exercise-media (data/gym_media)</text>
+                                <text x="776" y="308" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9.5">MP4 clips, WebP stills, PNG frames</text>
+                            </svg>
+                            <figcaption>VITADEVICE now runs 100% independently with unified HMAC authentication, per-user database routing, and remote Cloudflare/ngrok tunnels.</figcaption>
+                        </figure>
+
+                        <h2 id="sec-hub"><i class="fas fa-microphone-alt"></i> 2. UI/UX v3.2: Tab 4 Kitchen Hub &amp; Universal Voice Orchestrator</h2>
+                        <p>As soon as both domains lived in one app, navigation clarity became paramount. We iterated our architecture spec from v3.0 to v3.2 (commits <code>5c830f89d</code>, <code>67bc42467</code>, <code>35827b622</code>, <code>ff80b364f</code>, <code>56e30ee46</code>):</p>
+                        <ul>
+                            <li><strong>4-Tab Layout + Floating Center Speak:</strong> Bottom tabs cleanly map to <strong>Home</strong>, <strong>Plan</strong>, <strong>Stats</strong>, and <strong>Kitchen</strong> (Tab 4 transformed into a 7-view Kitchen Hub), while settings moved into a consolidated top-right Gear modal.</li>
+                            <li><strong>Multi-Domain Voice Orchestration:</strong> Tapping the center <strong>Speak</strong> button records audio, transcribes via our universal voice pipeline, routes through our deterministic BERT intent classifier, and dispatches either a gym command (e.g., logging a set or weigh-in) or a nutrition/kitchen query without switching tabs.</li>
+                            <li><strong>Formula Derivation Modal &amp; 5&times;5 Routines (<code>f1a991eb7</code>):</strong> Users can inspect the exact mathematical derivation behind their daily calorie and macro targets directly inside the app alongside starter 5&times;5 strength routines and past-date workout logging (<code>CalendarMonthModal</code> + <code>&lsaquo; -1d / +1d &rsaquo;</code> controls).</li>
+                        </ul>
+
+                        <div class="user-story">
+                            <span class="user-story-label">User Story 2 &middot; Hands-Free Voice Across Gym &amp; Kitchen</span>
+                            <p>&ldquo;As a user finishing a workout with chalk on my hands or cooking with wet hands, I want one central <em>Speak</em> button that understands whether I'm logging a bodyweight entry, asking for the protein in 150 g of salmon, or checking my remaining dinner macros—and routes it deterministically.&rdquo;</p>
+                        </div>
+
+                        <h2 id="sec-events"><i class="fas fa-bolt"></i> 3. The Reactive Event Bus &amp; Intra-Day Weigh-In Semantics</h2>
+                        <p>Before unification, editing your weight or height in Settings required manual screen reloads to see updated calorie targets on Home or Kitchen. On November 16 (commits <code>ff55802fa</code>, <code>189685138</code>), we shipped <code>mobile-ui/src/events/appEvents.ts</code>—a typed, in-memory publish/subscribe event bus spanning 11 domain events:</p>
+
+                        <div class="code-block">
+                            <div class="code-header"><span>mobile-ui/src/events/appEvents.ts</span><span>Typed Cross-Domain Event Bus</span></div>
+                            <pre><code>export const APP_EVENTS = {
+  BODYWEIGHT_CHANGED: 'BODYWEIGHT_CHANGED',
+  WEIGHT_GOAL_CHANGED: 'WEIGHT_GOAL_CHANGED',
+  HEIGHT_CHANGED: 'HEIGHT_CHANGED',
+  PAL_CHANGED: 'PAL_CHANGED',
+  MEAL_SLOTS_CHANGED: 'MEAL_SLOTS_CHANGED',
+  MEAL_LOGGED: 'MEAL_LOGGED',
+  WORKOUT_LOGGED: 'WORKOUT_LOGGED',
+  NUTRITION_SETTINGS_CHANGED: 'NUTRITION_SETTINGS_CHANGED',
+  WEIGH_IN_LOGGED: 'WEIGH_IN_LOGGED',
+  ROUTINES_CHANGED: 'ROUTINES_CHANGED',
+  PANTRY_UPDATED: 'PANTRY_UPDATED',
+} as const;</code></pre>
+                        </div>
+
+                        <div class="user-story">
+                            <span class="user-story-label">User Story 3 &middot; Multiple Intra-Day Weigh-Ins Without History Loss</span>
+                            <p>&ldquo;As Alex (hybrid athlete), if I weigh myself at 07:00 before breakfast and again at 18:30 after training, I want both weigh-ins preserved in my longitudinal history—while my Home card and nutrition TDEE formula automatically compute from the latest timestamped entry.&rdquo;</p>
+                        </div>
+
+                        <figure>
+                            <svg viewBox="0 0 920 280" role="img" aria-labelledby="w46-flow-title w46-flow-desc">
+                                <title id="w46-flow-title">Reactive Event Bus Propagation Across Home, Gym, and Kitchen</title>
+                                <desc id="w46-flow-desc">Diagram showing how Settings, Weigh-In Modal, Workout Session, and Kitchen actions emit typed events into AppEventEmitter, which immediately updates Home cards, Trend charts, Kitchen daily ledger, and Nutrition Engine targets.</desc>
+                                <defs><marker id="arr46b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                                <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Zero-Reload Reactivity: How One Write Updates Every Tab</text>
+
+                                <rect x="24" y="62" width="220" height="44" rx="6" fill="#17201d" stroke="#67e8f9"/>
+                                <text x="134" y="88" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">Weigh-In / Settings Edit</text>
+                                <rect x="24" y="118" width="220" height="44" rx="6" fill="#17201d" stroke="#34d399"/>
+                                <text x="134" y="144" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">WorkoutActiveSession Finish</text>
+                                <rect x="24" y="174" width="220" height="44" rx="6" fill="#17201d" stroke="#f59e0b"/>
+                                <text x="134" y="200" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">Kitchen Mark Eaten / Pantry</text>
+
+                                <path d="M248 84 L330 135" stroke="#67e8f9" marker-end="url(#arr46b)"/>
+                                <path d="M248 140 H330" stroke="#34d399" marker-end="url(#arr46b)"/>
+                                <path d="M248 196 L330 145" stroke="#f59e0b" marker-end="url(#arr46b)"/>
+
+                                <rect x="338" y="96" width="220" height="88" rx="10" fill="#0f1815" stroke="#10b981" stroke-width="2"/>
+                                <text x="448" y="128" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="13" font-weight="700">AppEventEmitter</text>
+                                <text x="448" y="150" text-anchor="middle" fill="#d1fae5" font-family="monospace" font-size="10">11 typed APP_EVENTS</text>
+                                <text x="448" y="168" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Per-field sync + cleanup</text>
+
+                                <path d="M562 135 L644 84" stroke="#9ca3af" marker-end="url(#arr46b)"/>
+                                <path d="M562 140 H644" stroke="#9ca3af" marker-end="url(#arr46b)"/>
+                                <path d="M562 145 L644 196" stroke="#9ca3af" marker-end="url(#arr46b)"/>
+
+                                <rect x="652" y="62" width="244" height="44" rx="6" fill="#17201d" stroke="rgba(255,255,255,0.16)"/>
+                                <text x="774" y="88" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">Home Macro &amp; Weigh-In Cards</text>
+                                <rect x="652" y="118" width="244" height="44" rx="6" fill="#17201d" stroke="rgba(255,255,255,0.16)"/>
+                                <text x="774" y="144" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">Stats Streaks &amp; Muscle Heatmaps</text>
+                                <rect x="652" y="174" width="244" height="44" rx="6" fill="#17201d" stroke="rgba(255,255,255,0.16)"/>
+                                <text x="774" y="200" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">Kitchen Daily Ledger &amp; TDEE</text>
+
+                                <text x="28" y="256" fill="#9ca3af" font-family="sans-serif" font-size="11">Every subscription returns an unsubscribe cleanup function—preventing memory leaks across tab switches.</text>
+                            </svg>
+                            <figcaption>Emitting a single typed event keeps Home, Stats, Plan, and Kitchen synchronized without polling or full-screen reloads.</figcaption>
+                        </figure>
+
+                        <h2 id="sec-footprint"><i class="fas fa-chart-pie"></i> 4. Unified Platform Footprint</h2>
+                        <figure>
+                            <svg viewBox="0 0 920 250" role="img" aria-labelledby="w46-metrics-title w46-metrics-desc">
+                                <title id="w46-metrics-title">Unified VITADEVICE Platform Catalog Scale</title>
+                                <desc id="w46-metrics-desc">Horizontal bar chart of unified data assets inside VITADEVICE: 7,314 recipes, 5,632 exercises with media, 3,483 CIQUAL foods, and 14/14 passing multi-user gym auth isolation tests.</desc>
+                                <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Unified VITA + vitaGym Data &amp; Verification Footprint</text>
+
+                                <text x="28" y="82" fill="#9ca3af" font-family="sans-serif" font-size="12">Global Recipes (recipes.db)</text>
+                                <rect x="255" y="67" width="540" height="22" rx="4" fill="#10b981"/>
+                                <text x="807" y="82" fill="#f3f4f6" font-family="monospace" font-size="12">7,314</text>
+
+                                <text x="28" y="118" fill="#9ca3af" font-family="sans-serif" font-size="12">ExerciseDB Catalog (vitaGym)</text>
+                                <rect x="255" y="103" width="416" height="22" rx="4" fill="#67e8f9"/>
+                                <text x="683" y="118" fill="#f3f4f6" font-family="monospace" font-size="12">5,632</text>
+
+                                <text x="28" y="154" fill="#9ca3af" font-family="sans-serif" font-size="12">CIQUAL 2025 Foods (ciqual.db)</text>
+                                <rect x="255" y="139" width="257" height="22" rx="4" fill="#34d399"/>
+                                <text x="524" y="154" fill="#f3f4f6" font-family="monospace" font-size="12">3,483</text>
+
+                                <text x="28" y="190" fill="#9ca3af" font-family="sans-serif" font-size="12">Gym Auth &amp; Isolation Suite</text>
+                                <rect x="255" y="175" width="145" height="22" rx="4" fill="#f59e0b"/>
+                                <text x="412" y="190" fill="#fcd34d" font-family="monospace" font-size="12">14 / 14 PASS (incl. multi-user isolation)</text>
+
+                                <text x="28" y="230" fill="#9ca3af" font-family="sans-serif" font-size="11">Zero dependency on external openGym folder &middot; Remote Cloudflare HTTPS + Expo ngrok ready via start-remote.sh</text>
+                            </svg>
+                            <figcaption>Nutrition, strength training, biometrics, and voice now share one repository, one auth boundary, and one mobile app.</figcaption>
+                        </figure>
+
+                        <h2 id="sec-next"><i class="fas fa-arrow-right"></i> 5. Looking Ahead to Week 47</h2>
+                        <p>With Tab 4 carved out as our dedicated Kitchen Hub and the reactive event bus live across Home and Gym, it is time to replace every placeholder card inside Kitchen with real, live SQLite intelligence. Next week we build <strong>VITA Kitchen Culinary Intelligence v4.3</strong>: real WebP recipe photos, closed-loop Groceries-to-Pantry sync, user custom recipes, and an off-plan dining-out rebalancer.</p>
+
+                        <div class="post-nav">
+                            <a href="week-45.html">&larr; Week 45: Standardizing 7,314 Recipes &amp; Quality Gates</a>
+                            <a href="week-47.html">Week 47: VITA Kitchen v4.3 Live Culinary Intelligence &rarr;</a>
+                        </div>
+                    </div>
+                </article>
+            </main>
+
+            <aside class="sidebar">
+                <div class="sidebar-widget">
+                    <h3>Table of Contents</h3>
+                    <ul class="toc-list">
+                        <li><a href="#sec-unify">1. Six Surgical Unification Fixes</a></li>
+                        <li><a href="#sec-hub">2. UI/UX v3.2 &amp; Universal Voice</a></li>
+                        <li><a href="#sec-events">3. Reactive Event Bus &amp; Weigh-Ins</a></li>
+                        <li><a href="#sec-footprint">4. Unified Platform Footprint</a></li>
+                        <li><a href="#sec-next">5. Looking Ahead to Week 47</a></li>
+                    </ul>
+                </div>
+                <div class="sidebar-widget">
+                    <h3>Follow Our Journey</h3>
+                    <p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p>
+                    <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                        <input type="email" placeholder="Your email address" required>
+                        <button type="submit">Subscribe</button>
+                    </form>
+                </div>
+                <div class="sidebar-widget">
+                    <h3>VITA App</h3>
+                    <p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p>
+                    <a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p>
+            <p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p>
+        </div>
+    </footer>
     <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
 </body>
 </html>
