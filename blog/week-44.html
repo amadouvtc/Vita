@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 44: 5,267 Global Recipes, 3,483 Classified CIQUAL Foods, and a 365-Day Stress Test | VITA Blog</title>
+    <meta name="description" content="Integrating Slice 1d slot repair, 1e inventory hardening, and 1f device security; ingesting 5,267 global recipes; bulk-classifying all 3,483 CIQUAL foods; and auditing a 365-day simulation across 30 personas.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#10b981; --primary-light:#34d399; --accent:#f59e0b; --background:#090d0c; --surface:#111816; --text-primary:#f3f4f6; --text-secondary:#9ca3af; --text-light:#6b7280; --border:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.4); --font-heading:'Poppins','Inter',-apple-system,sans-serif; --font-body:'Inter',-apple-system,sans-serif; --radius-md:12px; --radius-lg:20px; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:var(--font-body); background:var(--background); color:var(--text-primary); line-height:1.7; padding-top:6rem; }
+        h1,h2,h3 { font-family:var(--font-heading); color:#fff; font-weight:700; margin-bottom:1.2rem; }
+        h1 { font-size:2.5rem; line-height:1.2; } h2 { font-size:1.75rem; margin-top:2.2rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        h3 { font-size:1.2rem; margin-top:1.5rem; color:var(--primary-light); }
+        p { margin-bottom:1.5rem; color:var(--text-secondary); }
+        ul,ol { margin:0 0 1.5rem 1.5rem; color:var(--text-secondary); } li { margin-bottom:.5rem; }
+        .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
+        header { position:fixed; top:0; left:0; width:100%; background:rgba(9,13,12,.9); z-index:1000; padding:1.25rem 0; border-bottom:1px solid var(--border); }
+        .header-container { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-family:var(--font-heading); font-weight:700; font-size:1.6rem; color:var(--primary); text-decoration:none; }
+        .nav-links { display:flex; gap:2rem; align-items:center; } .nav-links a { color:var(--text-primary); text-decoration:none; font-weight:500; }
+        .nav-links a.active,.nav-links a:hover { color:var(--primary); } .nav-btn { padding:.6rem 1.25rem; background:var(--primary); color:#0c0f0e!important; border-radius:8px; font-weight:600; }
+        .mobile-nav-toggle { display:none; background:none; border:0; color:var(--text-primary); font-size:1.5rem; padding:.5rem; }
+        .layout-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:3rem; margin-top:2rem; } main { min-width:0; }
+        article,.sidebar-widget { background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow); }
+        article { padding:2.5rem; border-radius:var(--radius-lg); } .article-meta { display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; }
+        .article-category { color:var(--primary); background:rgba(16,185,129,.1); padding:.25rem .75rem; border-radius:100px; font-size:.75rem; font-weight:600; text-transform:uppercase; }
+        .article-date { color:var(--text-light); font-size:.875rem; } .article-body { font-size:1.05rem; }
+        .article-body code { background:rgba(255,255,255,.06); padding:.15rem .35rem; border-radius:4px; color:var(--accent); font-family:monospace; font-size:.92em; }
+        .back-link { display:inline-flex; color:var(--primary); text-decoration:none; font-weight:600; margin-bottom:1.5rem; }
+        .sidebar { display:flex; flex-direction:column; gap:2rem; } .sidebar-widget { padding:2rem; border-radius:var(--radius-md); }
+        .sidebar-widget h3 { font-size:1.15rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; color:#fff; margin-top:0; }
+        .subscribe-form input,.subscribe-form button { width:100%; padding:.75rem; border-radius:6px; margin-bottom:.75rem; }
+        .subscribe-form input { background:#151b18; border:1px solid var(--border); color:#fff; } .subscribe-form button { background:var(--primary); border:0; font-weight:700; cursor:pointer; }
+        figure { margin:2rem 0; text-align:center; overflow-x:auto; } figure svg { display:block; width:100%; min-width:740px; height:auto; background:#0d1210; border:1px solid var(--border); border-radius:8px; }
+        figcaption { color:var(--text-light); font-size:.875rem; margin-top:.5rem; }
+        pre { overflow-x:auto; padding:1rem 1.2rem; background:#080b0a; border:1px solid var(--border); border-radius:8px; color:#d1fae5; font-size:.88rem; line-height:1.55; margin:1.5rem 0; }
+        pre code { color:inherit!important; background:none!important; padding:0!important; }
+        .callout { padding:1rem 1.2rem; border-left:3px solid var(--accent); background:rgba(245,158,11,.08); border-radius:0 8px 8px 0; margin:1.5rem 0; color:var(--text-secondary); }
+        .user-story { padding:1.15rem 1.35rem; border-left:3px solid var(--primary); background:rgba(16,185,129,.07); border-radius:0 10px 10px 0; margin:1.5rem 0; }
+        .user-story-label { font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--primary-light); margin-bottom:.4rem; display:block; }
+        .user-story p { margin-bottom:0; color:var(--text-primary); font-size:.98rem; }
+        .metrics-table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:.92rem; }
+        .metrics-table th,.metrics-table td { padding:.7rem .85rem; border:1px solid var(--border); text-align:left; }
+        .metrics-table th { background:rgba(16,185,129,.1); color:#fff; font-weight:600; }
+        .metrics-table td { color:var(--text-secondary); }
+        .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--border); flex-wrap:wrap; }
+        .post-nav a { color:var(--primary); text-decoration:none; font-weight:600; }
+        footer { background:#060807; padding:3rem 0; border-top:1px solid var(--border); margin-top:5rem; text-align:center; color:var(--text-light); } footer a { color:var(--text-secondary); text-decoration:none; margin:0 1rem; }
+        @media(max-width:900px) { .layout-grid { grid-template-columns:1fr; } body { padding-top:5rem; } }
+        @media(max-width:768px) { .mobile-nav-toggle { display:block; } .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#090d0cf5; flex-direction:column; justify-content:center; gap:2rem; padding:3rem; transition:right .3s ease; z-index:1050; } .nav-links.active { right:0; } .nav-links a { font-size:1.2rem; width:100%; text-align:center; } article { padding:1.5rem; } h1 { font-size:2rem; } }
+    </style>
+</head>
+<body>
+    <header><div class="container header-container"><a href="../index.html" class="logo">VITA</a><button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button><nav class="nav-links"><a href="../index.html">Home</a><a href="../blog.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../index.html#membership" class="nav-btn">Get the App</a></nav></div></header>
+    <div class="container"><div class="layout-grid"><main><a href="../blog.html" class="back-link">&larr; Back to Blog</a><article>
+        <div class="article-meta"><span class="article-category">Catalog &amp; Longitudinal Audit</span><span class="article-date">November 4, 2026</span></div>
+        <h1>Week 44: 5,267 Global Recipes, 3,483 Classified CIQUAL Foods, and a 365-Day Stress Test</h1>
+        <div class="article-body">
+            <p>At the end of Week 43, Slice 1d was still a 54-test red contract on paper, and our active recipe catalog was too small to sustain strict dietary regimes over months without repetition. This week we closed the entire Slice 1d–1f implementation loop, ingested 5,267 global recipes across 22 world cuisines, bulk-classified all 3,483 ANSES CIQUAL 2025 foods into a tiered safety taxonomy, and ran an honest 365-day longitudinal simulation across 30 clinical and cultural personas.</p>
+
+            <h2>Turning Slice 1d, 1e, and 1f From Contract Into Running Code</h2>
+            <p>A meal plan that cannot survive a mid-week change of mind is fragile. In real life, people reject a Tuesday dinner because they are not in the mood for fish or because an ingredient spoiled. Previously, repairing a slot left <code>plan_sha256 = NULL</code> and risked silently breaking daily protein floors or double-allocating pantry stock.</p>
+
+            <div class="user-story">
+                <span class="user-story-label">User Story · Mid-Week Dislike Repair</span>
+                <p>“As Chloe (Celiac, 4-meal schedule), when I tap <em>Dislike &amp; Swap</em> on Thursday's lunch, I want VITA to replace only that slot with a gluten-free alternative, re-scale its portion inside [0.85, 1.15], release the old pantry reservation, and seal a new Plan v2—without touching the other 27 meals or breaking my daily protein floor.”</p>
+            </div>
+
+            <p>We integrated three linked backend slices in one cohesive delivery (commit <code>8ffa8e113</code>):</p>
+            <ul>
+                <li><strong>Slice 1d (Validator-Governed Slot Repair &amp; Sealed Plan v2):</strong> Every candidate swap runs through <code>PlanConstraintValidator.validate()</code> across portion scales <code>[0.85, 1.15]</code> in <code>0.05</code> steps. Accepted swaps insert Plan v2, mark Plan v1 as <code>SUPERSEDED</code>, recompute the canonical SHA-256 digest including <code>parent_plan_id</code> and <code>parent_sha256</code>, and roll back atomically on any crash.</li>
+                <li><strong>Slice 1e (Inventory &amp; Cold-Chain Hardening):</strong> Added <code>core/inventory/cold_chain.py</code> and <code>receipt_classifier.py</code> to enforce per-commodity dwell windows and receipt lot provenance.</li>
+                <li><strong>Slice 1f (Device Security &amp; Pairing):</strong> Added <code>core/security/device_keys.py</code> and <code>pairing.py</code> for local device key generation and authenticated pairing contracts.</li>
+            </ul>
+
+            <figure>
+                <svg viewBox="0 0 920 310" role="img" aria-labelledby="w44-repair-title w44-repair-desc">
+                    <title id="w44-repair-title">Slice 1d Validator-Governed Slot Repair and Plan v2 Sealing Pipeline</title>
+                    <desc id="w44-repair-desc">A repair request with idempotency key loads Plan v1 inside BEGIN IMMEDIATE, walks safe candidates across portion scales 0.85 to 1.15, validates the full week via PlanConstraintValidator, swaps pantry lot reservations atomically, supersedes Plan v1, and commits sealed Plan v2 with SHA-256 lineage.</desc>
+                    <defs><marker id="arr44" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Slice 1d: Atomic Slot Repair &amp; Cryptographic Plan v2 Lineage</text>
+                    <rect x="24" y="68" width="165" height="96" rx="8" fill="#17201d" stroke="#67e8f9"/>
+                    <text x="106" y="96" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">1. REPAIR REQUEST</text>
+                    <text x="106" y="120" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">idempotency_key</text>
+                    <text x="106" y="140" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">reject past slots (tz)</text>
+                    <path d="M193 116 H215" stroke="#9ca3af" marker-end="url(#arr44)"/>
+                    <rect x="223" y="68" width="175" height="96" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="310" y="96" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">2. CANDIDATE WALK</text>
+                    <text x="310" y="120" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">scale in [0.85 .. 1.15]</text>
+                    <text x="310" y="140" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">allergen + religion gate</text>
+                    <path d="M402 116 H424" stroke="#9ca3af" marker-end="url(#arr44)"/>
+                    <rect x="432" y="68" width="190" height="96" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="527" y="96" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">3. WHOLE-PLAN GATE</text>
+                    <text x="527" y="120" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">PlanConstraintValidator</text>
+                    <text x="527" y="140" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">0 new hard violations</text>
+                    <path d="M626 116 H648" stroke="#9ca3af" marker-end="url(#arr44)"/>
+                    <rect x="656" y="68" width="240" height="96" rx="8" fill="#17201d" stroke="#10b981"/>
+                    <text x="776" y="96" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">4. ATOMIC PLAN v2 SEAL</text>
+                    <text x="776" y="120" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">release old lot → claim new</text>
+                    <text x="776" y="140" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">v1 SUPERSEDED + sha256</text>
+                    <rect x="24" y="198" width="872" height="82" rx="8" fill="#0f1513" stroke="rgba(255,255,255,0.12)"/>
+                    <text x="44" y="226" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">CRASH-SAFE TRANSACTION BOUNDARY (SQLite BEGIN IMMEDIATE)</text>
+                    <text x="44" y="250" fill="#d1fae5" font-family="monospace" font-size="11">plan_v2.parent_plan_id = plan_v1.id  |  plan_v2.parent_sha256 = plan_v1.plan_sha256</text>
+                    <text x="44" y="268" fill="#9ca3af" font-family="sans-serif" font-size="10.5">Any fault across 5 injection points rolls back cleanly, leaving Plan v1 intact and committed.</text>
+                </svg>
+                <figcaption>Slot repair never mutates a sealed plan in place; it produces a cryptographically chained Plan v2 inside a single transaction.</figcaption>
+            </figure>
+
+            <h2>Bulk-Classifying All 3,483 CIQUAL Foods (and Fixing Religious Jurisprudence)</h2>
+            <p>Previously, Gate 0 only classified the 180 active foods referenced by our 10 Gold recipes. The remaining 3,303 ANSES CIQUAL 2025 foods sat unreviewed, forcing dynamic substitutions to fail closed. On November 2–3, we ran <code>scripts/build_full_ciqual_classification.py</code> across all 3,483 CIQUAL records and compiled them into <code>database/food_classification.db</code> (2.84 MB) alongside <code>data/classification/ciqual_classifications.yaml</code>.</p>
+            <p>Instead of rubber-stamping every food, we split the catalog into two strict visibility tiers:</p>
+            <ul>
+                <li><strong><code>APPROVED_FOR_M1</code> (2,096 foods · 60.2%):</strong> Pure single-ingredient whole foods and staples (produce, grains, legumes, spices, oils, eggs, dairy, single-species meat/fish) with complete biological origin, religious partitioning, and USDA-FSIS / FDA lethality hazard classes.</li>
+                <li><strong><code>UNREVIEWED</code> (1,387 foods · 39.8%):</strong> Industrial composites, mixed dishes, charcuterie, and sauces—retained for factual lookup but <strong>fail-closed blocked</strong> from automatic substitution.</li>
+            </ul>
+
+            <div class="user-story">
+                <span class="user-story-label">User Story · Comparative Religious Jurisprudence</span>
+                <p>“As Fatima (strict Halal) and David (strict Kosher), we shouldn't lose valid meats because of sloppy wildcard filters—and we must never receive a prohibited species. Venison is a clean ruminant for both of us; rabbit and horse are permissible under majority Sunni Halal jurisprudence (with Dhabihah) but strictly non-Kosher; wild boar is prohibited for both.”</p>
+            </div>
+
+            <p>Earlier heuristics grouped wild game under one blanket flag because wild boar (<code>sanglier</code>) lived in the same subgroup. Commit <code>50a53bf69</code> decoupled species biology from religious rules explicitly:</p>
+
+            <pre><code># core/knowledge/classification.py — Explicit biological &amp; religious decoupling
+# Venison / Deer (cerf 14006-14007, chevreuil 14000, 14005):
+BiologicalOrigin.RUMINANT_MAMMAL     -&gt; halal_compatible=True,  kosher_category="MEAT"
+# Horse (cheval 6900-6910) &amp; Rabbit/Hare (lapin 34000-34004, lievre 14004):
+BiologicalOrigin.NON_RUMINANT_MAMMAL -&gt; halal_compatible=True,  kosher_category="NON_KOSHER"
+# Wild Boar (sanglier 14002-14003) &amp; Pork (270 codes):
+BiologicalOrigin.PORCINE_MAMMAL      -&gt; halal_compatible=False, kosher_category="NON_KOSHER"</code></pre>
+
+            <figure>
+                <svg viewBox="0 0 920 360" role="img" aria-labelledby="w44-ciqual-title w44-ciqual-desc">
+                    <title id="w44-ciqual-title">ANSES CIQUAL 2025 Bulk Classification Distribution (3,483 Foods)</title>
+                    <desc id="w44-ciqual-desc">Horizontal bar chart showing the top biological origins across all 3,483 classified CIQUAL foods: Plant 2,075, Dairy 411, Porcine Mammal 270, Ruminant Mammal 212, Finfish 194, Poultry Avian 97, Mineral 96, and Shellfish/Egg/Other 128; plus the 60.2% Approved vs 39.8% Quarantined split.</desc>
+                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">CIQUAL 2025 Taxonomic Breakdown (3,483 Foods · Gate 0: 180/180 PASS)</text>
+                    <rect x="28" y="54" width="518" height="24" rx="4" fill="#10b981"/>
+                    <text x="287" y="70" text-anchor="middle" fill="#062118" font-family="sans-serif" font-size="11.5" font-weight="700">APPROVED_FOR_M1: 2,096 (60.2%)</text>
+                    <rect x="550" y="54" width="342" height="24" rx="4" fill="#f59e0b"/>
+                    <text x="721" y="70" text-anchor="middle" fill="#211404" font-family="sans-serif" font-size="11.5" font-weight="700">UNREVIEWED QUARANTINED: 1,387 (39.8%)</text>
+
+                    <text x="28" y="114" fill="#9ca3af" font-family="sans-serif" font-size="12">PLANT</text>
+                    <rect x="210" y="99" width="600" height="19" rx="4" fill="#34d399"/>
+                    <text x="822" y="113" fill="#f3f4f6" font-family="monospace" font-size="12">2,075</text>
+
+                    <text x="28" y="146" fill="#9ca3af" font-family="sans-serif" font-size="12">DAIRY</text>
+                    <rect x="210" y="131" width="119" height="19" rx="4" fill="#67e8f9"/>
+                    <text x="341" y="145" fill="#f3f4f6" font-family="monospace" font-size="12">411</text>
+
+                    <text x="28" y="178" fill="#9ca3af" font-family="sans-serif" font-size="12">PORCINE_MAMMAL</text>
+                    <rect x="210" y="163" width="78" height="19" rx="4" fill="#fb7185"/>
+                    <text x="300" y="177" fill="#f3f4f6" font-family="monospace" font-size="12">270 (Blocked Halal/Kosher)</text>
+
+                    <text x="28" y="210" fill="#9ca3af" font-family="sans-serif" font-size="12">RUMINANT_MAMMAL</text>
+                    <rect x="210" y="195" width="61" height="19" rx="4" fill="#10b981"/>
+                    <text x="283" y="209" fill="#f3f4f6" font-family="monospace" font-size="12">212 (incl. Venison)</text>
+
+                    <text x="28" y="242" fill="#9ca3af" font-family="sans-serif" font-size="12">FINFISH</text>
+                    <rect x="210" y="227" width="56" height="19" rx="4" fill="#38bdf8"/>
+                    <text x="278" y="241" fill="#f3f4f6" font-family="monospace" font-size="12">194</text>
+
+                    <text x="28" y="274" fill="#9ca3af" font-family="sans-serif" font-size="12">POULTRY_AVIAN</text>
+                    <rect x="210" y="259" width="28" height="19" rx="4" fill="#a78bfa"/>
+                    <text x="250" y="273" fill="#f3f4f6" font-family="monospace" font-size="12">97</text>
+
+                    <text x="28" y="306" fill="#9ca3af" font-family="sans-serif" font-size="12">MINERAL / WATER</text>
+                    <rect x="210" y="291" width="28" height="19" rx="4" fill="#94a3b8"/>
+                    <text x="250" y="305" fill="#f3f4f6" font-family="monospace" font-size="12">96</text>
+
+                    <text x="28" y="338" fill="#9ca3af" font-family="sans-serif" font-size="12">SHELLFISH / EGG / OTHER</text>
+                    <rect x="210" y="323" width="37" height="19" rx="4" fill="#fbbf24"/>
+                    <text x="259" y="337" fill="#f3f4f6" font-family="monospace" font-size="12">128 (31 Mollusc · 26 Egg · 24 Crustacean · 20 Fungal · 18 Non-Rum · 9 Other)</text>
+                </svg>
+                <figcaption>100% of CIQUAL 2025 now carries non-null biological, religious, and thermal pathogen metadata, while composite foods stay safely quarantined.</figcaption>
+            </figure>
+
+            <h2>5,267 Global Recipes and the 365-Day Longitudinal Reality Check</h2>
+            <p>With the taxonomy in place, we ingested <strong>5,267 global recipes across 22 world cuisines</strong> (commit <code>e61eaacf5</code>) and ran a full <strong>52-week (364-day) longitudinal simulation across 30 clinical and cultural personas</strong>—from CKD Stage 3, Celiac, and Type 2 Diabetes to Strict Kosher, Strict Halal, Ultra-Marathoner, and 13 regional cuisines.</p>
+
+            <table class="metrics-table">
+                <thead><tr><th>365-Day Audit Metric</th><th>Verified Result</th><th>Engineering Takeaway</th></tr></thead>
+                <tbody>
+                    <tr><td>Total Weekly Plans Solved</td><td><strong>1,223 / 1,560</strong> (78.4%)</td><td>Sparse regional cohorts (Slavic, Korean) exposed catalog gaps honestly.</td></tr>
+                    <tr><td>Plans Validated (0 Hard Violations)</td><td><strong>1,151 / 1,223</strong> (94.1%)</td><td>Zero religious or dietary leaks after fail-closed containment fix.</td></tr>
+                    <tr><td>Total Meal Slots Materialized</td><td><strong>29,463 slots</strong></td><td>5,087.1s total wall-clock across 4 CPU cores.</td></tr>
+                    <tr><td>Mid-Week Dislike Repairs Sealed</td><td><strong>68 / 337</strong> (20.2%)</td><td>60-day cooldown enforced; exposed repair tightness on narrow pools.</td></tr>
+                </tbody>
+            </table>
+
+            <div class="callout"><strong>Honest Audit Finding:</strong> The 365-day run did not hide rough edges. It surfaced 568 persona-day cumulative methylmercury breaches on seafood-heavy cohorts (e.g., Iberian, Thai, Ultra-Marathoner) and 33 sodium ceiling breaches—plus dirty scraped ingredient tokens inside the newly ingested global recipes.</div>
+
+            <h2>Looking Ahead to Week 45</h2>
+            <p>Ingesting thousands of real-world recipes immediately exposed a data hygiene problem: measurement prefixes, compound strings like <em>“salt and pepper”</em>, and duplicate ingredient rows inside the same recipe. Next week, we tackle database-wide ingredient standardization, formal Quality Gates A through D, and the mobile UI/UX v2.0 architecture specification.</p>
+
+            <div class="post-nav">
+                <a href="week-43.html">&larr; Week 43: Weekly Planning &amp; Release Boundary</a>
+                <a href="week-45.html">Week 45: Standardizing 7,314 Recipes &amp; Quality Gates &rarr;</a>
+            </div>
+        </div>
+    </article></main>
+    <aside class="sidebar"><div class="sidebar-widget"><h3>Follow Our Journey</h3><p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p><form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form></div><div class="sidebar-widget"><h3>VITA App</h3><p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p><a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a></div></aside></div></div>
+    <footer><div class="container"><p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p><p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p></div></footer>
+    <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
+</body>
+</html>

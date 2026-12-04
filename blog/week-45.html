@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 45: Standardizing 7,314 Recipes, Closing Quality Gates A–D, and Designing UI/UX v2.0 | VITA Blog</title>
+    <meta name="description" content="Eliminating 7,444 intra-recipe ingredient duplicates across 7,314 recipes, passing Quality Gates A through D with 4,661 CIQUAL-grounded recipes, and drafting the VITA UI/UX Architecture v2.0 specification.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary:#10b981; --primary-light:#34d399; --accent:#f59e0b; --background:#090d0c; --surface:#111816; --text-primary:#f3f4f6; --text-secondary:#9ca3af; --text-light:#6b7280; --border:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.4); --font-heading:'Poppins','Inter',-apple-system,sans-serif; --font-body:'Inter',-apple-system,sans-serif; --radius-md:12px; --radius-lg:20px; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:var(--font-body); background:var(--background); color:var(--text-primary); line-height:1.7; padding-top:6rem; }
+        h1,h2,h3 { font-family:var(--font-heading); color:#fff; font-weight:700; margin-bottom:1.2rem; }
+        h1 { font-size:2.5rem; line-height:1.2; } h2 { font-size:1.75rem; margin-top:2.2rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
+        h3 { font-size:1.2rem; margin-top:1.5rem; color:var(--primary-light); }
+        p { margin-bottom:1.5rem; color:var(--text-secondary); }
+        ul,ol { margin:0 0 1.5rem 1.5rem; color:var(--text-secondary); } li { margin-bottom:.5rem; }
+        .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
+        header { position:fixed; top:0; left:0; width:100%; background:rgba(9,13,12,.9); z-index:1000; padding:1.25rem 0; border-bottom:1px solid var(--border); }
+        .header-container { display:flex; justify-content:space-between; align-items:center; }
+        .logo { font-family:var(--font-heading); font-weight:700; font-size:1.6rem; color:var(--primary); text-decoration:none; }
+        .nav-links { display:flex; gap:2rem; align-items:center; } .nav-links a { color:var(--text-primary); text-decoration:none; font-weight:500; }
+        .nav-links a.active,.nav-links a:hover { color:var(--primary); } .nav-btn { padding:.6rem 1.25rem; background:var(--primary); color:#0c0f0e!important; border-radius:8px; font-weight:600; }
+        .mobile-nav-toggle { display:none; background:none; border:0; color:var(--text-primary); font-size:1.5rem; padding:.5rem; }
+        .layout-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:3rem; margin-top:2rem; } main { min-width:0; }
+        article,.sidebar-widget { background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow); }
+        article { padding:2.5rem; border-radius:var(--radius-lg); } .article-meta { display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; }
+        .article-category { color:var(--primary); background:rgba(16,185,129,.1); padding:.25rem .75rem; border-radius:100px; font-size:.75rem; font-weight:600; text-transform:uppercase; }
+        .article-date { color:var(--text-light); font-size:.875rem; } .article-body { font-size:1.05rem; }
+        .article-body code { background:rgba(255,255,255,.06); padding:.15rem .35rem; border-radius:4px; color:var(--accent); font-family:monospace; font-size:.92em; }
+        .back-link { display:inline-flex; color:var(--primary); text-decoration:none; font-weight:600; margin-bottom:1.5rem; }
+        .sidebar { display:flex; flex-direction:column; gap:2rem; } .sidebar-widget { padding:2rem; border-radius:var(--radius-md); }
+        .sidebar-widget h3 { font-size:1.15rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; color:#fff; margin-top:0; }
+        .subscribe-form input,.subscribe-form button { width:100%; padding:.75rem; border-radius:6px; margin-bottom:.75rem; }
+        .subscribe-form input { background:#151b18; border:1px solid var(--border); color:#fff; } .subscribe-form button { background:var(--primary); border:0; font-weight:700; cursor:pointer; }
+        figure { margin:2rem 0; text-align:center; overflow-x:auto; } figure svg { display:block; width:100%; min-width:740px; height:auto; background:#0d1210; border:1px solid var(--border); border-radius:8px; }
+        figcaption { color:var(--text-light); font-size:.875rem; margin-top:.5rem; }
+        pre { overflow-x:auto; padding:1rem 1.2rem; background:#080b0a; border:1px solid var(--border); border-radius:8px; color:#d1fae5; font-size:.88rem; line-height:1.55; margin:1.5rem 0; }
+        pre code { color:inherit!important; background:none!important; padding:0!important; }
+        .callout { padding:1rem 1.2rem; border-left:3px solid var(--accent); background:rgba(245,158,11,.08); border-radius:0 8px 8px 0; margin:1.5rem 0; color:var(--text-secondary); }
+        .user-story { padding:1.15rem 1.35rem; border-left:3px solid var(--primary); background:rgba(16,185,129,.07); border-radius:0 10px 10px 0; margin:1.5rem 0; }
+        .user-story-label { font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--primary-light); margin-bottom:.4rem; display:block; }
+        .user-story p { margin-bottom:0; color:var(--text-primary); font-size:.98rem; }
+        .metrics-table { width:100%; border-collapse:collapse; margin:1.5rem 0; font-size:.92rem; }
+        .metrics-table th,.metrics-table td { padding:.7rem .85rem; border:1px solid var(--border); text-align:left; }
+        .metrics-table th { background:rgba(16,185,129,.1); color:#fff; font-weight:600; }
+        .metrics-table td { color:var(--text-secondary); }
+        .post-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--border); flex-wrap:wrap; }
+        .post-nav a { color:var(--primary); text-decoration:none; font-weight:600; }
+        footer { background:#060807; padding:3rem 0; border-top:1px solid var(--border); margin-top:5rem; text-align:center; color:var(--text-light); } footer a { color:var(--text-secondary); text-decoration:none; margin:0 1rem; }
+        @media(max-width:900px) { .layout-grid { grid-template-columns:1fr; } body { padding-top:5rem; } }
+        @media(max-width:768px) { .mobile-nav-toggle { display:block; } .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#090d0cf5; flex-direction:column; justify-content:center; gap:2rem; padding:3rem; transition:right .3s ease; z-index:1050; } .nav-links.active { right:0; } .nav-links a { font-size:1.2rem; width:100%; text-align:center; } article { padding:1.5rem; } h1 { font-size:2rem; } }
+    </style>
+</head>
+<body>
+    <header><div class="container header-container"><a href="../index.html" class="logo">VITA</a><button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button><nav class="nav-links"><a href="../index.html">Home</a><a href="../blog.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../index.html#membership" class="nav-btn">Get the App</a></nav></div></header>
+    <div class="container"><div class="layout-grid"><main><a href="../blog.html" class="back-link">&larr; Back to Blog</a><article>
+        <div class="article-meta"><span class="article-category">Data Quality &amp; Architecture</span><span class="article-date">November 11, 2026</span></div>
+        <h1>Week 45: Standardizing 7,314 Recipes, Closing Quality Gates A–D, and Designing UI/UX v2.0</h1>
+        <div class="article-body">
+            <p>A nutrition planner is only as trustworthy as its ingredient graph. After scaling our recipe catalog last week, we spent Week 45 cleaning every single ingredient slot across all 7,314 recipes, passing our four automated Quality Gates (A through D) with zero drift, proving a 0.0 g grocery-to-kitchen reconciliation over a full 365-day simulation, and authoring the VITA UI/UX Architecture Specification v2.0.</p>
+
+            <h2>Database-Wide Ingredient Standardization Across 7,314 Recipes</h2>
+            <p>Real-world recipe datasets are messy. The same food shows up as <code>2_cloves_finely_chopped_garlic</code>, <code>garlic_for_marinade</code>, and <code>garlic_garnish</code> inside one dish—or arrives fused as <code>salt_and_pepper</code> or <code>ginger_and_garlic_paste</code>. Left uncleaned, those tokens pollute grocery aggregation and hide allergens.</p>
+
+            <div class="user-story">
+                <span class="user-story-label">User Story · Clean Grocery Totals &amp; Sodium Protection</span>
+                <p>“As Arthur (72, hypertensive), when VITA plans my week, I need a recipe that lists garlic twice (marinade + garnish) to appear as one summed mass on my grocery list, and I need a misparsed scraper line for table salt to never silently blow past my 2,000 mg/day WHO sodium ceiling.”</p>
+            </div>
+
+            <p>Across 74 review batches (commit <code>b5f6c4c27</code>), we ran an iterative NFKD + regex peeling pipeline, decomposed compound multi-food strings deterministically (80% salt / 20% pepper; 50% ginger / 50% garlic), gravimetrically summed every intra-recipe duplicate, and recomputed every recipe's <code>artifact_sha256</code> digest.</p>
+
+            <figure>
+                <svg viewBox="0 0 920 270" role="img" aria-labelledby="w45-pipe-title w45-pipe-desc">
+                    <title id="w45-pipe-title">Ingredient Standardization and Gravimetric Deduplication Pipeline</title>
+                    <desc id="w45-pipe-desc">Flow from raw recipe slot through compound multi-food decomposition, regex unit and adjective peeling, gravimetric summation of duplicates, salt sanitization guard, and SHA-256 re-hashing.</desc>
+                    <defs><marker id="arr45" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
+                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">74-Batch Remediation Pipeline (7,314 Recipes · 103,756 Final Slots)</text>
+                    <rect x="24" y="68" width="160" height="94" rx="8" fill="#17201d" stroke="#fb7185"/>
+                    <text x="104" y="96" text-anchor="middle" fill="#fda4af" font-family="sans-serif" font-size="11.5" font-weight="700">RAW TOKENS</text>
+                    <text x="104" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">17,798 dirty IDs</text>
+                    <text x="104" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">units, typos, blends</text>
+                    <path d="M188 115 H210" stroke="#9ca3af" marker-end="url(#arr45)"/>
+                    <rect x="218" y="68" width="185" height="94" rx="8" fill="#17201d" stroke="#f59e0b"/>
+                    <text x="310" y="96" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11.5" font-weight="700">DECOMPOSE &amp; PEEL</text>
+                    <text x="310" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">80/20 salt+pepper</text>
+                    <text x="310" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">NFKD + EXACT_MAP</text>
+                    <path d="M407 115 H429" stroke="#9ca3af" marker-end="url(#arr45)"/>
+                    <rect x="437" y="68" width="215" height="94" rx="8" fill="#17201d" stroke="#34d399"/>
+                    <text x="544" y="96" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="11.5" font-weight="700">GRAVIMETRIC MERGE</text>
+                    <text x="544" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">Q_tot = sum(Q_k)</text>
+                    <text x="544" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">-7,444 dup slots → 0</text>
+                    <path d="M656 115 H678" stroke="#9ca3af" marker-end="url(#arr45)"/>
+                    <rect x="686" y="68" width="210" height="94" rx="8" fill="#17201d" stroke="#10b981"/>
+                    <text x="791" y="96" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="11.5" font-weight="700">CANONICAL SEAL</text>
+                    <text x="791" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10.5">9,944 clean tokens</text>
+                    <text x="791" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">CSafeDumper + SHA-256</text>
+                    <text x="28" y="210" fill="#d1fae5" font-family="monospace" font-size="11.5">Salt Guard: CIQUAL 11017 / 11058 / 11082 capped at &lt;= 0.4g * scale per serving in ciqual_calculator.py</text>
+                    <text x="28" y="236" fill="#9ca3af" font-family="sans-serif" font-size="11">All 27/27 Gate 0 &amp; Gate A tests pass in 0.99s with 0 intra-recipe duplicates and 0 suspect tokens.</text>
+                </svg>
+                <figcaption>Every recipe was normalized, gravimetrically deduplicated, and cryptographically re-hashed across both SQLite and JSON batch artifacts.</figcaption>
+            </figure>
+
+            <pre><code># core/planning/ciqual_calculator.py — Permanent table-salt ingestion safeguard
+TABLE_SALT_ALIM_CODES = {11017, 11058, 11082}
+if alim_code in TABLE_SALT_ALIM_CODES:
+    # Prevent misparsed scraper seasoning lines from injecting sodium spikes
+    effective_g = min(effective_g, 0.4 * scale)</code></pre>
+
+            <h2>Quality Gates A–D Closeout &amp; Zero-Discrepancy 365-Day Audit</h2>
+            <p>With clean tokens in place, we executed the full M3 Quality Closeout (<code>VITA-QUAL-AUDIT-2026-M3-CLOSEOUT</code>, commit <code>89e55c06a</code>). Exactly <strong>4,661 recipes</strong> with 100% verified CIQUAL <code>alim_code</code> grounding were unquarantined (<code>is_quarantined = 0</code>), while 2,653 recipes with missing or ungrounded codes remained strictly quarantined (<code>is_quarantined = 1</code>).</p>
+
+            <figure>
+                <svg viewBox="0 0 920 320" role="img" aria-labelledby="w45-chart-title w45-chart-desc">
+                    <title id="w45-chart-title">Lexicon Remediation Delta and Quality Gates A-D Scorecard</title>
+                    <desc id="w45-chart-desc">Comparison chart showing unique ingredient tokens dropping from 17,798 to 9,944 (-44.1%), recipes with duplicates dropping from 2,752 to 0, and Quality Gates A through D passing in under 0.4s each.</desc>
+                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">Before vs. After Lexicon Remediation &amp; Quality Gates A–D</text>
+
+                    <text x="28" y="80" fill="#9ca3af" font-family="sans-serif" font-size="12">Unique Tokens (Before)</text>
+                    <rect x="240" y="65" width="520" height="20" rx="4" fill="#fb7185"/>
+                    <text x="772" y="79" fill="#f3f4f6" font-family="monospace" font-size="12">17,798</text>
+
+                    <text x="28" y="112" fill="#9ca3af" font-family="sans-serif" font-size="12">Unique Tokens (After)</text>
+                    <rect x="240" y="97" width="290" height="20" rx="4" fill="#10b981"/>
+                    <text x="542" y="111" fill="#34d399" font-family="monospace" font-size="12">9,944 (-44.1%)</text>
+
+                    <text x="28" y="152" fill="#9ca3af" font-family="sans-serif" font-size="12">Dup Recipes (Before)</text>
+                    <rect x="240" y="137" width="220" height="20" rx="4" fill="#f59e0b"/>
+                    <text x="472" y="151" fill="#f3f4f6" font-family="monospace" font-size="12">2,752 (7,444 dup slots)</text>
+
+                    <text x="28" y="184" fill="#9ca3af" font-family="sans-serif" font-size="12">Dup Recipes (After)</text>
+                    <rect x="240" y="169" width="6" height="20" rx="3" fill="#34d399"/>
+                    <text x="258" y="183" fill="#34d399" font-family="monospace" font-size="12">0 (0.00% duplicates)</text>
+
+                    <rect x="28" y="216" width="205" height="76" rx="8" fill="#17201d" stroke="#10b981"/>
+                    <text x="130" y="242" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">GATE A · QUALIFIED</text>
+                    <text x="130" y="264" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">4,661 grounded</text>
+                    <text x="130" y="280" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">2,653 quarantined</text>
+
+                    <rect x="249" y="216" width="205" height="76" rx="8" fill="#17201d" stroke="#10b981"/>
+                    <text x="351" y="242" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">GATE B · PASS (0.12s)</text>
+                    <text x="351" y="264" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">26 DecisionEngine rules</text>
+                    <text x="351" y="280" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">0 clinical/allergen drift</text>
+
+                    <rect x="470" y="216" width="205" height="76" rx="8" fill="#17201d" stroke="#10b981"/>
+                    <text x="572" y="242" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">GATE C · PASS (0.06s)</text>
+                    <text x="572" y="264" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">Lactose &amp; V1 Views</text>
+                    <text x="572" y="280" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Immutability verified</text>
+
+                    <rect x="691" y="216" width="205" height="76" rx="8" fill="#17201d" stroke="#10b981"/>
+                    <text x="793" y="242" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">GATE D · PASS (0.39s)</text>
+                    <text x="793" y="264" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">26 Golden Benchmarks</text>
+                    <text x="793" y="280" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">0 linguistic traps</text>
+                </svg>
+                <figcaption>Lexicon rationalization cut unique dirty tokens by 44.1% and brought all four Quality Gates to 100% green.</figcaption>
+            </figure>
+
+            <p>To prove longitudinal mass and calorie stability end to end, we re-ran a 365-day continuous simulation (1,460 meals) for Tariq Al-Mansoor: mean daily energy landed at <strong>2,655.1 kcal/day</strong> against a 2,655.1 kcal target (attainment 1.0000), mean sodium stayed at <strong>1,530.5 mg/day</strong> (100% under WHO's 2,000 mg/day ceiling), consecutive recipe repeats were <strong>0</strong>, and total kitchen consumption reconciled with the grocery log at <strong>712,145.6 g ≡ 712,145.6 g (0.0 g discrepancy)</strong>. We also added stratified candidate pre-filtering (<code>cap_candidates=40</code>) so async <code>/meal-plans/generate-7day</code> jobs stay within SLA over the 4,661-recipe pool.</p>
+
+            <h2>UI/UX Architecture Specification v2.0</h2>
+            <p>With the backend data contract verified, we authored <code>docs/UI_UX_ARCHITECTURE_SPECIFICATION.md</code> (522+ lines, refined through an expert reviewer audit matrix in Section 9 and a 5-layer developer blueprint in Section 10):</p>
+
+            <div class="user-story">
+                <span class="user-story-label">User Story · Zero-Guesswork Kitchen Interface</span>
+                <p>“As a home cook with a Celiac family member, I want the app to show me a tri-state allergen status (<code>VERIFIED</code> / <code>UNVERIFIED</code> / <code>PROHIBITED</code>), clear leftover storage rules (cooked rice &le; 24h, general leftovers &le; 48h), and transparent TDEE math—without forcing me to scan every receipt with flaky OCR.”</p>
+            </div>
+
+            <ul>
+                <li><strong>5-Layer Separation:</strong> Clear boundaries from presentation down to repositories and SQLite WAL persistence.</li>
+                <li><strong>Food-Safe Leftover Segregation &amp; 3-Tier Lethality Matrix:</strong> Explicit ASAE/FSA holding clocks and cellular freezing rules.</li>
+                <li><strong>GDPR Article 9 Privacy Layer:</strong> Special-category health and allergen data isolated per user, with a dedicated <code>/verify</code> transparency view.</li>
+            </ul>
+
+            <h2>Looking Ahead to Week 46</h2>
+            <p>Nutrition and meal planning do not happen in a vacuum—a user's daily energy expenditure depends on how they actually train. Next week, we unify our companion training app (<code>openGym</code> → <code>vitaGym</code>) directly into <code>VITADEVICE</code> so workouts, weigh-ins, voice commands, and meals live under one multi-user mobile OS.</p>
+
+            <div class="post-nav">
+                <a href="week-44.html">&larr; Week 44: 5,267 Global Recipes &amp; 365-Day Audit</a>
+                <a href="week-46.html">Week 46: Unifying vitaGym &amp; VITA Kitchen OS &rarr;</a>
+            </div>
+        </div>
+    </article></main>
+    <aside class="sidebar"><div class="sidebar-widget"><h3>Follow Our Journey</h3><p style="font-size:.9rem;margin-bottom:1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p><form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');"><input type="email" placeholder="Your email address" required><button type="submit">Subscribe</button></form></div><div class="sidebar-widget"><h3>VITA App</h3><p style="font-size:.9rem;margin-bottom:1rem;">Run Speech-to-Text and LLMs locally on your phone. Offline, private, $5 one-time purchase.</p><a href="../index.html#membership" style="color:var(--primary);font-weight:600;text-decoration:none;">Learn more &rarr;</a></div></aside></div></div>
+    <footer><div class="container"><p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p><p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p></div></footer>
+    <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
+</body>
+</html>
