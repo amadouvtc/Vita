@@ -2,685 +2,125 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - VITA Devices</title>
-    <meta name="description" content="VITA Devices Privacy Policy. Your health data stays local. No cloud storage. Stateless voice parsing only.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            /* Color Palette - Premium Dark Theme */
-            --primary: #10b981; /* vibrant emerald green */
-            --primary-light: #34d399;
-            --primary-dark: #059669;
-            --accent: #f59e0b; /* warm gold/amber */
-            --accent-light: #fbbf24;
-            --accent-dark: #d97706;
-            --background: #090d0c; /* dark warm green-gray */
-            --surface: #111816; /* deep surface */
-            --text-primary: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --text-light: #6b7280;
-            --border: rgba(255, 255, 255, 0.08);
-            --shadow: rgba(0, 0, 0, 0.4);
-            --shadow-hover: rgba(0, 0, 0, 0.6);
-            
-            /* Typography */
-            --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
-            --font-body: 'Inter', -apple-system, sans-serif;
-            
-            /* Spacing */
-            --space-xs: 0.5rem;
-            --space-sm: 1rem;
-            --space-md: 2rem;
-            --space-lg: 3rem;
-            --space-xl: 5rem;
-            --space-xxl: 7rem;
-            
-            /* Border Radius */
-            --radius-sm: 6px;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --radius-full: 50%;
-            
-            /* Transitions */
-            --transition-fast: 150ms ease;
-            --transition-normal: 300ms ease;
-            --transition-slow: 500ms ease;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        body {
-            font-family: var(--font-body);
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background-color: var(--background);
-            overflow-x: hidden;
-        }
-        
-        h1, h2, h3, h4, h5, h6 {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: var(--space-md);
-        }
-        
-        h1 {
-            font-size: 3rem;
-            letter-spacing: -0.5px;
-        }
-        
-        h2 {
-            font-size: 2.25rem;
-            letter-spacing: -0.3px;
-        }
-        
-        h3 {
-            font-size: 1.5rem;
-        }
-        
-        p {
-            margin-bottom: var(--space-md);
-            color: var(--text-secondary);
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 var(--space-md);
-        }
-        
-        section {
-            padding: var(--space-xl) 0;
-        }
-        
-        /* Header & Navigation */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: rgba(9, 13, 12, 0.8);
-            backdrop-filter: blur(12px);
-            z-index: 1000;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.75rem;
-            color: var(--primary);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        
-        .nav-links a {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color var(--transition-fast);
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .nav-links .nav-btn {
-            padding: 0.5rem 1.25rem;
-            background-color: var(--primary);
-            color: #0c0f0e;
-            border-radius: var(--radius-sm);
-            font-weight: 600;
-            box-shadow: none;
-            text-decoration: none;
-        }
-        
-        .nav-links .nav-btn:hover {
-            background-color: var(--primary-light);
-        }
-        
-        /* Mobile Navigation Toggle */
-        .mobile-nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 1100;
-            padding: 0.5rem;
-        }
-        
-        /* Privacy Hero */
-        .privacy-hero {
-            padding-top: 8rem;
-            padding-bottom: var(--space-lg);
-            text-align: center;
-            background: linear-gradient(135deg, var(--surface) 0%, var(--background) 100%);
-        }
-        
-        .privacy-hero h1 {
-            margin-bottom: var(--space-sm);
-        }
-        
-        .privacy-hero p {
-            font-size: 1.25rem;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        
-        /* Privacy Content */
-        .privacy-content {
-            background-color: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: var(--space-xl);
-            box-shadow: 0 10px 30px var(--shadow);
-            margin-bottom: var(--space-xl);
-        }
-        
-        .privacy-section {
-            margin-bottom: var(--space-xl);
-            padding-bottom: var(--space-xl);
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .privacy-section:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-        
-        .privacy-icon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            background-color: rgba(45, 115, 111, 0.1);
-            border-radius: var(--radius-full);
-            margin-bottom: var(--space-md);
-        }
-        
-        .privacy-icon i {
-            font-size: 1.5rem;
-            color: var(--primary);
-        }
-        
-        .highlight-box {
-            background-color: rgba(45, 115, 111, 0.05);
-            border-left: 4px solid var(--primary);
-            padding: var(--space-md);
-            border-radius: var(--radius-sm);
-            margin: var(--space-md) 0;
-        }
-        
-        /* Technical Diagram */
-        .tech-diagram {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: var(--space-xl) 0;
-            padding: var(--space-lg);
-            background-color: var(--background);
-            border-radius: var(--radius-lg);
-        }
-        
-        .data-flow {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 100%;
-            max-width: 800px;
-            position: relative;
-        }
-        
-        .flow-step {
-            text-align: center;
-            flex: 1;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .flow-icon {
-            width: 60px;
-            height: 60px;
-            border-radius: var(--radius-full);
-            background-color: var(--surface);
-            border: 2px solid var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto var(--space-sm);
-            font-size: 1.5rem;
-            color: var(--primary);
-        }
-        
-        .flow-label {
-            font-weight: 600;
-            font-size: 0.875rem;
-        }
-        
-        .flow-arrow {
-            position: absolute;
-            top: 30px;
-            left: 20%;
-            right: 20%;
-            height: 2px;
-            background-color: var(--border);
-            z-index: 1;
-        }
-        
-        .flow-arrow::after {
-            content: '';
-            position: absolute;
-            top: -4px;
-            right: 0;
-            width: 10px;
-            height: 10px;
-            border-top: 2px solid var(--border);
-            border-right: 2px solid var(--border);
-            transform: rotate(45deg);
-        }
-        
-        /* Footer */
-        footer {
-            background-color: var(--primary-dark);
-            color: white;
-            padding: var(--space-xl) 0 var(--space-md);
-        }
-        
-        .footer-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        
-        .footer-logo {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: white;
-            margin-bottom: var(--space-sm);
-        }
-        
-        .footer-links {
-            display: flex;
-            gap: var(--space-lg);
-        }
-        
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            transition: color var(--transition-fast);
-        }
-        
-        .footer-links a:hover {
-            color: white;
-        }
-        
-        .footer-copyright {
-            width: 100%;
-            text-align: center;
-            margin-top: var(--space-lg);
-            padding-top: var(--space-md);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.875rem;
-        }
-        
-        /* Responsive Styles */
-        @media (max-width: 768px) {
-            .mobile-nav-toggle {
-                display: block;
-            }
-            
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100vh;
-                background-color: rgba(9, 13, 12, 0.95);
-                backdrop-filter: blur(20px);
-                border-left: 1px solid var(--border);
-                flex-direction: column;
-                justify-content: center;
-                gap: 2rem;
-                padding: 3rem;
-                transition: right 0.3s ease-in-out;
-                z-index: 1050;
-                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-            }
-            
-            .nav-links.active {
-                right: 0;
-            }
-            
-            .nav-links a {
-                font-size: 1.2rem;
-                width: 100%;
-                text-align: center;
-            }
-            
-            .nav-links .nav-btn {
-                width: 100%;
-                text-align: center;
-                padding: 0.75rem;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-            
-            h2 {
-                font-size: 1.75rem;
-            }
-            
-            section {
-                padding: var(--space-lg) 0;
-            }
-            
-            .privacy-hero {
-                padding-top: 6rem;
-                padding-bottom: var(--space-md);
-            }
-            
-            .privacy-content {
-                padding: var(--space-lg);
-            }
-            
-            .data-flow {
-                flex-direction: column;
-                gap: var(--space-xl);
-            }
-            
-            .flow-arrow {
-                display: none;
-            }
-            
-            .flow-step {
-                width: 100%;
-            }
-            
-            .footer-container {
-                flex-direction: column;
-                text-align: center;
-                gap: var(--space-md);
-            }
-            
-            .footer-links {
-                flex-direction: column;
-                gap: var(--space-sm);
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 var(--space-sm);
-            }
-            
-            h1 {
-                font-size: 1.75rem;
-            }
-            
-            h2 {
-                font-size: 1.5rem;
-            }
-            
-            .privacy-content {
-                padding: var(--space-md);
-            }
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy at VITA</title>
+    <meta name="description" content="What VITA stores, where it is kept, who can see it, how payments work, and how you can download or delete your data.">
+    <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
     <header>
-        <div class="container header-container">
+        <nav class="wrap" aria-label="Main">
             <a href="index.html" class="logo">VITA</a>
-            <button class="mobile-nav-toggle" aria-label="Toggle Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="blog.html">Blog</a>
-                <a href="contact.html">Contact</a>
-                <a href="privacy.html" style="color: var(--primary); font-weight: 600;">Privacy</a>
-                <a href="index.html#membership" class="nav-btn">Get App</a>
-            </div>
-        </div>
+            <a href="how-it-works.html">How it works</a>
+            <a href="pro.html">Coaches and gyms</a>
+            <a href="pricing.html">Prices</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+            <a href="contact.html#access" class="btn">Get access</a>
+        </nav>
     </header>
+    <main>
+<section><div class="wrap text">
+            <h1>Your data and your choices</h1>
+            <p class="lead">What VITA stores, where it is kept, who can see it, and how you can have it deleted.</p>
+            <p>Last updated: 25 December 2026</p>
+            <div class="note"><p><strong>In short:</strong> your data is on the VITA server, not only on your phone. We do not sell it and we show no advertising. Stripe handles payments, so we never see your card number. You can download your data or delete your account in the app.</p></div>
+        </div></section>
 
-    <!-- Privacy Hero -->
-    <section class="privacy-hero">
-        <div class="container">
-            <h1>Your Data and Your Choices</h1>
-            <p>What the VITA app stores, where it is kept, who can see it, and how you can have it deleted.</p>
-            <p style="font-size: 1rem; max-width: 800px; margin-top: var(--space-md);">
-                Last Updated: 25 December 2026
-            </p>
-        </div>
-    </section>
+        <section><div class="wrap text">
+            <h2>1. What we store</h2>
+            <ul>
+                <li><strong>Your account:</strong> your email address and, if you use one, your password. The password is only kept in a scrambled form that we cannot read back.</li>
+                <li><strong>Your body and goals:</strong> for example age, sex, height, weight, measurements and targets.</li>
+                <li><strong>Food:</strong> meals, plans, your own recipes, pantry, shopping lists and supplements.</li>
+                <li><strong>Training:</strong> your plans and workouts.</li>
+                <li><strong>Health and food rules:</strong> such as allergies, health conditions, medicine that matters for food, and religious food rules. We only ask for these with your permission.</li>
+                <li><strong>Sharing:</strong> who you share with, what they may see, and when they looked.</li>
+                <li><strong>Your subscription:</strong> see part 4.</li>
+            </ul>
+            <p>We use this to run VITA for you: to plan meals and workouts, to show your progress and to leave out food that does not suit you.</p>
+            <p><strong>Progress photos are not uploaded to the VITA server.</strong></p>
+        </div></section>
 
-    <!-- Privacy Content -->
-    <section>
-        <div class="container">
-            <div class="privacy-content">
-                <div class="privacy-section">
-                    <div class="highlight-box">
-                        <p><strong>What changed:</strong> Earlier versions of this page said your health data stays only on your phone. That is no longer how VITA works. Your account and health data are now stored on the VITA server, so you can sign in on another phone without losing anything.</p>
-                    </div>
-                </div>
+        <section><div class="wrap text">
+            <h2>2. Signing in with Google</h2>
+            <p>You can use VITA with an email address and password, or with your Google account. If you choose Google, Google shares your name, email address and profile picture link with us when you sign in.</p>
+            <p>We only keep <strong>your email address and the ID number Google uses for your account</strong>, so we can recognise you next time. We never see your Google password, and we cannot read your Gmail, contacts, calendar or files.</p>
+            <p>We do not use information from Google for advertising, and we do not sell it. You can remove VITA's access at any time in your Google account settings.</p>
+        </div></section>
 
-                <!-- Section 1: What we store -->
-                <div class="privacy-section">
-                    <div class="privacy-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h2>1. What We Store and Where</h2>
-                    <p><strong>The information you give VITA is stored on the VITA server.</strong> This includes:</p>
-                    <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
-                        <li style="margin-bottom: var(--space-sm);"><strong>Your account:</strong> your email address and, if you use one, your password. The password is only kept in a scrambled form that we cannot read back.</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Your body and goals:</strong> for example age, sex, height, weight, measurements and targets</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Food:</strong> meals, plans, pantry, shopping lists and supplements</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Training:</strong> routines and workouts</li>
-                        <li><strong>Diet and safety choices:</strong> such as allergies, health conditions and religious food rules, if you choose to give them</li>
-                    </ul>
-                    <p>We use this information to run the app for you: to plan meals and workouts, to show your progress and to leave out foods that do not suit you.</p>
-                    <div class="highlight-box">
-                        <p><strong>Progress photos stay on your phone.</strong> They are not uploaded to the VITA server.</p>
-                    </div>
-                </div>
+        <section><div class="wrap text">
+            <h2>3. Who can see your data</h2>
+            <ul>
+                <li><strong>You</strong>, when you are signed in.</li>
+                <li><strong>A coach, nutritionist or cook, only if you invite them.</strong> You choose what they can see, and you can stop at any time. Sharing ends by itself after six months unless you extend it.</li>
+                <li><strong>The VITA team</strong>, only when it is needed to run, repair or protect the service, or to answer your request.</li>
+                <li><strong>Cloudflare</strong>, which protects our server and passes the traffic between you and the server.</li>
+                <li><strong>Brevo</strong>, which delivers our emails, such as sign-in codes and password links. It gets your email address and that message.</li>
+                <li><strong>Stripe</strong>, which handles payments. See part 4.</li>
+            </ul>
+            <p>If a gym or company pays for your access, it does not get to see your data in VITA. We may have to share data when the law requires it.</p>
+        </div></section>
 
-                <!-- Section 2: Google -->
-                <div class="privacy-section">
-                    <div class="privacy-icon">
-                        <i class="fas fa-user-check"></i>
-                    </div>
-                    <h2>2. Signing In with Google</h2>
-                    <p>You can use VITA with an email and password, or with your Google account. If you choose Google, Google shares your name, email address and profile picture link with us when you sign in.</p>
-                    <p>We only keep <strong>your email address and the ID number Google uses for your account</strong>, so we can recognise you next time. We never see your Google password, and we cannot read your Gmail, contacts, calendar or files.</p>
-                    <p>We do not use information from Google for advertising, and we do not sell it. You can remove VITA's access at any time in your Google account settings.</p>
-                </div>
+        <section><div class="wrap text">
+            <h2>4. Payments</h2>
+            <p>You pay on a page of <strong>Stripe</strong>. Your card details go to Stripe and never to the VITA server. We give Stripe your email address and your VITA account number, so that it can match the payment to you. Stripe also uses your payment details for its own duties, such as preventing fraud. You can read more in <a href="https://stripe.com/privacy" rel="noopener">Stripe's privacy policy</a>.</p>
+            <p>We keep:</p>
+            <ul>
+                <li>your plan, and when it renews or ends</li>
+                <li>your payments: the date, the amount, any discount and any refund</li>
+                <li>a code you used, and the partner or company it belongs to</li>
+            </ul>
+            <p>A partner who recommended VITA to you gets a share of what their people pay. The partner does not get your name, your email address or your health data from us.</p>
+            <p>We may have to keep records of payments after you delete your account, because tax law asks for it.</p>
+        </div></section>
 
-                <!-- Section 3: Who can see it -->
-                <div class="privacy-section">
-                    <div class="privacy-icon">
-                        <i class="fas fa-users"></i>
-                    </div>
-                    <h2>3. Who Can See Your Data</h2>
-                    <p><strong>We do not sell your data, and we do not show advertising.</strong> Your data can be seen by:</p>
-                    <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
-                        <li style="margin-bottom: var(--space-sm);"><strong>You</strong>, when you are signed in</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>A coach, nutritionist or cook, only if you invite them.</strong> You choose what they can see, and you can stop sharing at any time.</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>The VITA team</strong>, only when it is needed to run, repair or protect the service, or to answer your request</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Cloudflare</strong>, which protects our server and passes the traffic between your phone and the server</li>
-                        <li><strong>The company that delivers our emails</strong>, when we send you a sign-in code or a password link. It only gets your email address and that message.</li>
-                    </ul>
-                    <p>We may also have to share data when the law requires it.</p>
-                </div>
+        <section><div class="wrap text">
+            <h2>5. Voice</h2>
+            <p>The voice assistant is not switched on, so VITA does not process recordings of your voice. We will explain exactly how it works on this page before we switch it on.</p>
+        </div></section>
 
-                <!-- Section 4: Voice -->
-                <div class="privacy-section">
-                    <div class="privacy-icon">
-                        <i class="fas fa-microphone"></i>
-                    </div>
-                    <h2>4. Voice</h2>
-                    <p>The voice assistant is not switched on in the app today, so VITA does not process recordings of your voice. We will describe exactly how it works on this page before we switch it on.</p>
-                </div>
+        <section><div class="wrap text">
+            <h2>6. How long we keep it, and deletion</h2>
+            <p>We keep your data for as long as you use VITA. You can delete your account in the app under <strong>Settings</strong>, or ask us at <a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a>.</p>
+            <p>If your free day or your subscription ends and you do not come back, we delete your account after six months. We send you an email 30 days and 7 days before.</p>
+            <p>Deleting your account removes your sign-in details and your personal data from the VITA server. We keep a deletion record with an account number and no health data, and the payment records we must keep. Older backup copies can still contain deleted data until those copies are removed. If we ever have to restore a backup, accounts that were deleted are deleted again.</p>
+            <p><strong>If VITA closes:</strong> the server would be switched off. You can download a copy of your data in the app at any time before that.</p>
+        </div></section>
 
-                <!-- Section 5: Payment Data -->
-                <div class="privacy-section">
-                    <div class="privacy-icon">
-                        <i class="fas fa-credit-card"></i>
-                    </div>
-                    <h2>5. Payment & Membership Data</h2>
-                    <p><strong>Minimal data collection for Founding Members.</strong></p>
-                    <p>For Founding Members, we collect and store:</p>
-                    <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
-                        <li style="margin-bottom: var(--space-sm);"><strong>Email address:</strong> For order confirmation and shipping updates</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Shipping address:</strong> For 2027 delivery of your VITA device</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Transaction reference number:</strong> To verify your app purchase and honor our 30-day money-back guarantee</li>
-                        <li><strong>Revolut payment screenshot:</strong> Temporarily stored for manual verification (deleted after 30 days)</li>
-                    </ul>
-                    <p><strong>Payment Processing:</strong> All payments are processed externally via Revolut. We never see or store your full payment details.</p>
-                </div>
+        <section><div class="wrap text">
+            <h2>7. Your rights</h2>
+            <p>Under European data protection law (GDPR) you can:</p>
+            <ul>
+                <li><strong>See your data</strong> and get a copy of it. You can also download it in the app.</li>
+                <li><strong>Correct</strong> anything that is wrong.</li>
+                <li><strong>Delete</strong> your account and data.</li>
+                <li><strong>Take back your permission</strong> for sensitive information, such as health conditions or religious food rules.</li>
+                <li><strong>Object</strong> to how we use your data, or ask us to limit it.</li>
+                <li><strong>Complain</strong> to the data protection authority in your country.</li>
+            </ul>
+            <p>To use any of these rights, write to <a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a>.</p>
+        </div></section>
 
-                <!-- Section 6: Keeping and deleting -->
-                <div class="privacy-section">
-                    <div class="privacy-icon">
-                        <i class="fas fa-trash-alt"></i>
-                    </div>
-                    <h2>6. How Long We Keep It, and Deletion</h2>
-                    <p>We keep your data for as long as you have an account. You can delete your account in the app under <strong>Settings</strong>, or ask us at <a href="mailto:privacy@vitadevices.com" style="color: var(--primary); text-decoration: none; font-weight: 600;">privacy@vitadevices.com</a>.</p>
-                    <p>Deleting your account removes your sign-in details and your personal data from the VITA server. We keep only a deletion record with an account number and no health data.</p>
-                    <p>Older backup copies can still contain deleted data until those copies are removed. If we ever have to restore a backup, accounts that were deleted are deleted again.</p>
-                    <div class="highlight-box">
-                        <p><strong>If VITA Devices closes:</strong> the server would be switched off. You can ask us for a copy of your data at any time. We will also open-source the core database structure, so your copy stays usable.</p>
-                    </div>
-                </div>
+        <section><div class="wrap text">
+            <h2>8. This website</h2>
+            <p>This website runs on GitHub Pages. GitHub sees your IP address when you visit, as every website host does. We use no advertising or visitor tracking on it.</p>
+            <p>The blog loads fonts and icons from Google and Cloudflare. Some older articles have a sign-up form from Fillout. If you fill it in, Fillout receives what you type and passes it to us.</p>
+        </div></section>
 
-                <!-- Section 7: Rights -->
-                <div class="privacy-section">
-                    <div class="privacy-icon">
-                        <i class="fas fa-gavel"></i>
-                    </div>
-                    <h2>7. Your Rights</h2>
-                    <p>Under European data protection law (GDPR) you can:</p>
-                    <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
-                        <li style="margin-bottom: var(--space-sm);"><strong>See your data</strong> and get a copy of it</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Correct</strong> anything that is wrong</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Delete</strong> your account and data</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Take back your permission</strong> for sensitive information, such as health conditions or religious food rules</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Object</strong> to how we use your data, or ask us to limit it</li>
-                        <li><strong>Complain</strong> to the data protection authority in your country</li>
-                    </ul>
-                    <p>To use any of these rights, email <a href="mailto:privacy@vitadevices.com" style="color: var(--primary); text-decoration: none; font-weight: 600;">privacy@vitadevices.com</a>.</p>
-                </div>
-
-                <!-- Section 8: Contact -->
-                <div class="privacy-section">
-                    <div class="privacy-icon">
-                        <i class="fas fa-envelope"></i>
-                    </div>
-                    <h2>8. Contact & Updates</h2>
-                    <p><strong>Privacy Officer Contact:</strong> <a href="mailto:privacy@vitadevices.com" style="color: var(--primary); text-decoration: none; font-weight: 600;">privacy@vitadevices.com</a></p>
-                    <p><strong>Policy Updates:</strong> This policy is effective for all Founding Members through 2027. Any updates will be communicated via email and will not reduce your existing privacy protections.</p>
-                    <p><strong>Founding Member Guarantee:</strong> Your privacy protections are guaranteed for the lifetime of your device, regardless of future policy changes for new customers.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
+        <section><div class="wrap text">
+            <h2>9. Contact and changes</h2>
+            <p>Questions about privacy: <a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a>. If we change something important on this page, we tell you by email or in the app.</p>
+        </div></section>
+    </main>
     <footer>
-        <div class="container">
-            <div class="footer-container">
-                <div>
-                    <div class="footer-logo">VITA</div>
-                    <p style="color: rgba(255, 255, 255, 0.8); max-width: 400px;">Personal Health Intelligence for Your Home</p>
-                </div>
-                <div class="footer-links">
-                    <a href="index.html">Home</a>
-                    <a href="blog.html">Blog</a>
-                    <a href="contact.html">Contact</a>
-                    <a href="privacy.html">Privacy</a>
-                </div>
-            </div>
-            <div class="footer-copyright">
-                © VITA Devices | Designed in Europe | Building in Public since 2024
-            </div>
+        <div class="wrap">
+            <nav aria-label="Footer">
+                <a href="index.html">Home</a> <a href="how-it-works.html">How it works</a> <a href="pro.html">Coaches and gyms</a> <a href="pricing.html">Prices</a> <a href="blog.html">Blog</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a>
+            </nav>
+            <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+            <p>© 2026 VITA Devices. Designed in Europe.</p>
         </div>
     </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Mobile Menu Toggle
-            const mobileToggle = document.querySelector('.mobile-nav-toggle');
-            const navLinks = document.querySelector('.nav-links');
-            
-            if (mobileToggle && navLinks) {
-                mobileToggle.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    navLinks.classList.toggle('active');
-                    const icon = mobileToggle.querySelector('i');
-                    if (navLinks.classList.contains('active')) {
-                        icon.className = 'fas fa-times';
-                    } else {
-                        icon.className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close menu if clicking outside
-                document.addEventListener('click', function(e) {
-                    if (!navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close mobile nav when clicking a link
-                navLinks.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    });
-                });
-            }
-        });
-    </script>
 </body>
 </html>

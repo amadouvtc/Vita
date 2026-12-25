@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Blog - VITA Devices | Building in Public</title>
-    <meta name="description" content="Follow our journey building VITA. Weekly updates on hardware prototyping, data architecture, and our local-first AI approach.">
+    <meta name="description" content="The diary of how VITA was built, week by week.">
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -751,10 +751,12 @@
             </button>
             <div class="nav-links">
                 <a href="index.html">Home</a>
+                <a href="how-it-works.html">How it works</a>
+                <a href="pro.html">Coaches and gyms</a>
                 <a href="blog.html" class="active">Blog</a>
                 <a href="contact.html">Contact</a>
                 <a href="privacy.html">Privacy</a>
-                <a href="index.html#membership" class="nav-btn">Get App</a>
+                <a href="pricing.html" class="nav-btn">Prices</a>
             </div>
         </div>
     </header>
@@ -763,7 +765,7 @@
     <section class="blog-hero">
         <div class="container">
             <h1>Building VITA in Public</h1>
-            <p>Weekly updates on hardware prototyping, data architecture, and our local-first AI approach.</p>
+            <p>The diary of how VITA was built, week by week. Older articles describe plans we have changed since, such as a kitchen device and an app that works offline. <a href="how-it-works.html" style="color: var(--primary);">See how VITA works now</a>.</p>
             <div class="update-tag">
                 <i class="fas fa-rss"></i>
                 <span>Updates every Monday</span>
@@ -805,18 +807,6 @@
 
             <!-- Sidebar -->
             <div class="blog-sidebar">
-                <!-- Newsletter -->
-                <div class="sidebar-section">
-                    <h3>Stay Updated</h3>
-                    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
-                        <input type="email" placeholder="Your email address" required>
-                        <button type="submit">Subscribe</button>
-                    </form>
-                    <p class="newsletter-note">
-                        Get weekly updates on our progress. No spam. Unsubscribe anytime.
-                    </p>
-                </div>
-
                 <!-- Categories -->
                 <div class="sidebar-section">
                     <h3>Categories</h3>
@@ -832,20 +822,6 @@
                         <!-- Will be generated dynamically -->
                     </ul>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Newsletter Section (for mobile) -->
-    <section class="newsletter-section">
-        <div class="container">
-            <div class="newsletter-content">
-                <h2>Building in Public</h2>
-                <p>Follow our journey from prototype to production. Weekly technical deep dives and progress updates.</p>
-                <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
-                    <input type="email" placeholder="Your email address" required>
-                    <button type="submit">Subscribe</button>
-                </form>
             </div>
         </div>
     </section>
@@ -1718,28 +1694,6 @@
             }
         }
 
-        // Newsletter subscription
-        function subscribeNewsletter(event) {
-            event.preventDefault();
-            const email = event.target.querySelector('input[type="email"]').value;
-            
-            // In a real implementation, this would connect to your newsletter service
-            alert(`Thank you! You've subscribed to VITA updates with: ${email}`);
-            event.target.reset();
-            
-            // Show success message
-            const successMsg = document.createElement('div');
-            successMsg.innerHTML = `
-                <div style="position: fixed; top: 20px; right: 20px; background-color: var(--primary); color: white; padding: 1rem; border-radius: var(--radius-md); z-index: 3000; box-shadow: 0 4px 12px rgba(0,0,0,0.1); font-size: 0.9rem;">
-                    <p style="margin-bottom: 0;"><i class="fas fa-check-circle"></i> Subscribed successfully!</p>
-                </div>
-            `;
-            document.body.appendChild(successMsg);
-            
-            setTimeout(() => {
-                successMsg.remove();
-            }, 4000);
-        }
     </script>
 </body>
 </html>

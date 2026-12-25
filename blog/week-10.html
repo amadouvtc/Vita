@@ -578,6 +578,9 @@
                             <span><i class="far fa-clock"></i> 18 min read</span>
                         </div>
                     </header>
+    <div style="background:#111816;border-bottom:1px solid rgba(251,191,36,.45);padding:14px 20px;text-align:center;font-size:15px;line-height:1.5;color:#f3f4f6;">
+        This article is part of our build diary and describes VITA as it was at that time. Today VITA is one app with one server, and a monthly plan. <a href="../how-it-works.html" style="color:#34d399;">See how VITA works now</a>
+    </div>
 
                     <div class="article-content">
                         <p>In <a href="week-9.html">Week 9</a>, we achieved a milestone in VITA&rsquo;s natural language pipeline: training our single-intent BERT classifier to 98.6% Macro F1, conquering CUDA driver mismatches, and executing calibrated inference in 4.15ms on ARM CPU. Our device could effortlessly classify queries like <em>&ldquo;How much protein is in 100g of salmon?&rdquo;</em> and route them deterministically to CIQUAL.</p>
@@ -779,7 +782,7 @@
                         </ol>
 
                         <h3>The Core Domain Dataclasses</h3>
-                        <p>In our production codebase (<a href="file:///home/ahmed/Desktop/VITADEVICE/classifier/schema_types/multi_intent.py"><code>classifier/schema_types/multi_intent.py</code></a>), every communicative act is formalized into two immutable structures:</p>
+                        <p>In our production codebase (<code>classifier/schema_types/multi_intent.py</code>), every communicative act is formalized into two immutable structures:</p>
 
                         <pre><code><span class="code-keyword">from</span> dataclasses <span class="code-keyword">import</span> dataclass, field
 <span class="code-keyword">from</span> typing <span class="code-keyword">import</span> Tuple, Optional
@@ -819,7 +822,7 @@
                         <h2 id="validator"><i class="fas fa-balance-scale"></i> The 12-Rule Semantic Dataset Contract</h2>
                         <p>Before generating a single training sample or benchmark file, we codified <strong>Phase 3.1A</strong> with an invariant: <em>&ldquo;Do not generate compound training samples until the schema validator can reject semantically inconsistent annotations.&rdquo;</em></p>
 
-                        <p>Implemented in <a href="file:///home/ahmed/Desktop/VITADEVICE/classifier/dataset/multi_intent_validator.py"><code>classifier/dataset/multi_intent_validator.py</code></a>, the validator enforces 12 immutable rules on every sample:</p>
+                        <p>Implemented in <code>classifier/dataset/multi_intent_validator.py</code>, the validator enforces 12 immutable rules on every sample:</p>
 
                         <ul>
                             <li><strong>Rule 1 (Complexity Overflow):</strong> Total communicative acts <em>K</em> &le; 3. If <em>K</em> &gt; 3, the query fails closed with <code>EXCESSIVE_COMPLEXITY</code> and <code>dispatch=False</code> to protect edge memory.</li>
@@ -837,7 +840,7 @@
                         </ul>
 
                         <h3>Live Code: Validating Rules 3, 4, and 11</h3>
-                        <p>Here is how the validator prevents data corruption in <a href="file:///home/ahmed/Desktop/VITADEVICE/classifier/dataset/multi_intent_validator.py"><code>classifier/dataset/multi_intent_validator.py</code></a>:</p>
+                        <p>Here is how the validator prevents data corruption in <code>classifier/dataset/multi_intent_validator.py</code>:</p>
 
                         <pre><code><span class="code-comment"># Rule 3: Duplicate Intent Detection &amp; Rank Continuity</span>
 seen_symmetric_keys = set()
@@ -881,7 +884,7 @@ ranks = []
         )</code></pre>
 
                         <h2 id="dataset"><i class="fas fa-database"></i> Training Set Engineering: Building Repeated Same-Intent Samples</h2>
-                        <p>With the 12-rule contract enforced, we constructed our compound training dataset in <a href="file:///home/ahmed/Desktop/VITADEVICE/classifier/dataset/build_multi_intent_dataset.py"><code>classifier/dataset/build_multi_intent_dataset.py</code></a>. Synthesizing repeated same-intent samples requires far more precision than simple string concatenation:</p>
+                        <p>With the 12-rule contract enforced, we constructed our compound training dataset in <code>classifier/dataset/build_multi_intent_dataset.py</code>. Synthesizing repeated same-intent samples requires far more precision than simple string concatenation:</p>
 
                         <h3>1. Offset-Preserving Synthetic Synthesis</h3>
                         <p>When stitching two single-intent clause templates together with natural discourse connectors (<em>&ldquo;, and &rdquo;</em>, <em>&ldquo; and also &rdquo;</em>, <em>&ldquo;; also &rdquo;</em>, <em>&ldquo;, and tell me &rdquo;</em>), the character start and end offsets of the second clause must be calculated with zero drift:</p>
@@ -924,14 +927,14 @@ inst2 = IntentInstance(rank=2, clause_span=span2, global_category=<span class="c
                         </ul>
 
                         <h3>3. Zero-Leakage Cryptographic Entity Isolation</h3>
-                        <p>To ensure evaluation purity, we implemented an isolation checker (<a href="file:///home/ahmed/Desktop/VITADEVICE/classifier/dataset/isolation_checker.py"><code>classifier/dataset/isolation_checker.py</code></a>) that verifies entity sets, pairs, and triples across splits on canonical integer IDs:</p>
+                        <p>To ensure evaluation purity, we implemented an isolation checker (<code>classifier/dataset/isolation_checker.py</code>) that verifies entity sets, pairs, and triples across splits on canonical integer IDs:</p>
                         <div class="math-block">
                             Entities(Train) &cap; Entities(Val) &equiv; &empty; &nbsp;&nbsp;&nbsp;&nbsp; Entities(Train) &cap; Entities(Cal) &equiv; &empty;
                         </div>
                         <p>If any food entity appears in both training and validation/canary splits, compilation immediately aborts with an <code>AssertionError</code>.</p>
 
                         <h2 id="benchmarks"><i class="fas fa-tachometer-alt"></i> Production Edge Benchmarks &amp; Execution Pipeline</h2>
-                        <p>We verified the entire repeated same-intent pipeline on the Rockchip RK3588 (Orange Pi 5) using our benchmark harness (<a href="file:///home/ahmed/Desktop/VITA/scripts/same_intent_repetition_benchmarks_week10/"><code>scripts/same_intent_repetition_benchmarks_week10/</code></a>). The test query was:</p>
+                        <p>We verified the entire repeated same-intent pipeline on the Rockchip RK3588 (Orange Pi 5) using our benchmark harness (<code>scripts/same_intent_repetition_benchmarks_week10/</code>). The test query was:</p>
 
                         <div class="callout callout-info">
                             <div class="callout-title"><i class="fas fa-terminal"></i> Test Utterance</div>
@@ -995,7 +998,7 @@ inst2 = IntentInstance(rank=2, clause_span=span2, global_category=<span class="c
                         <ul>
                             <li><strong>Identified the Set-Theoretic Collapse Defect:</strong> Proved why classical multi-label classifiers cannot represent duplicate intents in compound utterances.</li>
                             <li><strong>Defined the Three Query Archetypes:</strong> Established linguistic boundaries between Multi-Attribute (Rule 4), Comparative (Rule 5), and Repeated Independent queries (Rule 6).</li>
-                            <li><strong>Codified the 12-Rule Semantic Validator:</strong> Implemented <a href="file:///home/ahmed/Desktop/VITADEVICE/classifier/dataset/multi_intent_validator.py"><code>classifier/dataset/multi_intent_validator.py</code></a> with strict enforcement of rank continuity, duplicate detection, and character slicing integrity.</li>
+                            <li><strong>Codified the 12-Rule Semantic Validator:</strong> Implemented <code>classifier/dataset/multi_intent_validator.py</code> with strict enforcement of rank continuity, duplicate detection, and character slicing integrity.</li>
                             <li><strong>Engineered Synthetic Compound Datasets:</strong> Built offset-preserving generators with 3,000 hard conjunction negatives and zero-leakage cryptographic entity isolation.</li>
                             <li><strong>Delivered Sub-5ms Edge Inference:</strong> Validated end-to-end repeated same-intent routing in 4.33ms on the Orange Pi 5.</li>
                         </ul>
@@ -1025,11 +1028,7 @@ inst2 = IntentInstance(rank=2, clause_span=span2, global_category=<span class="c
                 </div>
                 <div class="sidebar-widget">
                     <h3>Follow Our Journey</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Get technical updates about VITA delivered directly to your inbox every week.</p>
-                    <form class="subscribe-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
-                        <input type="email" placeholder="Your email address" required>
-                        <button type="submit">Subscribe</button>
-                    </form>
+                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">This is one of the articles about how VITA was built.</p><a href="../blog.html" style="color:#34d399;font-weight:600;">See all articles</a>
                 </div>
                 <div class="sidebar-widget">
                     <h3>VITA Architecture</h3>
