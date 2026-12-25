@@ -487,10 +487,10 @@
     <!-- Privacy Hero -->
     <section class="privacy-hero">
         <div class="container">
-            <h1>Privacy by Architecture</h1>
-            <p>Your health data stays local. No cloud storage. All voice processing and logs execute fully on-device offline.</p>
+            <h1>Your Data and Your Choices</h1>
+            <p>What the VITA app stores, where it is kept, who can see it, and how you can have it deleted.</p>
             <p style="font-size: 1rem; max-width: 800px; margin-top: var(--space-md);">
-                Last Updated: June 2026 | Effective for Early Users
+                Last Updated: 25 December 2026
             </p>
         </div>
     </section>
@@ -499,74 +499,75 @@
     <section>
         <div class="container">
             <div class="privacy-content">
-                <!-- Section 1: Data Sovereignty -->
+                <div class="privacy-section">
+                    <div class="highlight-box">
+                        <p><strong>What changed:</strong> Earlier versions of this page said your health data stays only on your phone. That is no longer how VITA works. Your account and health data are now stored on the VITA server, so you can sign in on another phone without losing anything.</p>
+                    </div>
+                </div>
+
+                <!-- Section 1: What we store -->
                 <div class="privacy-section">
                     <div class="privacy-icon">
                         <i class="fas fa-database"></i>
                     </div>
-                    <h2>1. Data Sovereignty (The "Local First" Rule)</h2>
-                    <p><strong>We cannot sell your health data because we do not possess it.</strong></p>
-                    <p>Your personal health database lives locally on your phone's storage, not on our servers. This includes:</p>
+                    <h2>1. What We Store and Where</h2>
+                    <p><strong>The information you give VITA is stored on the VITA server.</strong> This includes:</p>
                     <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
-                        <li style="margin-bottom: var(--space-sm);">Nutrient logs and meal history</li>
-                        <li style="margin-bottom: var(--space-sm);">Activity patterns and biometric data</li>
-                        <li style="margin-bottom: var(--space-sm);">Personal preferences and goals</li>
-                        <li>All health-related calculations and insights</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>Your account:</strong> your email address and, if you use one, your password. The password is only kept in a scrambled form that we cannot read back.</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>Your body and goals:</strong> for example age, sex, height, weight, measurements and targets</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>Food:</strong> meals, plans, pantry, shopping lists and supplements</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>Training:</strong> routines and workouts</li>
+                        <li><strong>Diet and safety choices:</strong> such as allergies, health conditions and religious food rules, if you choose to give them</li>
                     </ul>
+                    <p>We use this information to run the app for you: to plan meals and workouts, to show your progress and to leave out foods that do not suit you.</p>
                     <div class="highlight-box">
-                        <p><strong>Technical Implementation:</strong> Data is stored locally via SQLAlchemy in a standard SQLite database. The schema is open and can be queried through our Query Interface at any time.</p>
+                        <p><strong>Progress photos stay on your phone.</strong> They are not uploaded to the VITA server.</p>
                     </div>
                 </div>
 
-                <!-- Section 2: Stateless Parser -->
+                <!-- Section 2: Google -->
+                <div class="privacy-section">
+                    <div class="privacy-icon">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h2>2. Signing In with Google</h2>
+                    <p>You can use VITA with an email and password, or with your Google account. If you choose Google, Google shares your name, email address and profile picture link with us when you sign in.</p>
+                    <p>We only keep <strong>your email address and the ID number Google uses for your account</strong>, so we can recognise you next time. We never see your Google password, and we cannot read your Gmail, contacts, calendar or files.</p>
+                    <p>We do not use information from Google for advertising, and we do not sell it. You can remove VITA's access at any time in your Google account settings.</p>
+                </div>
+
+                <!-- Section 3: Who can see it -->
+                <div class="privacy-section">
+                    <div class="privacy-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h2>3. Who Can See Your Data</h2>
+                    <p><strong>We do not sell your data, and we do not show advertising.</strong> Your data can be seen by:</p>
+                    <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
+                        <li style="margin-bottom: var(--space-sm);"><strong>You</strong>, when you are signed in</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>A coach, nutritionist or cook, only if you invite them.</strong> You choose what they can see, and you can stop sharing at any time.</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>The VITA team</strong>, only when it is needed to run, repair or protect the service, or to answer your request</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>Cloudflare</strong>, which protects our server and passes the traffic between your phone and the server</li>
+                        <li><strong>The company that delivers our emails</strong>, when we send you a sign-in code or a password link. It only gets your email address and that message.</li>
+                    </ul>
+                    <p>We may also have to share data when the law requires it.</p>
+                </div>
+
+                <!-- Section 4: Voice -->
                 <div class="privacy-section">
                     <div class="privacy-icon">
                         <i class="fas fa-microphone"></i>
                     </div>
-                    <h2>2. The Stateless Parser Clause</h2>
-                    <p><strong>Voice data is processed, not stored.</strong></p>
-                    <p>When you speak to VITA:</p>
-                    
-                    <div class="tech-diagram">
-                        <div class="data-flow">
-                            <div class="flow-arrow"></div>
-                            <div class="flow-step">
-                                <div class="flow-icon">
-                                    <i class="fas fa-microphone"></i>
-                                </div>
-                                <div class="flow-label">Your Voice</div>
-                            </div>
-                            <div class="flow-step">
-                                <div class="flow-icon">
-                                    <i class="fas fa-cloud"></i>
-                                </div>
-                                <div class="flow-label">Stateless LLM Processing</div>
-                            </div>
-                            <div class="flow-step">
-                                <div class="flow-icon">
-                                    <i class="fas fa-home"></i>
-                                </div>
-                                <div class="flow-label">Local Storage</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <p>1. Voice is transmitted to a cloud-based LLM <strong>solely for intent parsing</strong></p>
-                    <p>2. This request is <strong>stateless and anonymized</strong> - no user identification is included</p>
-                    <p>3. Once speech is converted into a command template, the cloud <strong>"forgets" the interaction</strong></p>
-                    <p>4. The parsed command returns to your device where it's executed and stored locally</p>
-                    
-                    <div class="highlight-box">
-                        <p><strong>No Health Data in Cloud:</strong> Your nutrient information, meal logs, and health metrics never leave your device during voice processing.</p>
-                    </div>
+                    <h2>4. Voice</h2>
+                    <p>The voice assistant is not switched on in the app today, so VITA does not process recordings of your voice. We will describe exactly how it works on this page before we switch it on.</p>
                 </div>
 
-                <!-- Section 3: Payment Data -->
+                <!-- Section 5: Payment Data -->
                 <div class="privacy-section">
                     <div class="privacy-icon">
                         <i class="fas fa-credit-card"></i>
                     </div>
-                    <h2>3. Payment & Membership Data</h2>
+                    <h2>5. Payment & Membership Data</h2>
                     <p><strong>Minimal data collection for Founding Members.</strong></p>
                     <p>For Founding Members, we collect and store:</p>
                     <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
@@ -578,47 +579,44 @@
                     <p><strong>Payment Processing:</strong> All payments are processed externally via Revolut. We never see or store your full payment details.</p>
                 </div>
 
-                <!-- Section 4: Company Continuity -->
+                <!-- Section 6: Keeping and deleting -->
                 <div class="privacy-section">
                     <div class="privacy-icon">
-                        <i class="fas fa-shield-alt"></i>
+                        <i class="fas fa-trash-alt"></i>
                     </div>
-                    <h2>4. Company Continuity & Your Data</h2>
-                    <p><strong>Your data remains yours, regardless of our company's status.</strong></p>
+                    <h2>6. How Long We Keep It, and Deletion</h2>
+                    <p>We keep your data for as long as you have an account. You can delete your account in the app under <strong>Settings</strong>, or ask us at <a href="mailto:privacy@vitadevices.com" style="color: var(--primary); text-decoration: none; font-weight: 600;">privacy@vitadevices.com</a>.</p>
+                    <p>Deleting your account removes your sign-in details and your personal data from the VITA server. We keep only a deletion record with an account number and no health data.</p>
+                    <p>Older backup copies can still contain deleted data until those copies are removed. If we ever have to restore a backup, accounts that were deleted are deleted again.</p>
                     <div class="highlight-box">
-                        <p><strong>The "Company Failure" Clause:</strong> In the event that VITA Devices ceases operations, the cloud-based parsing service will be terminated. However, your local data remains on your device and can be exported at any time.</p>
+                        <p><strong>If VITA Devices closes:</strong> the server would be switched off. You can ask us for a copy of your data at any time. We will also open-source the core database structure, so your copy stays usable.</p>
                     </div>
-                    <p><strong>Data Portability:</strong> Because we use a standard SQL schema, your entire health history can be:</p>
-                    <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
-                        <li style="margin-bottom: var(--space-sm);">Exported as CSV or JSON through our Query Interface</li>
-                        <li style="margin-bottom: var(--space-sm);">Queried directly using standard SQL tools</li>
-                        <li>Migrated to any SQL-compatible system</li>
-                    </ul>
-                    <p><strong>Open Source Commitment:</strong> Should the company cease operations, we will open-source the core database schema and Query Interface to ensure your continued access to your data.</p>
                 </div>
 
-                <!-- Section 5: GDPR & Your Rights -->
+                <!-- Section 7: Rights -->
                 <div class="privacy-section">
                     <div class="privacy-icon">
                         <i class="fas fa-gavel"></i>
                     </div>
-                    <h2>5. Your Rights (GDPR Compliance)</h2>
-                    <p>As a European company, we fully comply with GDPR regulations:</p>
+                    <h2>7. Your Rights</h2>
+                    <p>Under European data protection law (GDPR) you can:</p>
                     <ul style="margin-left: var(--space-lg); margin-bottom: var(--space-md);">
-                        <li style="margin-bottom: var(--space-sm);"><strong>Right to Access:</strong> Request all data we have about you (minimal - see Section 3)</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Right to Deletion:</strong> Request deletion of your membership data</li>
-                        <li style="margin-bottom: var(--space-sm);"><strong>Right to Data Portability:</strong> Export your health data from your device at any time</li>
-                        <li><strong>Right to Rectification:</strong> Update your membership information</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>See your data</strong> and get a copy of it</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>Correct</strong> anything that is wrong</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>Delete</strong> your account and data</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>Take back your permission</strong> for sensitive information, such as health conditions or religious food rules</li>
+                        <li style="margin-bottom: var(--space-sm);"><strong>Object</strong> to how we use your data, or ask us to limit it</li>
+                        <li><strong>Complain</strong> to the data protection authority in your country</li>
                     </ul>
-                    <p>To exercise any of these rights, email <a href="mailto:privacy@vitadevices.com" style="color: var(--primary); text-decoration: none; font-weight: 600;">privacy@vitadevices.com</a>.</p>
+                    <p>To use any of these rights, email <a href="mailto:privacy@vitadevices.com" style="color: var(--primary); text-decoration: none; font-weight: 600;">privacy@vitadevices.com</a>.</p>
                 </div>
 
-                <!-- Section 6: Contact -->
+                <!-- Section 8: Contact -->
                 <div class="privacy-section">
                     <div class="privacy-icon">
                         <i class="fas fa-envelope"></i>
                     </div>
-                    <h2>6. Contact & Updates</h2>
+                    <h2>8. Contact & Updates</h2>
                     <p><strong>Privacy Officer Contact:</strong> <a href="mailto:privacy@vitadevices.com" style="color: var(--primary); text-decoration: none; font-weight: 600;">privacy@vitadevices.com</a></p>
                     <p><strong>Policy Updates:</strong> This policy is effective for all Founding Members through 2027. Any updates will be communicated via email and will not reduce your existing privacy protections.</p>
                     <p><strong>Founding Member Guarantee:</strong> Your privacy protections are guaranteed for the lifetime of your device, regardless of future policy changes for new customers.</p>
