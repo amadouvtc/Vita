@@ -1,70 +1,296 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>VITA prices</title>
-    <meta name="description" content="Vita €7.99 a month after one free day. Vita Pro €24.99 and Vita Ultra €57.99 for coaches and nutritionists. Vita Enterprise for gyms from €127.">
-    <link rel="stylesheet" href="assets/site.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>VITA prices — Honest monthly plans</title>
+  <meta name="description" content="Vita €7.99 a month after one free day. Vita Pro €24.99 and Vita Ultra €57.99 for coaches and nutritionists. Vita Enterprise for gyms from €127.">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <header>
-        <nav class="wrap" aria-label="Main">
-            <a href="index.html" class="logo"><img src="assets/logo.svg" alt="" width="30" height="30">VITA</a>
-            <a href="how-it-works.html">How it works</a>
-            <a href="pro.html">Coaches and gyms</a>
-            <a href="pricing.html" aria-current="page">Prices</a>
-            <a href="blog.html">Blog</a>
-            <a href="contact.html">Contact</a>
-            <a href="contact.html#access" class="btn">Get access</a>
-        </nav>
-    </header>
-    <main>
-<section><div class="wrap">
-            <h1>Prices</h1>
-            <p class="lead">A monthly plan, no long contract. Everything in the app is included, and there is nothing extra to buy.</p>
-            <div class="cards four">
-                <div class="card main"><h3>Vita</h3><p>For yourself</p><p class="price">€7.99 <small>a month</small></p><ul><li>One free day to try everything</li><li>Meal plans, recipes and grocery lists</li><li>Vitamins and minerals</li><li>Training plans and workouts</li><li>Goals and progress</li><li>Share with a coach, a nutritionist and a cook</li></ul><a class="btn" href="contact.html#access">Get access</a></div>
-                <div class="card"><h3>Vita Pro</h3><p>For coaches, nutritionists and cooks</p><p class="price">€24.99 <small>a month</small></p><ul><li>Up to 5 clients</li><li>Your own page to see what they share, live</li><li>The full VITA app for yourself</li></ul><a class="btn plain" href="pro.html">More about Pro</a></div>
-                <div class="card"><h3>Vita Ultra</h3><p>For professionals with many clients</p><p class="price">€57.99 <small>a month</small></p><ul><li>Up to 50 clients</li><li>Everything in Vita Pro</li></ul><a class="btn plain" href="pro.html">More about Ultra</a></div>
-                <div class="card"><h3>Vita Enterprise</h3><p>For gyms and companies</p><p class="price"><small>from</small> €127 <small>a month</small></p><ul><li>Coaches and members in one contract</li><li>A price that fits your size</li><li>Pay by card or with a bill</li></ul><a class="btn plain" href="contact.html#gyms">Talk to us</a></div>
-            </div>
-        </div></section>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-        <section><div class="wrap">
-            <h2>How paying works</h2>
-            <div>
-                <details open><summary>What happens after the free day?</summary><p>You are not charged by surprise. We do not ask for a card on the free day. When it ends, the app closes until you subscribe. What you entered is still there.</p></details>
-                <details><summary>How do I pay?</summary><p>By card, on the secure page of Stripe, the company that handles our payments. We never see your card number. The plan renews every month until you cancel.</p></details>
-                <details><summary>How do I cancel?</summary><p>In the app under Settings, Subscription. It takes a few seconds. VITA keeps working until the end of the month you paid for, and nothing more is charged.</p></details>
-                <details><summary>Can I get my money back?</summary><p>If you live in the European Union, you can change your mind within 14 days after you subscribe. You can ask for a refund in the app under Settings, Subscription, or write to us. After a full refund, access ends.</p></details>
-                <details><summary>What if my payment fails?</summary><p>You have 7 days to put it right, for example with a new card. VITA keeps working during that time.</p></details>
-                <details><summary>Does the price stay the same?</summary><p>If we raise a price, it counts for new subscribers. You keep the price you started with for as long as your subscription runs.</p></details>
-                <details><summary>I am a coach. Do my clients pay too?</summary><p>Yes. Your plan covers you, and each client has their own Vita plan. With Vita Enterprise, a gym can pay for its members.</p></details>
-                <details><summary>Can I change my plan?</summary><p>Yes, coaches can move between Pro and Ultra. Before you confirm, you see exactly what you pay today.</p></details>
-                <details><summary>I have a code. Where does it go?</summary><p>In the app under Settings, Subscription. Coaches can also type it on their own page. That goes for discounts, invitations and codes from your gym.</p></details>
-                <details><summary>What happens to my data if I stop?</summary><p>We keep it for six months, so you can come back. Then we delete it. We send you an email 30 days and 7 days before.</p></details>
-                <details><summary>I bought VITA earlier, with a one-time payment.</summary><p>Thank you for believing in us early. Please write to <a href="mailto:members@vitadevices.com">members@vitadevices.com</a> with the email address you used, and we will sort it out with you personally.</p></details>
-            </div>
-        </div></section>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="VITA Home">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html" aria-current="page">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html" aria-current="page">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+  </header>
 
-        <section id="partners"><div class="wrap">
-            <h2>Recommend VITA and earn</h2>
-            <p class="lead">Do you have an audience that cares about food or training? As a partner you get your own code. For everyone who subscribes with it, you receive a share of what they pay for 12 months.</p>
-            <div class="row"><a class="btn plain" href="contact.html#partners">Become a partner</a></div>
-        </div></section>
-    </main>
-    <footer>
-        <div class="wrap">
-            <nav aria-label="Footer">
-                <a href="index.html">Home</a> <a href="how-it-works.html">How it works</a> <a href="pro.html">Coaches and gyms</a> <a href="pricing.html">Prices</a> <a href="blog.html">Blog</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a>
-            </nav>
-            <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
-            <p>© 2026 VITA Devices. Designed in Europe.</p>
+  <main id="main">
+    <!-- 1. Subhero -->
+    <section class="band band-subhero">
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Simple monthly plans</h1>
+          <p class="lead">No long contracts, no hidden add-ons, and no advertising. Every feature in the app is included from day one.</p>
         </div>
-    </footer>
+      </div>
+    </section>
+
+    <!-- 2. Mineral-Chalk Pricing Grid (2x2 generous layout — zero cramped columns) -->
+    <section class="band band-chalk">
+      <div class="wrap stack-lg">
+        <div class="pricing-grid">
+          <article class="tier-card is-featured">
+            <div class="stack">
+              <div class="tier-head">
+                <h2>Vita</h2>
+                <p>For yourself</p>
+              </div>
+              <p class="tier-price">&euro;7.99 <small>a month</small></p>
+              <ul class="tier-list">
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>One free day to try everything — no card asked upfront</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Meal plans, recipes, pantry tracking, and grocery lists</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>17 vitamins and minerals grounded in ANSES CIQUAL</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Training plans, workout logging, and live calorie updates</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Share live with a coach, nutritionist, and cook</span></li>
+              </ul>
+            </div>
+            <a href="contact.html#access" class="btn btn-primary">Get access</a>
+          </article>
+
+          <article class="tier-card">
+            <div class="stack">
+              <div class="tier-head">
+                <h2>Vita Pro</h2>
+                <p>For coaches, nutritionists, and cooks</p>
+              </div>
+              <p class="tier-price">&euro;24.99 <small>a month</small></p>
+              <ul class="tier-list">
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Up to 5 connected clients</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Live professional web dashboard for shared client data</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Full VITA app included for your own meals and training</span></li>
+              </ul>
+            </div>
+            <a href="pro.html" class="btn btn-secondary">More about Pro</a>
+          </article>
+
+          <article class="tier-card">
+            <div class="stack">
+              <div class="tier-head">
+                <h2>Vita Ultra</h2>
+                <p>For professionals with larger rosters</p>
+              </div>
+              <p class="tier-price">&euro;57.99 <small>a month</small></p>
+              <ul class="tier-list">
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Up to 50 connected clients</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Everything included in Vita Pro</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Upgrade or step down between Pro and Ultra anytime</span></li>
+              </ul>
+            </div>
+            <a href="pro.html" class="btn btn-secondary">More about Ultra</a>
+          </article>
+
+          <article class="tier-card">
+            <div class="stack">
+              <div class="tier-head">
+                <h2>Vita Enterprise</h2>
+                <p>For gyms and companies</p>
+              </div>
+              <p class="tier-price"><small>from</small> &euro;127 <small>a month</small></p>
+              <ul class="tier-list">
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Coaches and member seats under one contract</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Pricing matched to your team and member count</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Pay by card or email invoice, monthly or yearly</span></li>
+              </ul>
+            </div>
+            <a href="contact.html#gyms" class="btn btn-secondary">Talk to us</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Billing FAQ (Obsidian Band) -->
+    <section class="band band-ink">
+      <div class="wrap stack-lg">
+        <h2>How paying works</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>
+              <span>What happens after the free day?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>You are never charged by surprise. We do not ask for a card on the free day. When it ends, the app pauses until you subscribe, and everything you entered stays saved.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>How do I pay?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>By card on the secure checkout page of Stripe. We never see your card number. The plan renews every month until you cancel.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>How do I cancel?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Directly in the app under Settings &rarr; Subscription. It takes a few seconds. VITA keeps working until the end of the month you already paid for, and nothing further is charged.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>Can I get my money back?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>If you live in the European Union, you can change your mind within 14 days after subscribing. Request a refund in the app under Settings &rarr; Subscription, or write to us. After a full refund, access ends.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>What if my payment fails?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>You have 7 days to update your card. VITA keeps working smoothly during that grace period.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>Does my price stay the same?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>If we ever raise prices, the increase applies only to new subscribers. You keep the price you started with for as long as your subscription remains active.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>I am a coach. Do my clients pay too?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Yes. Your Pro or Ultra plan covers you and your dashboard, while each client holds their own Vita plan. With Vita Enterprise, a gym can cover its members under one bill.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>Can I switch between Pro and Ultra?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Yes. Before you confirm any change, you see the exact prorated amount due today.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>I have a code. Where do I enter it?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>In the app under Settings &rarr; Subscription. Coaches can also enter codes on their web page. This applies to discounts, invitations, and gym codes.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>What happens to my data if I stop subscribing?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>We keep it for six months in case you return, then delete it automatically. We email you 30 days and 7 days before deletion.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>
+              <span>I bought VITA earlier with a one-time payment</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-body">
+              <p>Thank you for believing in us early. Please write to <a href="mailto:members@vitadevices.com">members@vitadevices.com</a> with the email address you used, and we will sort it out with you personally.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Partner Program (#partners) -->
+    <section id="partners" class="band band-chalk">
+      <div class="wrap close-cta">
+        <div class="stack">
+          <h2>Recommend VITA and earn</h2>
+          <p class="lead">Do you have an audience that cares about honest nutrition or training? As a partner you receive your own code — and earn a share of what subscribers pay for 12 months.</p>
+        </div>
+        <div>
+          <a href="contact.html#partners" class="btn btn-primary">Become a partner</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="brand-link" aria-label="VITA Home">
+          <img src="assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="pro.html">Coaches &amp; gyms</a>
+          <a href="pricing.html">Prices</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

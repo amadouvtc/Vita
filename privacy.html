@@ -1,129 +1,197 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>Privacy at VITA</title>
-    <meta name="description" content="What VITA stores, where it is kept, who can see it, how payments work, and how you can download or delete your data.">
-    <link rel="stylesheet" href="assets/site.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Privacy at VITA — Your data and your choices</title>
+  <meta name="description" content="What VITA stores, where it is kept, who can see it, how payments work, and how you can download or delete your data.">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <header>
-        <nav class="wrap" aria-label="Main">
-            <a href="index.html" class="logo"><img src="assets/logo.svg" alt="" width="30" height="30">VITA</a>
-            <a href="how-it-works.html">How it works</a>
-            <a href="pro.html">Coaches and gyms</a>
-            <a href="pricing.html">Prices</a>
-            <a href="blog.html">Blog</a>
-            <a href="contact.html">Contact</a>
-            <a href="contact.html#access" class="btn">Get access</a>
-        </nav>
-    </header>
-    <main>
-<section><div class="wrap text">
-            <h1>Your data and your choices</h1>
-            <p class="lead">What VITA stores, where it is kept, who can see it, and how you can have it deleted.</p>
-            <p>Last updated: 25 December 2026</p>
-            <div class="note"><p><strong>In short:</strong> your data is on the VITA server, not only on your phone. We do not sell it and we show no advertising. Stripe handles payments, so we never see your card number. You can download your data or delete your account in the app.</p></div>
-        </div></section>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-        <section><div class="wrap text">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="VITA Home">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band-subhero">
+      <div class="wrap stack">
+        <div class="section-head">
+          <h1>Your data and your choices</h1>
+          <p class="lead">What VITA stores, where it is kept, who can see it, and how you can download or delete everything. Last updated: <span class="mono">25 December 2026</span>.</p>
+        </div>
+        <div class="callout">
+          <p><strong>In short:</strong> your data is kept on the VITA server, not only on your phone. We do not sell it and we show no advertising. Stripe handles payments, so we never see your card number. You can download your data or delete your account directly inside the app.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-chalk">
+      <div class="wrap privacy-layout">
+        <nav class="toc-nav" aria-label="Privacy sections">
+          <a href="#s1">1. What we store</a>
+          <a href="#s2">2. Signing in with Google</a>
+          <a href="#s3">3. Who can see your data</a>
+          <a href="#s4">4. Payments</a>
+          <a href="#s5">5. Voice</a>
+          <a href="#s6">6. Retention &amp; deletion</a>
+          <a href="#s7">7. Your GDPR rights</a>
+          <a href="#s8">8. This website</a>
+          <a href="#s9">9. Contact &amp; changes</a>
+        </nav>
+
+        <div class="privacy-sections">
+          <article id="s1" class="privacy-section prose">
             <h2>1. What we store</h2>
             <ul>
-                <li><strong>Your account:</strong> your email address and, if you use one, your password. The password is only kept in a scrambled form that we cannot read back.</li>
-                <li><strong>Your body and goals:</strong> for example age, sex, height, weight, measurements and targets.</li>
-                <li><strong>Food:</strong> meals, plans, your own recipes, pantry, shopping lists and supplements.</li>
-                <li><strong>Training:</strong> your plans and workouts.</li>
-                <li><strong>Health and food rules:</strong> such as allergies, health conditions, medicine that matters for food, and religious food rules. We only ask for these with your permission.</li>
-                <li><strong>Sharing:</strong> who you share with, what they may see, and when they looked.</li>
-                <li><strong>Your subscription:</strong> see part 4.</li>
+              <li><strong>Your account:</strong> your email address and, if you use one, your password. The password is stored only in a scrambled form that we cannot read back.</li>
+              <li><strong>Your body and goals:</strong> age, sex, height, weight, measurements, and targets.</li>
+              <li><strong>Food:</strong> meals, plans, your own recipes, pantry, shopping lists, and supplements.</li>
+              <li><strong>Training:</strong> your plans and logged workouts.</li>
+              <li><strong>Health and food rules:</strong> allergies, health conditions, medication that matters for food, and religious food rules. We ask for these only with your explicit permission.</li>
+              <li><strong>Sharing:</strong> who you share with, what they may see, and when they looked.</li>
+              <li><strong>Your subscription:</strong> see section 4.</li>
             </ul>
-            <p>We use this to run VITA for you: to plan meals and workouts, to show your progress and to leave out food that does not suit you.</p>
+            <p>We use this data solely to run VITA for you: to plan meals and workouts, show your progress, and exclude food that does not suit you.</p>
             <p><strong>Progress photos are not uploaded to the VITA server.</strong></p>
-        </div></section>
+          </article>
 
-        <section><div class="wrap text">
+          <article id="s2" class="privacy-section prose">
             <h2>2. Signing in with Google</h2>
-            <p>You can use VITA with an email address and password, or with your Google account. If you choose Google, Google shares your name, email address and profile picture link with us when you sign in.</p>
-            <p>We only keep <strong>your email address and the ID number Google uses for your account</strong>, so we can recognise you next time. We never see your Google password, and we cannot read your Gmail, contacts, calendar or files.</p>
-            <p>We do not use information from Google for advertising, and we do not sell it. You can remove VITA's access at any time in your Google account settings.</p>
-        </div></section>
+            <p>You can use VITA with an email address and password, or with your Google account. If you choose Google, Google shares your name, email address, and profile picture link with us when you sign in.</p>
+            <p>We keep only <strong>your email address and the ID number Google uses for your account</strong> so we can recognise you next time. We never see your Google password, and we cannot read your Gmail, contacts, calendar, or files.</p>
+            <p>We never use information from Google for advertising and never sell it. You can revoke VITA’s access at any time in your Google account settings.</p>
+          </article>
 
-        <section><div class="wrap text">
+          <article id="s3" class="privacy-section prose">
             <h2>3. Who can see your data</h2>
             <ul>
-                <li><strong>You</strong>, when you are signed in.</li>
-                <li><strong>A coach, nutritionist or cook, only if you invite them.</strong> You choose what they can see, and you can stop at any time. Sharing ends by itself after six months unless you extend it.</li>
-                <li><strong>The VITA team</strong>, only when it is needed to run, repair or protect the service, or to answer your request.</li>
-                <li><strong>Cloudflare</strong>, which protects our server and passes the traffic between you and the server.</li>
-                <li><strong>Brevo</strong>, which delivers our emails, such as sign-in codes and password links. It gets your email address and that message.</li>
-                <li><strong>Stripe</strong>, which handles payments. See part 4.</li>
+              <li><strong>You</strong>, when you are signed in.</li>
+              <li><strong>A coach, nutritionist, or cook — only if you invite them.</strong> You choose what they can see, and you can stop at any time. Sharing ends automatically after six months unless you extend it.</li>
+              <li><strong>The VITA team</strong>, only when needed to run, repair, or protect the service, or to answer your request.</li>
+              <li><strong>Cloudflare</strong>, which protects our server and passes encrypted traffic between you and the server.</li>
+              <li><strong>Brevo</strong>, which delivers our transactional emails such as sign-in codes and password links. It receives your email address and that message.</li>
+              <li><strong>Stripe</strong>, which handles payments (see section 4).</li>
             </ul>
-            <p>If a gym or company pays for your access, it does not get to see your data in VITA. We may have to share data when the law requires it.</p>
-        </div></section>
+            <p>If a gym or company pays for your access, it does not get to see your data in VITA. We may disclose data only when required by law.</p>
+          </article>
 
-        <section><div class="wrap text">
+          <article id="s4" class="privacy-section prose">
             <h2>4. Payments</h2>
-            <p>You pay on a page of <strong>Stripe</strong>. Your card details go to Stripe and never to the VITA server. We give Stripe your email address and your VITA account number, so that it can match the payment to you. Stripe also uses your payment details for its own duties, such as preventing fraud. You can read more in <a href="https://stripe.com/privacy" rel="noopener">Stripe's privacy policy</a>.</p>
+            <p>You pay on a hosted page of <strong>Stripe</strong>. Your card details go directly to Stripe and never reach the VITA server. We pass Stripe your email address and your VITA account number so it can match the payment to your account. Stripe also processes payment details for its own legal duties such as fraud prevention; see <a href="https://stripe.com/privacy" rel="noopener">Stripe’s privacy policy</a>.</p>
             <p>We keep:</p>
             <ul>
-                <li>your plan, and when it renews or ends</li>
-                <li>your payments: the date, the amount, any discount and any refund</li>
-                <li>a code you used, and the partner or company it belongs to</li>
+              <li>your active plan, and when it renews or ends</li>
+              <li>your payment records: date, amount, any discount, and any refund</li>
+              <li>any code you used, and the partner or organisation it belongs to</li>
             </ul>
-            <p>A partner who recommended VITA to you gets a share of what their people pay. The partner does not get your name, your email address or your health data from us.</p>
-            <p>We may have to keep records of payments after you delete your account, because tax law asks for it.</p>
-        </div></section>
+            <p>A partner who recommended VITA receives a share of what their referrals pay, without ever receiving your name, email address, or health data. We may retain statutory payment records after account deletion as required by tax law.</p>
+          </article>
 
-        <section><div class="wrap text">
+          <article id="s5" class="privacy-section prose">
             <h2>5. Voice</h2>
-            <p>The voice assistant is not switched on, so VITA does not process recordings of your voice. We will explain exactly how it works on this page before we switch it on.</p>
-        </div></section>
+            <p>The voice assistant is not switched on, so VITA does not process recordings of your voice. We will explain exactly how it works on this page before switching it on.</p>
+          </article>
 
-        <section><div class="wrap text">
+          <article id="s6" class="privacy-section prose">
             <h2>6. How long we keep it, and deletion</h2>
-            <p>We keep your data for as long as you use VITA. You can delete your account in the app under <strong>Settings</strong>, or ask us at <a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a>.</p>
-            <p>If your free day or your subscription ends and you do not come back, we delete your account after six months. We send you an email 30 days and 7 days before.</p>
-            <p>Deleting your account removes your sign-in details and your personal data from the VITA server. We keep a deletion record with an account number and no health data, and the payment records we must keep. Older backup copies can still contain deleted data until those copies are removed. If we ever have to restore a backup, accounts that were deleted are deleted again.</p>
-            <p><strong>If VITA closes:</strong> the server would be switched off. You can download a copy of your data in the app at any time before that.</p>
-        </div></section>
+            <p>We keep your data for as long as you use VITA. You can delete your account in the app under <strong>Settings</strong>, or write to <a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a>.</p>
+            <p>If your free day or subscription ends and you do not return, we delete your account after six months. We send reminder emails 30 days and 7 days beforehand.</p>
+            <p>Deleting your account removes your sign-in details and personal data from the VITA server. We keep a minimal deletion log with an account number and no health data, alongside required tax records. Older backups expire on schedule; if a backup is ever restored, previously deleted accounts are deleted again.</p>
+            <p><strong>If VITA ever closes:</strong> the server would be switched off, and you can download a copy of your data in the app at any time beforehand.</p>
+          </article>
 
-        <section><div class="wrap text">
+          <article id="s7" class="privacy-section prose">
             <h2>7. Your rights</h2>
             <p>Under European data protection law (GDPR) you can:</p>
             <ul>
-                <li><strong>See your data</strong> and get a copy of it. You can also download it in the app.</li>
-                <li><strong>Correct</strong> anything that is wrong.</li>
-                <li><strong>Delete</strong> your account and data.</li>
-                <li><strong>Take back your permission</strong> for sensitive information, such as health conditions or religious food rules.</li>
-                <li><strong>Object</strong> to how we use your data, or ask us to limit it.</li>
-                <li><strong>Complain</strong> to the data protection authority in your country.</li>
+              <li><strong>Access your data</strong> and receive a copy (also available directly inside the app).</li>
+              <li><strong>Correct</strong> anything inaccurate.</li>
+              <li><strong>Delete</strong> your account and personal data.</li>
+              <li><strong>Withdraw consent</strong> for sensitive information such as health conditions or religious food rules.</li>
+              <li><strong>Object</strong> to processing or ask us to restrict it.</li>
+              <li><strong>Lodge a complaint</strong> with the data protection authority in your country.</li>
             </ul>
-            <p>To use any of these rights, write to <a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a>.</p>
-        </div></section>
+            <p>To exercise any of these rights, write to <a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a>.</p>
+          </article>
 
-        <section><div class="wrap text">
+          <article id="s8" class="privacy-section prose">
             <h2>8. This website</h2>
-            <p>This website runs on GitHub Pages. GitHub sees your IP address when you visit, as every website host does. We use no advertising or visitor tracking on it.</p>
-            <p>The blog loads fonts and icons from Google and Cloudflare. Some older articles have a sign-up form from Fillout. If you fill it in, Fillout receives what you type and passes it to us.</p>
-        </div></section>
+            <p>This website runs on GitHub Pages. GitHub sees your IP address when you visit, as every web host does. We use zero advertising, zero analytics scripts, and self-host our typography on all main pages.</p>
+            <p>Some older individual blog articles still load icons from external CDNs or contain an archived sign-up form from Fillout; if you submit that archived form, Fillout passes what you type to us.</p>
+          </article>
 
-        <section><div class="wrap text">
+          <article id="s9" class="privacy-section prose">
             <h2>9. Contact and changes</h2>
-            <p>Questions about privacy: <a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a>. If we change something important on this page, we tell you by email or in the app.</p>
-        </div></section>
-    </main>
-    <footer>
-        <div class="wrap">
-            <nav aria-label="Footer">
-                <a href="index.html">Home</a> <a href="how-it-works.html">How it works</a> <a href="pro.html">Coaches and gyms</a> <a href="pricing.html">Prices</a> <a href="blog.html">Blog</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a>
-            </nav>
-            <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
-            <p>© 2026 VITA Devices. Designed in Europe.</p>
+            <p>Questions about privacy: <a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a>. If we make a material change to this page, we notify you by email or inside the app.</p>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="brand-link" aria-label="VITA Home">
+          <img src="assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="pro.html">Coaches &amp; gyms</a>
+          <a href="pricing.html">Prices</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

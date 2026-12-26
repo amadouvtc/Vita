@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "name": "VITA Web Design System",
+  "world": "closed-loop-physiology-folio",
+  "seed": "seed:dd38a326d54283a0",
+  "tokens": {
+    "colors": {
+      "inkGround": "#080c0b",
+      "inkSurface": "#0f1614",
+      "inkText": "#f3f7f5",
+      "inkMuted": "#a6b7b1",
+      "chalkGround": "#edf2ef",
+      "chalkSurface": "#ffffff",
+      "chalkText": "#0a1411",
+      "chalkMuted": "#394d46",
+      "emeraldDeep": "#10b981",
+      "emeraldMint": "#34d399",
+      "emeraldOnChalk": "#047857",
+      "amber": "#f59e0b",
+      "amberOnChalk": "#92400e"
+    },
+    "fonts": {
+      "display": "Bricolage Grotesque",
+      "body": "Public Sans",
+      "mono": "JetBrains Mono"
+    }
+  }
+}

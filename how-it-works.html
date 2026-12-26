@@ -1,127 +1,337 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>How VITA works</title>
-    <meta name="description" content="How VITA turns your body, your goal, your food rules and your training into a daily plan, step by step, and how the system behind it is built.">
-    <link rel="stylesheet" href="assets/site.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>How VITA works — Deterministic meals &amp; adaptive training</title>
+  <meta name="description" content="How VITA turns your body, your goal, your food rules, and your training into a daily plan, step by step, and how the system behind it is built.">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <header>
-        <nav class="wrap" aria-label="Main">
-            <a href="index.html" class="logo"><img src="assets/logo.svg" alt="" width="30" height="30">VITA</a>
-            <a href="how-it-works.html" aria-current="page">How it works</a>
-            <a href="pro.html">Coaches and gyms</a>
-            <a href="pricing.html">Prices</a>
-            <a href="blog.html">Blog</a>
-            <a href="contact.html">Contact</a>
-            <a href="contact.html#access" class="btn">Get access</a>
-        </nav>
-    </header>
-    <main>
-<section><div class="wrap">
-            <h1>How VITA works</h1>
-            <p class="lead">VITA turns a few facts about you into a plan for every day. This page explains how, first for you and then for people who like the technical side.</p>
-            <div class="video"><b>VITA in two minutes</b><span>How your day, your meals and your training fit together</span><span>Video coming soon</span></div>
-        </div></section>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-        <section><div class="wrap">
-            <h2>From sign-up to your first meal</h2>
-            <ol class="steps">
-                <li><strong>You choose what VITA may know</strong>You give permission for health details and for religious food rules separately. Without health details, VITA still works in a simple mode.</li>
-                <li><strong>You tell it about your body</strong>Age, sex, height, weight and how active your normal day is. Body fat is optional. VITA works out how much energy you use.</li>
-                <li><strong>You set your food rules</strong>How many meals a day, how you eat, your allergies, and what you do not like.</li>
-                <li><strong>You pick your training and your goal</strong>A ready plan, your own plan, or no gym at all.</li>
-                <li><strong>You get your plan</strong>Your meals, your targets and your first workout are ready.</li>
-            </ol>
-        </div></section>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="VITA Home">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="how-it-works.html" aria-current="page">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html" aria-current="page">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+  </header>
 
-        <section><div class="wrap">
-            <h2>How a meal gets on your plate</h2>
-            <p class="lead">Every recipe has to pass each step. Your safety rules come first, your taste comes after.</p>
-            <ol class="steps">
-                <li><strong>Your target for the day</strong>VITA starts with the energy your body uses, your goal and the training you planned or logged. That gives calories, protein, carbs and fat.</li>
-                <li><strong>Split over your meals</strong>The target is divided over the number of meals you chose.</li>
-                <li><strong>Food rules and allergies</strong>Every ingredient is checked against your diet, religious rules, allergies and dislikes. VITA first tries to swap an ingredient that fails. If there is no good swap, the recipe is out.</li>
-                <li><strong>Your kitchen</strong>Recipes that need something you do not have are adapted or left out.</li>
-                <li><strong>Your taste</strong>The recipes that are left are sorted by the cuisines and meals you like.</li>
-                <li><strong>The best mix</strong>VITA compares combinations and takes the one that fits your protein and fat best over the day.</li>
-                <li><strong>A look at the week</strong>Mercury from fish and vitamin A from liver add up over days, so VITA checks the whole week. If it gets too much, it picks another meal.</li>
-                <li><strong>Portions and shopping</strong>Portions are sized to your calories. Then everything goes on one list, without the things you still have at home.</li>
-            </ol>
-        </div></section>
-
-        <section><div class="wrap">
-            <h2>What happens when you train</h2>
-            <div class="cards">
-                <div class="card"><h3>You log it</h3><p>Sets, weight, repetitions and how many more you could have done. For cardio, the minutes.</p></div>
-                <div class="card"><h3>VITA estimates the energy</h3><p>It looks at the exercise, the sets and your body weight. It is an estimate, and we treat it as one.</p></div>
-                <div class="card"><h3>Your food follows</h3><p>That day's target goes up. If you prefer a fixed schedule, VITA plans more food on your training days in advance.</p></div>
-            </div>
-        </div></section>
-
-        <section><div class="wrap">
-            <h2>Where the numbers come from</h2>
-            <div class="scroll"><table>
-                <tr><th>What</th><th>How we get it</th></tr>
-                <tr><td>Nutrients in food</td><td>CIQUAL, the food database of the French food safety agency ANSES, with 3,483 foods</td></tr>
-                <tr><td>Energy at rest</td><td>The Mifflin-St Jeor formula, which is widely used for healthy adults</td></tr>
-                <tr><td>Vitamins and minerals</td><td>Targets for 17 nutrients by age and sex, with an upper limit where there is one</td></tr>
-                <tr><td>Exercises</td><td>A list of more than 5,000 exercises with the muscles they train</td></tr>
-            </table></div>
-            <p>Food is never exactly the same twice, and neither are people. Take the numbers as a good guide, not as a measurement.</p>
-        </div></section>
-
-        <section><div class="wrap text">
-            <h2>What VITA does not do</h2>
-            <ul>
-                <li>It does not diagnose or treat illness. If you have high blood pressure, kidney disease or take medicine, follow your doctor's advice on food and supplements.</li>
-                <li>It cannot see what a factory or a restaurant put in your food. With a serious allergy, always read the label.</li>
-                <li>Halal and kosher are checked by ingredient. That is not a certificate.</li>
-            </ul>
-        </div></section>
-
-        <section id="technical"><div class="wrap">
-            <h2>Under the hood</h2>
-            <p class="lead">In its first years, VITA was planned as a kitchen device and later as an app that keeps everything on the phone. We changed that. Today VITA is one app and one server.</p>
-            <div class="scroll"><table>
-                <tr><th>Part</th><th>What it does</th></tr>
-                <tr><td>The app</td><td>One app for iPhone and Android, built with Expo and React Native. It shows your plan and sends what you log to the server.</td></tr>
-                <tr><td>The coach page</td><td>A web page where coaches, nutritionists and cooks see what their clients share with them, live.</td></tr>
-                <tr><td>The server</td><td>Written in Python with FastAPI. It does all the planning, so every device shows the same plan.</td></tr>
-                <tr><td>The database</td><td>PostgreSQL. The database itself keeps the data of each person apart from everyone else's.</td></tr>
-                <tr><td>The way in</td><td>All traffic is encrypted and goes through Cloudflare. The server has no open door to the internet of its own.</td></tr>
-                <tr><td>Payments</td><td>Stripe handles the payment. Your card number never reaches the VITA server.</td></tr>
-            </table></div>
-            <h3>Why we moved away from “everything on your phone”</h3>
-            <p>Keeping all data on the phone sounds private, but a lost phone meant lost years of data. A new phone meant starting again. And sharing with a coach, live and with a stop button, was not possible. With one server you can sign in anywhere, take a coach along, and still download or delete everything yourself.</p>
-            <h3>Why there is no AI in your meal plan</h3>
-            <p>An AI that writes text can sound sure and still be wrong. That is not good enough when you have a nut allergy. So the plan comes from fixed rules that we can test and explain.</p>
-        </div></section>
-
-        <section><div class="wrap text">
-            <h2>What we are working on</h2>
-            <ul>
-                <li>Bringing VITA to the App Store and Google Play</li>
-                <li>More exercise videos of our own</li>
-                <li>Letting a coach or nutritionist adjust your plan, if you allow it</li>
-                <li>A voice assistant, so you can log a meal or a set by speaking</li>
-            </ul>
-            <p>We give no dates here. When something is ready, it will be on this website.</p>
-        </div></section>
-    </main>
-    <footer>
-        <div class="wrap">
-            <nav aria-label="Footer">
-                <a href="index.html">Home</a> <a href="how-it-works.html">How it works</a> <a href="pro.html">Coaches and gyms</a> <a href="pricing.html">Prices</a> <a href="blog.html">Blog</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a>
-            </nav>
-            <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
-            <p>© 2026 VITA Devices. Designed in Europe.</p>
+  <main id="main">
+    <!-- 1. Subhero + 2-Minute Narrated Explainer Film -->
+    <section class="band band-subhero">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h1>How VITA works</h1>
+          <p class="lead">VITA turns a few facts about you into one connected plan for every day. First, how it works for you — then how the engine underneath is built.</p>
         </div>
-    </footer>
+
+        <div class="cinema-frame">
+          <video controls playsinline preload="metadata" width="1920" height="1080" poster="assets/video/vita-in-two-minutes.jpg" aria-label="VITA in two minutes: narrated explainer showing how your body, food rules, meals, shopping list, and workouts connect">
+            <source src="assets/video/vita-in-two-minutes.mp4" type="video/mp4">
+            <a href="assets/video/vita-in-two-minutes.mp4">Watch VITA in two minutes</a>
+          </video>
+          <div class="cinema-caption">
+            <span><strong>VITA in two minutes</strong> — How your body, food rules, meals, grocery list, and training fit together.</span>
+            <span class="mono">02:00 · With narration</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. From Sign-Up to First Meal -->
+    <section class="band band-chalk">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h2>From sign-up to your first meal</h2>
+          <p class="lead">Five clear inputs set your baseline. You decide what health details to share before anything is calculated.</p>
+        </div>
+
+        <ol class="process-list">
+          <li>
+            <span class="process-num">Step 1</span>
+            <span class="process-title">Choose what VITA may know</span>
+            <p>You give permission for health details and for religious food rules separately. Without health details, VITA still works in a simple mode.</p>
+          </li>
+          <li>
+            <span class="process-num">Step 2</span>
+            <span class="process-title">Enter your body &amp; activity</span>
+            <p>Age, sex, height, weight, and how active your normal day is. Body fat is optional. VITA calculates how much energy you use.</p>
+          </li>
+          <li>
+            <span class="process-num">Step 3</span>
+            <span class="process-title">Set your food rules</span>
+            <p>How many meals a day (2 to 6), how you eat, your allergies, kitchen appliances, and ingredients you dislike.</p>
+          </li>
+          <li>
+            <span class="process-num">Step 4</span>
+            <span class="process-title">Pick your training &amp; goal</span>
+            <p>Choose a ready-made split, build your own training plan, or use VITA purely for nutrition with no gym at all.</p>
+          </li>
+          <li>
+            <span class="process-num">Step 5</span>
+            <span class="process-title">Receive your live plan</span>
+            <p>Your daily meals, portion weights, micronutrient targets, grocery list, and first workout are ready immediately.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. Eight-Step Deterministic Meal Pipeline -->
+    <section class="band band-ink">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h2>How a meal gets on your plate</h2>
+          <p class="lead">Every recipe must pass each gate in strict order. Safety rules come first; taste comes after.</p>
+        </div>
+
+        <ol class="process-list">
+          <li>
+            <span class="process-num">Gate 1</span>
+            <span class="process-title">Daily energy &amp; macro target</span>
+            <p>Starts from resting energy, daily activity, your goal limits, and the training you planned or logged — yielding calories, protein, carbs, and fat.</p>
+          </li>
+          <li>
+            <span class="process-num">Gate 2</span>
+            <span class="process-title">Split across your meals</span>
+            <p>Divides the daily target proportionally across the exact number of meals you eat each day.</p>
+          </li>
+          <li>
+            <span class="process-num">Gate 3</span>
+            <span class="process-title">Food rules &amp; allergies</span>
+            <p>Checks every ingredient against diet, religious rules, the 14 main allergens, and dislikes. VITA attempts a safe ingredient swap first; if none exists, the recipe is dropped.</p>
+          </li>
+          <li>
+            <span class="process-num">Gate 4</span>
+            <span class="process-title">Your kitchen equipment</span>
+            <p>Recipes needing appliances you do not own are adapted or left out before ranking.</p>
+          </li>
+          <li>
+            <span class="process-num">Gate 5</span>
+            <span class="process-title">Your taste profile</span>
+            <p>Surviving recipes are ranked by your chosen cuisines, preferred meals, and blocked ingredients.</p>
+          </li>
+          <li>
+            <span class="process-num">Gate 6</span>
+            <span class="process-title">Optimal daily combination</span>
+            <p>Compares full-day meal combinations and selects the mix that lands closest to your protein, carb, and fat targets.</p>
+          </li>
+          <li>
+            <span class="process-num">Gate 7</span>
+            <span class="process-title">Weekly micronutrient &amp; safety check</span>
+            <p>Mercury from fish and vitamin A from liver accumulate over days, so VITA audits the whole week and swaps meals before limits are crossed.</p>
+          </li>
+          <li>
+            <span class="process-num">Gate 8</span>
+            <span class="process-title">Exact portions &amp; grocery list</span>
+            <p>Portions scale to your calories. Everything merges into one 3, 5, 7, or 14-day grocery list, minus what is already in your pantry.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. Training Feedback Loop + Where the Numbers Come From -->
+    <section class="band band-chalk">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h2>What happens when you train</h2>
+          <p class="lead">Every logged workout feeds straight back into that day’s kitchen targets.</p>
+        </div>
+
+        <div class="guardrail-strip">
+          <div class="guardrail-cell">
+            <span class="guardrail-figure">Log</span>
+            <h3>Record real work</h3>
+            <p>Tick off sets, weight, repetitions, and reps in reserve — or duration for cardio sessions.</p>
+          </div>
+          <div class="guardrail-cell">
+            <span class="guardrail-figure">Estimate</span>
+            <h3>Calculate training load</h3>
+            <p>VITA estimates energy expenditure from the exercise, set volume, and your body weight — honestly treated as an estimate.</p>
+          </div>
+          <div class="guardrail-cell">
+            <span class="guardrail-figure">Adjust</span>
+            <h3>Food follows automatically</h3>
+            <p>Today’s calorie and macro targets rise. If you prefer fixed schedules, VITA pre-allocates extra fuel on training days.</p>
+          </div>
+        </div>
+
+        <div class="stack">
+          <h2>Where the numbers come from</h2>
+          <div class="table-scroll">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>Domain</th>
+                  <th>Source &amp; Method</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Nutrients in food</td>
+                  <td>CIQUAL, the official food composition database of ANSES (French food safety agency), covering 3,483 foods.</td>
+                </tr>
+                <tr>
+                  <td>Energy at rest</td>
+                  <td>The Mifflin-St Jeor equation, widely validated for healthy adults.</td>
+                </tr>
+                <tr>
+                  <td>Vitamins &amp; minerals</td>
+                  <td>Daily reference targets for 17 nutrients by age and sex, paired with tolerable upper limits where established.</td>
+                </tr>
+                <tr>
+                  <td>Exercises</td>
+                  <td>A structured catalogue of more than 5,000 exercises mapped to primary and secondary muscle groups.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Food varies naturally from batch to batch, and bodies vary too. Treat nutritional figures as a rigorous guide rather than a laboratory assay.</p>
+        </div>
+
+        <div class="callout callout-warn prose">
+          <h3>What VITA does not do</h3>
+          <ul>
+            <li>It does not diagnose or treat illness. If you have high blood pressure, kidney disease, or take medication affected by diet, follow your doctor’s advice on food and supplements.</li>
+            <li>It cannot inspect what a factory or restaurant puts into packaged or prepared food. With a serious allergy, always read labels directly.</li>
+            <li>Halal and kosher rules are checked at ingredient level; this is not a religious certification.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Technical Architecture (#technical) -->
+    <section id="technical" class="band band-ink">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h2>Under the hood</h2>
+          <p class="lead">In its earliest years, VITA was prototyped as a kitchen hardware unit and later as an offline-only phone app. We changed course. Today VITA is one mobile app and one server.</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Role in production</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Mobile app</td>
+                <td>One native app for iPhone and Android built with Expo and React Native. Displays your daily plan and syncs what you log to the server.</td>
+              </tr>
+              <tr>
+                <td>Coach web portal</td>
+                <td>A dedicated web interface where invited coaches, nutritionists, and cooks view what clients choose to share, live.</td>
+              </tr>
+              <tr>
+                <td>Planning server</td>
+                <td>Written in Python with FastAPI. Runs every deterministic nutrition and training calculation so every device sees the exact same plan.</td>
+              </tr>
+              <tr>
+                <td>Database</td>
+                <td>PostgreSQL with strict database-level isolation keeping each person’s records separated from everyone else’s.</td>
+              </tr>
+              <tr>
+                <td>Transport security</td>
+                <td>All traffic is encrypted end-to-end through Cloudflare. The origin server exposes no open public ports of its own.</td>
+              </tr>
+              <tr>
+                <td>Payments</td>
+                <td>Handled directly by Stripe. Your card number never touches the VITA server.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="manifesto-grid">
+          <div class="manifesto-col">
+            <div class="stack">
+              <h3>Why we moved away from “everything on your phone”</h3>
+              <p>Storing everything only on a phone sounds private, but a lost or broken phone meant losing years of health history, switching devices meant starting over, and live revocable sharing with a coach was impossible. With one server you can sign in anywhere, share selectively, and still export or delete everything yourself.</p>
+            </div>
+          </div>
+          <div class="manifesto-col">
+            <div class="stack">
+              <h3>Why there is no AI in your meal plan</h3>
+              <p>A language model that generates text can sound confident while quietly making a mistake. That is unacceptable when someone has a severe nut allergy or coeliac disease. Every VITA meal plan comes from deterministic rules that we can test, audit, and explain.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout prose">
+          <h3>What we are working on</h3>
+          <ul>
+            <li>Publishing VITA to the Apple App Store and Google Play</li>
+            <li>Expanding our library of original man &amp; woman 3D exercise demonstrations</li>
+            <li>Optional coach &amp; nutritionist plan adjustments (strictly opt-in by the client)</li>
+            <li>Voice logging for hands-free meal and set entry in the kitchen or gym</li>
+          </ul>
+          <p>We do not publish speculative launch dates. When a feature is ready, it appears here.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="brand-link" aria-label="VITA Home">
+          <img src="assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="pro.html">Coaches &amp; gyms</a>
+          <a href="pricing.html">Prices</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

@@ -1,85 +1,254 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>VITA for coaches, nutritionists, cooks and gyms</title>
-    <meta name="description" content="See the training, food and progress your clients choose to share, live and in one place. Plans for coaches, nutritionists, cooks and gyms.">
-    <link rel="stylesheet" href="assets/site.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>VITA for coaches, nutritionists, cooks, and gyms</title>
+  <meta name="description" content="See the training, food, and progress your clients choose to share, live and in one place. Plans for coaches, nutritionists, cooks, and gyms.">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <header>
-        <nav class="wrap" aria-label="Main">
-            <a href="index.html" class="logo"><img src="assets/logo.svg" alt="" width="30" height="30">VITA</a>
-            <a href="how-it-works.html">How it works</a>
-            <a href="pro.html" aria-current="page">Coaches and gyms</a>
-            <a href="pricing.html">Prices</a>
-            <a href="blog.html">Blog</a>
-            <a href="contact.html">Contact</a>
-            <a href="contact.html#access" class="btn">Get access</a>
-        </nav>
-    </header>
-    <main>
-<section><div class="wrap">
-            <h1>See how your clients are really doing</h1>
-            <p class="lead">No more screenshots and forgotten check-ins. Your clients use VITA every day, and you see what they choose to share with you, live on your own page.</p>
-            <div class="row"><a class="btn" href="contact.html#access">Start as a professional</a><a class="btn plain" href="pricing.html">See the prices</a></div>
-            <div class="video"><b>The coach page</b><span>Adding a client and looking at their week</span><span>Video coming soon</span></div>
-        </div></section>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-        <section><div class="wrap">
-            <h2>Made for three jobs</h2>
-            <div class="cards">
-                <div class="card"><h3>Coach</h3><p>Workouts done, the training plan, weight, body measurements, meals and nutrition targets. You see if the plan was followed before you ask.</p></div>
-                <div class="card"><h3>Nutritionist</h3><p>Meals, targets, vitamins and minerals, supplements, allergies, tastes, and the training and body data that go with them.</p></div>
-                <div class="card"><h3>Cook</h3><p>Meals, targets, allergies, tastes and what is in the kitchen. Everything you need to cook for someone, and nothing about their weight.</p></div>
-            </div>
-            <p>Your client decides which of these you see. They can have a coach, a nutritionist and a cook at the same time.</p>
-        </div></section>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="VITA Home">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html" aria-current="page">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html" aria-current="page">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+  </header>
 
-        <section><div class="wrap">
-            <h2>Adding a client takes a minute</h2>
-            <ol class="steps">
-                <li><strong>Your client makes a code</strong>In the app, they choose your role and what you may see. The code works once and for 10 minutes.</li>
-                <li><strong>You type it on your page</strong>With your name, so your client knows it is you.</li>
-                <li><strong>Your client confirms</strong>From then on you see their data live.</li>
-            </ol>
-            <p>Your client can change or stop this at any time, and can see what you looked at. After six months they are asked again.</p>
-            <div class="note"><p><strong>Looking only, for now.</strong> You can see everything your client shares, but you cannot change their plan in VITA yet. We are working on that.</p></div>
-        </div></section>
-
-        <section><div class="wrap">
-            <h2>Plans for professionals</h2>
-            <div class="cards">
-                <div class="card main"><h3>Vita Pro</h3><p class="price">€24.99 <small>a month</small></p><p>Up to 5 clients. The full VITA app for yourself is included.</p></div>
-                <div class="card"><h3>Vita Ultra</h3><p class="price">€57.99 <small>a month</small></p><p>Up to 50 clients. The full VITA app for yourself is included.</p></div>
-            </div>
-            <p>You pay from the first day, and you can move between the two plans at any time. Your clients have their own VITA plan at €7.99 a month.</p>
-        </div></section>
-
-        <section id="gyms"><div class="wrap">
-            <h2>Vita Enterprise, for gyms</h2>
-            <p class="lead">Give your coaches the professional page and your members the VITA app, in one contract. From €127 a month.</p>
-            <div class="cards">
-                <div class="card"><h3>Made to fit</h3><p>We agree on the number of coaches, clients per coach and members, and on one price for all of it.</p></div>
-                <div class="card"><h3>Easy to start</h3><p>You get one code for your coaches and one for your members. They type it in, and they are in.</p></div>
-                <div class="card"><h3>Pay your way</h3><p>By card, or with a bill by email. Monthly or yearly.</p></div>
-                <div class="card"><h3>Private for your members</h3><p>A gym that pays for a member does not get to see that member's data. Only a coach the member invites can see what they share.</p></div>
-            </div>
-            <div class="row"><a class="btn" href="contact.html#gyms">Talk to us about your gym</a></div>
-        </div></section>
-    </main>
-    <footer>
-        <div class="wrap">
-            <nav aria-label="Footer">
-                <a href="index.html">Home</a> <a href="how-it-works.html">How it works</a> <a href="pro.html">Coaches and gyms</a> <a href="pricing.html">Prices</a> <a href="blog.html">Blog</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a>
-            </nav>
-            <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
-            <p>© 2026 VITA Devices. Designed in Europe.</p>
+  <main id="main">
+    <!-- 1. Subhero + Interactive Role Permission Inspector -->
+    <section class="band band-subhero">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h1>See how your clients are really doing</h1>
+          <p class="lead">No more screenshots and forgotten check-ins. Your clients use VITA every day, and you see what they choose to share with you, live on your own web page.</p>
+          <div class="btn-row">
+            <a href="contact.html#access" class="btn btn-primary">Start as a professional</a>
+            <a href="pricing.html" class="btn btn-secondary">See all prices</a>
+          </div>
         </div>
-    </footer>
+
+        <!-- Interactive Role Inspector (demonstrates real role-scoped privacy) -->
+        <div id="roleInspector" class="role-inspector" aria-label="Inspect what each professional role can view">
+          <div class="role-tabs" role="tablist" aria-label="Choose professional role">
+            <button type="button" class="role-tab" role="tab" aria-selected="true" data-role="coach">Coach</button>
+            <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="nutritionist">Nutritionist</button>
+            <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="cook">Cook</button>
+          </div>
+          <div class="role-panel" aria-live="polite">
+            <div class="stack">
+              <h2 id="roleTitle" style="font-size:1.65rem;">Coach view</h2>
+              <p id="roleDesc">See workouts logged, the active training plan, weight trend, body measurements, daily meals, and nutrition targets — without chasing screenshots.</p>
+              <p style="font-size:0.9rem;color:var(--ink-subtle);">A client can invite a coach, a nutritionist, and a cook at the same time — each seeing only the scope approved for their role.</p>
+            </div>
+            <div id="rolePerms" class="perm-grid">
+              <div class="perm-item is-allowed"><span>Workouts &amp; lifts logged</span><span class="perm-state">Shared</span></div>
+              <div class="perm-item is-allowed"><span>Active training plan</span><span class="perm-state">Shared</span></div>
+              <div class="perm-item is-allowed"><span>Weight &amp; 14 measurements</span><span class="perm-state">Shared</span></div>
+              <div class="perm-item is-allowed"><span>Meals &amp; calorie targets</span><span class="perm-state">Shared</span></div>
+              <div class="perm-item is-hidden"><span>Supplements &amp; micros</span><span class="perm-state">Hidden</span></div>
+              <div class="perm-item is-hidden"><span>Edit client plan (coming later)</span><span class="perm-state">Hidden</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Adding a Client Flow -->
+    <section class="band band-chalk">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h2>Adding a client takes a minute</h2>
+          <p class="lead">Every connection starts on the client’s phone, expires automatically if unused, and leaves a clear audit trail.</p>
+        </div>
+
+        <ol class="process-list">
+          <li>
+            <span class="process-num">Step 1</span>
+            <span class="process-title">Your client generates a code</span>
+            <p>In the app, they pick your role and choose exactly what you may see. The code works once and expires after 10 minutes.</p>
+          </li>
+          <li>
+            <span class="process-num">Step 2</span>
+            <span class="process-title">You enter it on your portal</span>
+            <p>Type the code alongside your name so your client knows with certainty who is requesting access.</p>
+          </li>
+          <li>
+            <span class="process-num">Step 3</span>
+            <span class="process-title">Your client confirms</span>
+            <p>From that moment you see their shared progress live. They can inspect when you looked, change scopes, or revoke access at any time — and are asked to re-confirm every six months.</p>
+          </li>
+        </ol>
+
+        <div class="callout">
+          <h3>Read-only for now</h3>
+          <p>You can inspect everything your client chooses to share in real time, but you cannot edit their meal or training plan inside VITA yet. Opt-in plan editing is in development.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Plans for Professionals -->
+    <section class="band band-ink">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h2>Plans for independent professionals</h2>
+          <p class="lead">Start immediately and switch between Pro and Ultra whenever your roster changes. Each client keeps their own Vita subscription at €7.99 a month.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="tier-card is-featured">
+            <div class="stack">
+              <div class="tier-head">
+                <h3>Vita Pro</h3>
+                <p>For independent coaches, nutritionists, and cooks</p>
+              </div>
+              <p class="tier-price">&euro;24.99 <small>a month</small></p>
+              <ul class="tier-list">
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Up to 5 connected clients</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Live professional web dashboard</span></li>
+                <li><svg class="tier-check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Full VITA personal app included for yourself</span></li>
+              </ul>
+            </div>
+            <a href="contact.html#access" class="btn btn-primary">Request Vita Pro</a>
+          </div>
+
+          <div class="tier-card" style="background:var(--ink-surface);border-color:var(--ink-border-strong);color:var(--ink-text);">
+            <div class="stack">
+              <div class="tier-head">
+                <h3 style="color:var(--ink-text);">Vita Ultra</h3>
+                <p style="color:var(--ink-muted);">For busy practices and online coaching rosters</p>
+              </div>
+              <p class="tier-price" style="color:var(--ink-text);">&euro;57.99 <small style="color:var(--ink-muted);">a month</small></p>
+              <ul class="tier-list" style="border-top-color:var(--ink-border);">
+                <li style="color:var(--ink-text);"><svg class="tier-check" style="color:var(--emerald-mint);" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Up to 50 connected clients</span></li>
+                <li style="color:var(--ink-text);"><svg class="tier-check" style="color:var(--emerald-mint);" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Everything included in Vita Pro</span></li>
+                <li style="color:var(--ink-text);"><svg class="tier-check" style="color:var(--emerald-mint);" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg><span>Switch freely between Pro and Ultra anytime</span></li>
+              </ul>
+            </div>
+            <a href="contact.html#access" class="btn btn-secondary">Request Vita Ultra</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Vita Enterprise for Gyms (#gyms) -->
+    <section id="gyms" class="band band-chalk">
+      <div class="wrap stack-lg">
+        <div class="section-head-split">
+          <h2>Vita Enterprise, for gyms</h2>
+          <p class="lead">Give your coaches the professional portal and your members the VITA app under one straightforward contract. Starting from €127 a month.</p>
+        </div>
+
+        <div class="ledger-list">
+          <div class="ledger-item">
+            <div class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2"/><line x1="7" y1="9" x2="13" y2="9"/><line x1="7" y1="12.5" x2="11" y2="12.5"/></svg>
+            </div>
+            <div>
+              <h3>Sized to your facility</h3>
+              <p>We agree on the exact number of coaches, clients per coach, and member seats — bundled into one predictable price.</p>
+            </div>
+          </div>
+
+          <div class="ledger-item">
+            <div class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/><polyline points="9 11 16 4"/><polyline points="12 4 16 4 16 8"/></svg>
+            </div>
+            <div>
+              <h3>Roll out with two codes</h3>
+              <p>You receive one activation code for your coaching staff and one for your members. They enter the code and are active immediately.</p>
+            </div>
+          </div>
+
+          <div class="ledger-item">
+            <div class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="10" rx="2"/><line x1="2.5" y1="8.5" x2="17.5" y2="8.5"/></svg>
+            </div>
+            <div>
+              <h3>Card or invoice billing</h3>
+              <p>Pay monthly or yearly — by company card via Stripe or by invoice delivered by email.</p>
+            </div>
+          </div>
+
+          <div class="ledger-item">
+            <div class="ledger-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5L4 5v5c0 4 2.6 6.8 6 8 3.4-1.2 6-4 6-8V5l-6-2.5z"/></svg>
+            </div>
+            <div>
+              <h3>Private for every member</h3>
+              <p>Paying for a member’s seat never grants the gym access to their health data. Only a coach explicitly invited by the member sees what they choose to share.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <a href="contact.html#gyms" class="btn btn-primary">Talk to us about your gym</a>
+          <a href="pricing.html" class="btn btn-secondary">Compare all plans</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="brand-link" aria-label="VITA Home">
+          <img src="assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="pro.html">Coaches &amp; gyms</a>
+          <a href="pricing.html">Prices</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

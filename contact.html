@@ -1,50 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>Contact VITA</title>
-    <meta name="description" content="Get access to VITA, ask about a gym contract, become a partner, or ask for help.">
-    <link rel="stylesheet" href="assets/site.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Contact VITA — Talk to the team building it</title>
+  <meta name="description" content="Get access to VITA, ask about a gym contract, become a partner, or ask for help.">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <header>
-        <nav class="wrap" aria-label="Main">
-            <a href="index.html" class="logo"><img src="assets/logo.svg" alt="" width="30" height="30">VITA</a>
-            <a href="how-it-works.html">How it works</a>
-            <a href="pro.html">Coaches and gyms</a>
-            <a href="pricing.html">Prices</a>
-            <a href="blog.html">Blog</a>
-            <a href="contact.html" aria-current="page">Contact</a>
-            <a href="contact.html#access" class="btn">Get access</a>
-        </nav>
-    </header>
-    <main>
-<section><div class="wrap">
-            <h1>Talk to us</h1>
-            <p class="lead">There is no bot here. You write to the people who build VITA.</p>
-            <div class="cards">
-                <div class="card main" id="access"><h3>Get access</h3><p>VITA is not in the app stores yet, and we let people in step by step. Tell us if you have an iPhone or an Android phone, and if you want VITA for yourself or as a coach, nutritionist or cook.</p><p><a href="mailto:members@vitadevices.com?subject=I%20would%20like%20to%20use%20VITA">members@vitadevices.com</a></p></div>
-                <div class="card" id="gyms"><h3>Gyms and companies</h3><p>Tell us how many coaches and members you have. We come back to you with a price and answer your questions.</p><p><a href="mailto:members@vitadevices.com?subject=VITA%20for%20my%20gym">members@vitadevices.com</a></p></div>
-                <div class="card" id="partners"><h3>Partners</h3><p>Would you like to recommend VITA and earn a share? Tell us who your audience is and where we can find you.</p><p><a href="mailto:members@vitadevices.com?subject=VITA%20partner">members@vitadevices.com</a></p></div>
-                <div class="card"><h3>Help with your subscription</h3><p>Most things are quickest in the app, under Settings, Subscription. If something is wrong with a payment, write to us from the email address you use in VITA.</p><p><a href="mailto:members@vitadevices.com?subject=My%20VITA%20subscription">members@vitadevices.com</a></p></div>
-                <div class="card"><h3>Privacy</h3><p>Questions about your data, or a request to see, correct or delete it. <a href="privacy.html">Read how we handle your data</a>.</p><p><a href="mailto:privacy@vitadevices.com">privacy@vitadevices.com</a></p></div>
-                <div class="card"><h3>Technical questions</h3><p>Found a mistake or a security problem? Please tell us before you tell others, so we can fix it.</p><p><a href="mailto:tech@vitadevices.com">tech@vitadevices.com</a></p></div>
-            </div>
-            <div class="note warn"><p><strong>Please do not send card numbers or passwords by email.</strong> We will never ask for them.</p></div>
-        </div></section>
-    </main>
-    <footer>
-        <div class="wrap">
-            <nav aria-label="Footer">
-                <a href="index.html">Home</a> <a href="how-it-works.html">How it works</a> <a href="pro.html">Coaches and gyms</a> <a href="pricing.html">Prices</a> <a href="blog.html">Blog</a> <a href="contact.html">Contact</a> <a href="privacy.html">Privacy</a>
-            </nav>
-            <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
-            <p>© 2026 VITA Devices. Designed in Europe.</p>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="VITA Home">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band-subhero">
+      <div class="wrap">
+        <div class="section-head">
+          <h1>Talk to us</h1>
+          <p class="lead">There is no bot here. Every email goes directly to the people building VITA.</p>
         </div>
-    </footer>
+      </div>
+    </section>
+
+    <section class="band band-chalk">
+      <div class="wrap stack-lg">
+        <div class="contact-grid">
+          <article id="access" class="contact-card is-primary">
+            <div class="stack">
+              <h2>Get access</h2>
+              <p>VITA is not in the App Store or Google Play yet — we onboard new members step by step. Tell us whether you use an iPhone or an Android phone, and whether you want VITA for yourself or as a coach, nutritionist, or cook.</p>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:members@vitadevices.com?subject=I%20would%20like%20to%20use%20VITA" class="btn btn-primary btn-sm">Email members@vitadevices.com</a>
+              <button type="button" class="copy-email-btn" data-email="members@vitadevices.com">Copy email</button>
+            </div>
+          </article>
+
+          <article id="gyms" class="contact-card">
+            <div class="stack">
+              <h2>Gyms and companies</h2>
+              <p>Tell us roughly how many coaches and members you have. We reply with a tailored Enterprise quote and answer your questions directly.</p>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:members@vitadevices.com?subject=VITA%20for%20my%20gym" class="btn btn-secondary btn-sm">Email about Enterprise</a>
+              <button type="button" class="copy-email-btn" data-email="members@vitadevices.com">Copy email</button>
+            </div>
+          </article>
+
+          <article id="partners" class="contact-card">
+            <div class="stack">
+              <h2>Partners</h2>
+              <p>Would you like to recommend VITA and earn a 12-month share on subscriptions? Tell us who your audience is and where we can find your work.</p>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:members@vitadevices.com?subject=VITA%20partner" class="btn btn-secondary btn-sm">Apply as a partner</a>
+              <button type="button" class="copy-email-btn" data-email="members@vitadevices.com">Copy email</button>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <div class="stack">
+              <h2>Help with your subscription</h2>
+              <p>Most changes are fastest inside the app under Settings &rarr; Subscription. If something went wrong with a payment, write to us from the email address on your VITA account.</p>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:members@vitadevices.com?subject=My%20VITA%20subscription" class="btn btn-secondary btn-sm">Email billing support</a>
+              <button type="button" class="copy-email-btn" data-email="members@vitadevices.com">Copy email</button>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <div class="stack">
+              <h2>Privacy requests</h2>
+              <p>Questions about how your data is stored, or a GDPR request to inspect, correct, or delete your account. <a href="privacy.html">Read our privacy policy</a>.</p>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:privacy@vitadevices.com" class="btn btn-secondary btn-sm">Email privacy@vitadevices.com</a>
+              <button type="button" class="copy-email-btn" data-email="privacy@vitadevices.com">Copy email</button>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <div class="stack">
+              <h2>Technical &amp; security reports</h2>
+              <p>Spotted a bug, calculation edge case, or security issue? Please tell us privately first so we can investigate and fix it promptly.</p>
+            </div>
+            <div class="contact-actions">
+              <a href="mailto:tech@vitadevices.com" class="btn btn-secondary btn-sm">Email tech@vitadevices.com</a>
+              <button type="button" class="copy-email-btn" data-email="tech@vitadevices.com">Copy email</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout callout-warn">
+          <p><strong>Please do not send card numbers or passwords by email.</strong> We will never ask for them.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="brand-link" aria-label="VITA Home">
+          <img src="assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="pro.html">Coaches &amp; gyms</a>
+          <a href="pricing.html">Prices</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

@@ -1,1702 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="favicon.ico" sizes="48x48">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>Blog - VITA Devices | Building in Public</title>
-    <meta name="description" content="The diary of how VITA was built, week by week.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            /* Color Palette - Premium Dark Theme */
-            --primary: #10b981; /* vibrant emerald green */
-            --primary-light: #34d399;
-            --primary-dark: #059669;
-            --accent: #f59e0b; /* warm amber */
-            --background: #090d0c; /* dark warm green-gray */
-            --surface: #111816; /* deep surface */
-            --text-primary: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --text-light: #6b7280;
-            --border: rgba(255, 255, 255, 0.08);
-            --shadow: rgba(0, 0, 0, 0.4);
-            
-            /* Typography */
-            --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
-            --font-body: 'Inter', -apple-system, sans-serif;
-            
-            /* Spacing */
-            --space-xs: 0.5rem;
-            --space-sm: 1rem;
-            --space-md: 2rem;
-            --space-lg: 3rem;
-            --space-xl: 4rem;
-            
-            /* Border Radius */
-            --radius-sm: 6px;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            
-            /* Transitions */
-            --transition-fast: 150ms ease;
-            --transition-normal: 250ms ease;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            scroll-behavior: smooth;
-        }
-        
-        body {
-            font-family: var(--font-body);
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--text-primary);
-            background-color: var(--background);
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-        
-        h1, h2, h3, h4, h5, h6 {
-            font-family: var(--font-heading);
-            font-weight: 600;
-            line-height: 1.2;
-            margin-bottom: var(--space-md);
-        }
-        
-        h1 {
-            font-size: 2.5rem;
-            letter-spacing: -0.5px;
-        }
-        
-        h2 {
-            font-size: 2rem;
-            letter-spacing: -0.3px;
-        }
-        
-        h3 {
-            font-size: 1.375rem;
-        }
-        
-        p {
-            margin-bottom: var(--space-md);
-            color: var(--text-secondary);
-        }
-        
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 var(--space-md);
-        }
-        
-        section {
-            padding: var(--space-xl) 0;
-        }
-        
-        /* Header - Fixed with single navigation */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background-color: var(--surface);
-            z-index: 1000;
-            padding: 1rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: var(--primary);
-            text-decoration: none;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: var(--space-lg);
-            align-items: center;
-        }
-        
-        .nav-links a {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: color var(--transition-fast);
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .nav-links a.active {
-            color: var(--primary);
-            font-weight: 600;
-        }
-        
-        .nav-btn {
-            padding: 0.5rem 1.25rem;
-            background-color: var(--primary);
-            color: #0c0f0e;
-            font-weight: 600;
-            border-radius: var(--radius-sm);
-            font-size: 0.9rem;
-            transition: background-color var(--transition-fast);
-        }
-        
-        .nav-btn:hover {
-            background-color: var(--primary-light);
-        }
-        
-        /* Blog Hero */
-        .blog-hero {
-            padding-top: 6rem;
-            padding-bottom: var(--space-xl);
-            text-align: center;
-            background-color: var(--surface);
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .blog-hero h1 {
-            margin-bottom: var(--space-sm);
-        }
-        
-        .blog-hero p {
-            font-size: 1.125rem;
-            max-width: 600px;
-            margin: 0 auto var(--space-md);
-            color: var(--text-secondary);
-        }
-        
-        .update-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: var(--space-xs);
-            padding: 0.375rem 0.75rem;
-            background-color: rgba(45, 115, 111, 0.08);
-            color: var(--primary);
-            border-radius: var(--radius-full);
-            font-size: 0.875rem;
-            font-weight: 500;
-        }
-        
-        /* Mobile Navigation Toggle */
-        .mobile-nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 1100;
-            padding: 0.5rem;
-        }
-        
-        /* Blog Content */
-        .blog-container {
-            display: grid;
-            grid-template-columns: 1fr 300px;
-            gap: var(--space-lg);
-            align-items: start;
-        }
-        
-        @media (max-width: 900px) {
-            .blog-container {
-                grid-template-columns: 1fr;
-            }
-        }
-        
-        .blog-main {
-            max-width: 800px;
-        }
-        
-        /* Blog List */
-        .blog-list {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-lg);
-        }
-        
-        .blog-post {
-            background-color: var(--surface);
-            border-radius: var(--radius-md);
-            padding: var(--space-lg);
-            border: 1px solid var(--border);
-            transition: border-color var(--transition-fast), transform var(--transition-normal);
-            opacity: 0;
-            transform: translateY(20px);
-            animation: fadeInUp 0.6s ease forwards;
-        }
-        
-        @keyframes fadeInUp {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .blog-post:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-        
-        .post-header {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            margin-bottom: var(--space-md);
-        }
-        
-        .post-date {
-            font-size: 0.875rem;
-            color: var(--text-light);
-            font-weight: 500;
-        }
-        
-        .post-category {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--primary);
-            padding: 0.25rem 0.75rem;
-            background-color: rgba(45, 115, 111, 0.1);
-            border-radius: var(--radius-full);
-            cursor: pointer;
-            transition: background-color var(--transition-fast);
-        }
-        
-        .post-category:hover {
-            background-color: rgba(45, 115, 111, 0.15);
-        }
-        
-        .post-title {
-            margin-bottom: var(--space-sm);
-        }
-        
-        .post-title a {
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: color var(--transition-fast);
-        }
-        
-        .post-title a:hover {
-            color: var(--primary);
-        }
-        
-        .post-excerpt {
-            color: var(--text-secondary);
-            margin-bottom: var(--space-md);
-            font-size: 1rem;
-            line-height: 1.6;
-        }
-        
-        .post-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: var(--space-sm);
-            border-top: 1px solid var(--border);
-        }
-        
-        .read-time {
-            font-size: 0.875rem;
-            color: var(--text-light);
-        }
-        
-        .read-more {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.375rem;
-            transition: gap var(--transition-fast);
-        }
-        
-        .read-more:hover {
-            gap: 0.5rem;
-        }
-        
-        /* Sidebar */
-        .blog-sidebar {
-            position: sticky;
-            top: 6rem;
-        }
-        
-        .sidebar-section {
-            background-color: var(--surface);
-            border-radius: var(--radius-md);
-            padding: var(--space-lg);
-            border: 1px solid var(--border);
-            margin-bottom: var(--space-lg);
-        }
-        
-        .sidebar-section h3 {
-            font-size: 1.125rem;
-            margin-bottom: var(--space-md);
-            color: var(--text-primary);
-        }
-        
-        .newsletter-form {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-sm);
-        }
-        
-        .newsletter-form input {
-            padding: 0.75rem;
-            background-color: rgba(255, 255, 255, 0.05);
-            color: white;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            font-family: var(--font-body);
-            font-size: 0.95rem;
-            transition: border-color var(--transition-fast);
-        }
-        
-        .newsletter-form input:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-        
-        .newsletter-form button {
-            padding: 0.75rem;
-            background-color: var(--primary);
-            color: #0c0f0e;
-            border: none;
-            border-radius: var(--radius-sm);
-            font-family: var(--font-body);
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color var(--transition-fast);
-        }
-        
-        .newsletter-form button:hover {
-            background-color: var(--primary-light);
-        }
-        
-        .newsletter-note {
-            font-size: 0.8125rem;
-            color: var(--text-light);
-            margin-top: var(--space-xs);
-            line-height: 1.4;
-        }
-        
-        .categories-list {
-            list-style: none;
-        }
-        
-        .categories-list li {
-            margin-bottom: 0.5rem;
-        }
-        
-        .categories-list a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color var(--transition-fast);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            cursor: pointer;
-        }
-        
-        .categories-list a:hover,
-        .categories-list a.active {
-            color: var(--primary);
-            font-weight: 500;
-        }
-        
-        .categories-list a i {
-            color: var(--primary);
-            font-size: 0.875rem;
-        }
-        
-        .archive-list {
-            list-style: none;
-        }
-        
-        .archive-list li {
-            margin-bottom: 0.5rem;
-        }
-        
-        .archive-list a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color var(--transition-fast);
-            cursor: pointer;
-        }
-        
-        .archive-list a:hover,
-        .archive-list a.active {
-            color: var(--primary);
-            font-weight: 500;
-        }
-        
-        /* Newsletter Section */
-        .newsletter-section {
-            background-color: var(--surface);
-            border-radius: var(--radius-md);
-            padding: var(--space-lg);
-            border: 1px solid var(--border);
-            margin-top: var(--space-xl);
-        }
-        
-        .newsletter-content {
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-        
-        .newsletter-content h2 {
-            margin-bottom: var(--space-sm);
-        }
-        
-        .newsletter-content p {
-            margin-bottom: var(--space-md);
-        }
-        
-        /* Footer */
-        footer {
-            background-color: var(--primary-dark);
-            color: white;
-            padding: var(--space-xl) 0 var(--space-lg);
-            margin-top: var(--space-xl);
-        }
-        
-        .footer-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: var(--space-lg);
-        }
-        
-        .footer-logo {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.5rem;
-            color: white;
-            margin-bottom: var(--space-sm);
-        }
-        
-        .footer-links {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-sm);
-        }
-        
-        .footer-links a {
-            color: rgba(255, 255, 255, 0.8);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color var(--transition-fast);
-        }
-        
-        .footer-links a:hover {
-            color: white;
-        }
-        
-        .footer-copyright {
-            width: 100%;
-            text-align: center;
-            margin-top: var(--space-lg);
-            padding-top: var(--space-lg);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 0.875rem;
-        }
-        
-        /* Pagination */
-        .pagination {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: var(--space-sm);
-            margin-top: var(--space-xl);
-        }
-        
-        .pagination a {
-            padding: 0.5rem 1rem;
-            color: var(--text-secondary);
-            text-decoration: none;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            font-size: 0.95rem;
-            transition: all var(--transition-fast);
-            cursor: pointer;
-            min-width: 40px;
-            text-align: center;
-        }
-        
-        .pagination a:hover:not(.active):not(.disabled) {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
-        
-        .pagination a.active {
-            background-color: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-        
-        .pagination a.disabled {
-            color: var(--text-light);
-            cursor: not-allowed;
-            opacity: 0.5;
-        }
-        
-        .pagination a.disabled:hover {
-            border-color: var(--border);
-            color: var(--text-light);
-        }
-        
-        .pagination-info {
-            text-align: center;
-            margin-top: var(--space-sm);
-            color: var(--text-light);
-            font-size: 0.875rem;
-        }
-        
-        /* Active Filters */
-        .active-filters {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-sm);
-            margin-bottom: var(--space-lg);
-            align-items: center;
-        }
-        
-        .filter-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.375rem 0.75rem;
-            background-color: var(--primary);
-            color: white;
-            border-radius: var(--radius-full);
-            font-size: 0.875rem;
-            font-weight: 500;
-        }
-        
-        .filter-tag .remove-filter {
-            background: none;
-            border: none;
-            color: white;
-            cursor: pointer;
-            font-size: 0.875rem;
-            padding: 0 0.25rem;
-        }
-        
-        .clear-filters {
-            color: var(--primary);
-            text-decoration: none;
-            font-size: 0.875rem;
-            font-weight: 500;
-            cursor: pointer;
-        }
-        
-        .clear-filters:hover {
-            text-decoration: underline;
-        }
-        
-        .no-results {
-            text-align: center;
-            padding: var(--space-xl);
-            color: var(--text-light);
-        }
-        
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-            
-            h2 {
-                font-size: 1.75rem;
-            }
-            
-            h3 {
-                font-size: 1.25rem;
-            }
-            
-            section {
-                padding: var(--space-lg) 0;
-            }
-            
-            .blog-hero {
-                padding-top: 5rem;
-                padding-bottom: var(--space-lg);
-            }
-            
-            .blog-post {
-                padding: var(--space-md);
-            }
-            
-            /* Hide desktop nav on mobile */
-            .mobile-nav-toggle {
-                display: block;
-            }
-            
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100vh;
-                background-color: rgba(9, 13, 12, 0.95);
-                backdrop-filter: blur(20px);
-                border-left: 1px solid var(--border);
-                flex-direction: column;
-                justify-content: center;
-                gap: 2rem;
-                padding: 3rem;
-                transition: right 0.3s ease-in-out;
-                z-index: 1050;
-                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-            }
-            
-            .nav-links.active {
-                right: 0;
-            }
-            
-            .nav-links a {
-                font-size: 1.2rem;
-                width: 100%;
-                text-align: center;
-            }
-            
-            .nav-links .nav-btn {
-                width: 100%;
-                text-align: center;
-                padding: 0.75rem;
-            }
-
-            .footer-container {
-                flex-direction: column;
-                text-align: center;
-            }
-            
-            .footer-links {
-                align-items: center;
-            }
-        }
-        
-        @media (min-width: 769px) {
-            .mobile-nav-toggle {
-                display: none;
-            }
-            
-            .nav-links {
-                display: flex;
-            }
-        }
-        
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 var(--space-sm);
-            }
-            
-            h1 {
-                font-size: 1.75rem;
-            }
-            
-            h2 {
-                font-size: 1.5rem;
-            }
-            
-            .blog-post {
-                padding: var(--space-md);
-            }
-            
-            .post-header {
-                flex-wrap: wrap;
-            }
-            
-            .pagination {
-                flex-wrap: wrap;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Building VITA in Public — Weekly engineering diary</title>
+  <meta name="description" content="The week-by-week engineering diary of how VITA was built across 48 public updates.">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-    <header>
-        <div class="container header-container">
-            <a href="index.html" class="logo"><img src="assets/logo.svg" alt="" width="30" height="30" style="height:1.25em;width:auto;vertical-align:-.27em;margin-right:.28em;display:inline-block">VITA</a>
-            <button class="mobile-nav-toggle" aria-label="Toggle Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="nav-links">
-                <a href="index.html">Home</a>
-                <a href="how-it-works.html">How it works</a>
-                <a href="pro.html">Coaches and gyms</a>
-                <a href="blog.html" class="active">Blog</a>
-                <a href="contact.html">Contact</a>
-                <a href="privacy.html">Privacy</a>
-                <a href="pricing.html" class="nav-btn">Prices</a>
-            </div>
-        </div>
-    </header>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-    <!-- Blog Hero -->
-    <section class="blog-hero">
-        <div class="container">
-            <h1>Building VITA in Public</h1>
-            <p>The diary of how VITA was built, week by week. Older articles describe plans we have changed since, such as a kitchen device and an app that works offline. <a href="how-it-works.html" style="color: var(--primary);">See how VITA works now</a>.</p>
-            <div class="update-tag">
-                <i class="fas fa-rss"></i>
-                <span>Updates every Monday</span>
-            </div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="VITA Home">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="pricing.html">Prices</a>
+        <a href="blog.html" aria-current="page">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band-subhero">
+      <div class="wrap stack">
+        <div class="section-head">
+          <h1>Building VITA in public</h1>
+          <p class="lead">The week-by-week diary of how VITA was built across 48 engineering logs. Older entries document earlier directions we have changed since, such as dedicated kitchen hardware and an offline-only app. <a href="how-it-works.html">See how VITA works today</a>.</p>
         </div>
+      </div>
     </section>
 
-    <!-- Main Content -->
-    <section>
-        <div class="container blog-container">
-            <!-- Main Blog Posts -->
-            <div class="blog-main">
-                <!-- Active Filters -->
-                <div id="activeFilters" class="active-filters" style="display: none;">
-                    <span>Filtered by:</span>
-                </div>
-                
-                <!-- Blog List Container -->
-                <div class="blog-list" id="blogList">
-                    <!-- Articles will be loaded dynamically -->
-                </div>
+    <section class="band band-chalk">
+      <div class="wrap blog-shell">
+        <div class="stack">
+          <div id="activeFilterBar" style="display:none;align-items:center;gap:12px;flex-wrap:wrap;">
+            <span id="activeFilterText" style="font-size:0.9rem;font-weight:600;color:var(--chalk-text);"></span>
+            <button type="button" id="clearFiltersBtn" class="btn btn-secondary btn-sm">Clear filters</button>
+          </div>
 
-                <!-- No Results Message -->
-                <div id="noResults" class="no-results" style="display: none;">
-                    <h3>No articles found</h3>
-                    <p>Try a different filter or clear all filters.</p>
-                </div>
+          <div id="blogList" class="blog-list" aria-live="polite"></div>
 
-                <!-- Pagination -->
-                <div class="pagination" id="pagination">
-                    <!-- Pagination will be loaded dynamically -->
-                </div>
-                
-                <!-- Pagination Info -->
-                <div class="pagination-info" id="paginationInfo">
-                    <!-- Info will be loaded dynamically -->
-                </div>
-            </div>
+          <div id="noResults" class="callout" style="display:none;">
+            <h2 style="font-size:1.25rem;">No articles match that filter</h2>
+            <p>Try a different keyword or clear the active category and month filters.</p>
+          </div>
 
-            <!-- Sidebar -->
-            <div class="blog-sidebar">
-                <!-- Categories -->
-                <div class="sidebar-section">
-                    <h3>Categories</h3>
-                    <ul class="categories-list" id="categoriesList">
-                        <!-- Will be generated dynamically -->
-                    </ul>
-                </div>
-
-                <!-- Archive -->
-                <div class="sidebar-section">
-                    <h3>Archive</h3>
-                    <ul class="archive-list" id="archiveList">
-                        <!-- Will be generated dynamically -->
-                    </ul>
-                </div>
-            </div>
+          <div id="pagination" class="pagination" aria-label="Blog pages"></div>
+          <p id="paginationInfo" style="text-align:center;font-size:0.88rem;color:var(--chalk-subtle);"></p>
         </div>
+
+        <aside class="blog-sidebar" aria-label="Filter articles">
+          <div class="sidebar-box">
+            <h2 style="font-size:1.12rem;">Search diary</h2>
+            <label for="blogSearch" class="skip-link">Search articles</label>
+            <input id="blogSearch" type="search" class="sidebar-input" placeholder="Search 48 weekly posts">
+          </div>
+
+          <div class="sidebar-box">
+            <h2 style="font-size:1.12rem;">Archive by month</h2>
+            <ul id="archiveList" class="filter-links"></ul>
+          </div>
+
+          <div class="sidebar-box">
+            <h2 style="font-size:1.12rem;">Topics</h2>
+            <ul id="categoriesList" class="filter-links"></ul>
+          </div>
+        </aside>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-container">
-                <div>
-                    <div class="footer-logo"><img src="assets/logo.svg" alt="" width="30" height="30" style="height:1.25em;width:auto;vertical-align:-.27em;margin-right:.28em;display:inline-block">VITA</div>
-                    <p style="color: rgba(255, 255, 255, 0.8); max-width: 300px; font-size: 0.95rem;">
-                        Personal Health Intelligence for Your Home
-                    </p>
-                </div>
-                <div class="footer-links">
-                    <a href="index.html">Home</a>
-                    <a href="blog.html">Blog</a>
-                    <a href="contact.html">Contact</a>
-                    <a href="privacy.html">Privacy</a>
-                </div>
-            </div>
-            <div class="footer-copyright">
-                © VITA Devices | Designed in Europe | Building in Public since 2024
-            </div>
-        </div>
-    </footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="brand-link" aria-label="VITA Home">
+          <img src="assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="pro.html">Coaches &amp; gyms</a>
+          <a href="pricing.html">Prices</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
+    </div>
+  </footer>
 
-    <script>
-        const blogPosts = [
-            {
-                id: 48,
-                title: "Week 48: The Science-Based Goal Engine, GDPR Security Hardening, and Native Mobile UX (M0–M3)",
-                excerpt: "Delivering the deterministic Goal & Timeline Engine (Phases 1.1–2.6 + Option A), GDPR erasure tombstones, FEFO pantry deduction, Post-Workout Refuel slots, and the full M0–M3 Native Mobile UX Migration on Expo Router.",
-                date: "December 2, 2026",
-                category: "Goal Engine & Native Mobile",
-                readTime: "15 min read",
-                link: "blog/week-48.html",
-                archiveKey: "December 2026"
-            },
-            {
-                id: 47,
-                title: "Week 47: VITA Kitchen v4.3 — Live Culinary Intelligence, Custom Recipes, and the Off-Plan Rebalancer",
-                excerpt: "Shipping VITA Kitchen Culinary Intelligence v4.3 on Expo Go with zero fake state, real WebP recipe photography, closed-loop Groceries-to-Pantry sync, user custom recipes (TSK-KITCHEN-08), off-plan rebalancing (TSK-KITCHEN-09), and GDPR Art. 9 electrolyte gates.",
-                date: "November 25, 2026",
-                category: "Kitchen OS & Mobile UI",
-                readTime: "14 min read",
-                link: "blog/week-47.html",
-                archiveKey: "November 2026"
-            },
-            {
-                id: 46,
-                title: "Week 46: Unifying vitaGym and VITA Kitchen into One Multi-User Mobile OS",
-                excerpt: "Merging the 5-layer vitaGym engine and 5,632-exercise catalog into VITADEVICE, upgrading to Expo SDK 58 and React 19.3, promoting HMAC multi-user auth to platform core, and wiring a reactive Home-Gym-Kitchen event bus with universal voice.",
-                date: "November 18, 2026",
-                category: "Platform Unification",
-                readTime: "13 min read",
-                link: "blog/week-46.html",
-                archiveKey: "November 2026"
-            },
-            {
-                id: 45,
-                title: "Week 45: Standardizing 7,314 Recipes, Closing Quality Gates A–D, and Designing UI/UX v2.0",
-                excerpt: "Eliminating 7,444 intra-recipe ingredient duplicates across 7,314 recipes, passing Quality Gates A through D with 4,661 CIQUAL-grounded recipes, proving a 0.0 g 365-day mass reconciliation, and drafting UI/UX v2.0.",
-                date: "November 11, 2026",
-                category: "Data Quality & Architecture",
-                readTime: "13 min read",
-                link: "blog/week-45.html",
-                archiveKey: "November 2026"
-            },
-            {
-                id: 44,
-                title: "Week 44: 5,267 Global Recipes, 3,483 Classified CIQUAL Foods, and a 365-Day Stress Test",
-                excerpt: "Integrating Slice 1d slot repair, 1e inventory hardening, and 1f device security; ingesting 5,267 global recipes across 22 cuisines; bulk-classifying all 3,483 CIQUAL foods; and auditing a 365-day simulation across 30 personas.",
-                date: "November 4, 2026",
-                category: "Catalog & Longitudinal Audit",
-                readTime: "14 min read",
-                link: "blog/week-44.html",
-                archiveKey: "November 2026"
-            },
-            {
-                id: 43,
-                title: "Week 43: Weekly Planning, Grocery Math, and the Actual Release Boundary",
-                excerpt: "From 7×K schedule generation and deterministic search budgets to daily hard gates, exact-rational procurement, double-entry inventory, and timestamp-based cold-chain checks. Plus, what Rev27 Gate B signed off and what Slice 1d has not shipped.",
-                date: "October 28, 2026",
-                category: "Weekly Planning & Operations",
-                readTime: "15 min read",
-                link: "blog/week-43.html",
-                archiveKey: "October 2026"
-            },
-            {
-                id: 42,
-                title: "Week 42: Safety Across Days, Not Just One Plate",
-                excerpt: "Separate rolling windows for exposure, diversity, offal, and vitamin A; the EFSA methylmercury TWI versus VITA's planning budget; and what the M2 supplement simulation does and does not qualify.",
-                date: "October 21, 2026",
-                category: "Longitudinal Safety",
-                readTime: "14 min read",
-                link: "blog/week-42.html",
-                archiveKey: "October 2026"
-            },
-            {
-                id: 41,
-                title: "Week 41: From Source Ingredient to Materialized Meal",
-                excerpt: "Trace recipe ingestion and CIQUAL identity through gram-based components, marginal target reachability, a discrete portion grid, linear materialization, macro alignment, and the five-objective Pareto contract.",
-                date: "October 14, 2026",
-                category: "Recipe Data & Planning",
-                readTime: "14 min read",
-                link: "blog/week-41.html",
-                archiveKey: "October 2026"
-            },
-            {
-                id: 40,
-                title: "Week 40: Deriving Daily Targets Without Hiding Assumptions",
-                excerpt: "A code-level tour of the Mifflin-St Jeor baseline, net exercise energy, governed physiology and protein rules, the missing-FFM fallback, and the difference between a policy threshold and a universal constant.",
-                date: "October 7, 2026",
-                category: "Physiology & Planning",
-                readTime: "13 min read",
-                link: "blog/week-40.html",
-                archiveKey: "October 2026"
-            },
-            {
-                id: 39,
-                title: "Week 39: Freeze the Contract, Not the Release Claim",
-                excerpt: "Architecture freeze, executable code, regression evidence, synthetic qualification, runtime behavior, and release approval are separate gates. Here is what the M1 evidence actually establishes.",
-                date: "September 30, 2026",
-                category: "Engineering Governance",
-                readTime: "11 min read",
-                link: "blog/week-39.html",
-                archiveKey: "September 2026"
-            },
-            {
-                id: 38,
-                title: "Week 38: A Recipe Is a Backend Contract",
-                excerpt: "From normalized source artifacts to BASE, ADAPT, and COMPLETE: how CIQUAL identity, six-domain eligibility, bounded substitution, food-safety scaling limits, and materialized constraints fit together.",
-                date: "September 23, 2026",
-                category: "Recipe Data & Planning",
-                readTime: "14 min read",
-                link: "blog/week-38.html",
-                archiveKey: "September 2026"
-            },
-            {
-                id: 37,
-                title: "Week 37: Evidence-Bearing User Profiles",
-                excerpt: "Tenant isolation, consent and retention, citation gates, the three-authority publication fence, and an honest look at what the current profile stores encrypt.",
-                date: "September 16, 2026",
-                category: "User Governance",
-                readTime: "13 min read",
-                link: "blog/week-37.html",
-                archiveKey: "September 2026"
-            },
-            {
-                id: 36,
-                title: "Week 36: One Food Identity Across Databases",
-                excerpt: "We trace CIQUAL alim_code through four backend databases, compare report-era counts with live SQLite contents, and expose why NULL links and missing evidence must not pass as zero or safety.",
-                date: "September 9, 2026",
-                category: "Backend & Data Integrity",
-                readTime: "14 min read",
-                link: "blog/week-36.html",
-                archiveKey: "September 2026"
-            },
-            {
-                id: 35,
-                title: "Week 35: Separate Facts, Decisions, and Language",
-                excerpt: "A code-grounded map of classifier routing, sequential orchestration, read-only knowledge repositories, deterministic planning, and the evolution from scalar scoring to Pareto contracts.",
-                date: "September 2, 2026",
-                category: "Backend Architecture",
-                readTime: "13 min read",
-                link: "blog/week-35.html",
-                archiveKey: "September 2026"
-            },
-            {
-                id: 34,
-                title: "Week 34: Making Backend Retraining Practical on the Host",
-                excerpt: "Pre-tokenization and Pascal-compatible CUDA cut reported training-step time by 6.5× while parity checks guarded unchanged model semantics.",
-                date: "August 26, 2026",
-                category: "Backend Performance",
-                readTime: "10 min read",
-                link: "blog/week-34.html",
-                archiveKey: "August 2026"
-            },
-            {
-                id: 33,
-                title: "Week 33: Backend Integration - From Contracts to End-to-End Proof",
-                excerpt: "The backend voice and feedback-to-release paths were tested with 6/6 fast-contract checks and 18/18 Docker end-to-end scenarios.",
-                date: "August 17, 2026",
-                category: "Backend Integration",
-                readTime: "12 min read",
-                link: "blog/week-33.html",
-                archiveKey: "August 2026"
-            },
-            {
-                id: 32,
-                title: "Week 32: Designing VITA Mobile - Color, Type, and Screen Language",
-                excerpt: "A concrete mobile visual system from VITA's real palette and bundled artwork, with a purposeful font pairing, screen language, accessibility gates, and a two-week build order.",
-                date: "August 10, 2026",
-                category: "Mobile Visual System",
-                readTime: "12 min read",
-                link: "blog/week-32.html",
-                archiveKey: "August 2026"
-            },
-            {
-                id: 31,
-                title: "Week 31: VITA Onboarding - Scope, Sequence, and Trust",
-                excerpt: "We map VITA's real onboarding and voice boundaries, prioritize safety and privacy, and separate required profile inputs from preferences the app cannot yet use.",
-                date: "August 3, 2026",
-                category: "Mobile Product Design",
-                readTime: "14 min read",
-                link: "blog/week-31.html",
-                archiveKey: "August 2026"
-            },
-            {
-                id: 30,
-                title: "Week 30: End-to-End Acceptance and the Classifier's Final Release",
-                excerpt: "RC1.1 passed its 21-gate host-reference certification after v3.0.0 was rejected; physical ARM64 device performance remains unmeasured.",
-                date: "July 27, 2026",
-                category: "Release Acceptance",
-                readTime: "13 min read",
-                link: "blog/week-30.html",
-                archiveKey: "July 2026"
-            },
-            {
-                id: 29,
-                title: "Week 29: Shadow Feedback, Retraining, and Versioned Data Releases",
-                excerpt: "Corrections move through adjudication, contamination checks, immutable dataset promotion, isolated retraining, Gold gates, and compare-and-swap model publication.",
-                date: "July 20, 2026",
-                category: "MLOps & Data Lifecycle",
-                readTime: "12 min read",
-                link: "blog/week-29.html",
-                archiveKey: "July 2026"
-            },
+  <script src="assets/site.js" defer></script>
+  <script src="assets/blog-data.js" defer></script>
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      const posts = Array.isArray(window.VITA_BLOG_POSTS) ? window.VITA_BLOG_POSTS : [];
+      const PER_PAGE = 8;
+      let state = { page: 1, category: null, archive: null, query: "" };
 
-            {
-                id: 28,
-                title: "Week 28: Optimizing Meal Plans and Launching the Diagnostics Web GUI",
+      const listEl = document.getElementById("blogList");
+      const noResEl = document.getElementById("noResults");
+      const pagEl = document.getElementById("pagination");
+      const infoEl = document.getElementById("paginationInfo");
+      const catEl = document.getElementById("categoriesList");
+      const archEl = document.getElementById("archiveList");
+      const searchEl = document.getElementById("blogSearch");
+      const barEl = document.getElementById("activeFilterBar");
+      const barTxtEl = document.getElementById("activeFilterText");
+      const clearBtn = document.getElementById("clearFiltersBtn");
 
-                excerpt: "Building the deterministic meal plan optimizer, training ONNX intent classifiers, and launching a Streamlit control panel.",
-                date: "July 13, 2026",
-                category: "AI Engineering",
-                readTime: "8 min read",
-                link: "blog/week-28.html",
-                archiveKey: "July 2026"
-            },
-            {
-                id: 27,
-                title: "Week 27: Benchmarking Modular and Multi-Label Intent Models",
-                excerpt: "Candidate B scored 97.51% exact semantic match versus Candidate A's 75.11% on the 683-query fixture, but benchmark performance did not equal production certification.",
-                date: "July 6, 2026",
-                category: "Machine Learning & Evaluation",
-                readTime: "11 min read",
-                link: "blog/week-27.html",
-                archiveKey: "July 2026"
-            },
-            {
-                id: 26,
-                title: "Week 26: Ready for Closed Beta: Local AI in Your Pocket",
-                excerpt: "VITA reaches feature parity! Details on our on-device JEPA training, wearable integration, and grocery delivery monetization models.",
-                date: "June 29, 2026",
-                category: "Product Strategy",
-                readTime: "7 min read",
-                link: "blog/week-26.html",
-                archiveKey: "June 2026"
-            },
-            {
-                id: 25,
-                title: "Week 25: Training the Multi-Intent Detector and Span Segmenter",
-                excerpt: "We designed balanced detector and span-boundary splits, evaluated single-intent preservation and compound recall, and measured boundary precision, recall, F1, and IoU before full pipeline integration.",
-                date: "June 23, 2026",
-                category: "Machine Learning & NLU",
-                readTime: "10 min read",
-                link: "blog/week-25.html",
-                archiveKey: "June 2026"
-            },
-            {
-                id: 24,
-                title: "Week 24: Building the Multi-Intent Dataset and Training Candidate B",
-                excerpt: "We compiled a 45,000-sample corpus across frozen single-intent, compound, hard-negative, and cross-domain tiers, then trained and calibrated a seven-label DistilBERT candidate with a verified ONNX export.",
-                date: "June 16, 2026",
-                category: "Machine Learning & NLU",
-                readTime: "13 min read",
-                link: "blog/week-24.html",
-                archiveKey: "June 2026"
-            },
-            {
-                id: 23,
-                title: "Week 23: Designing the Multi-Intent Training Plan",
-                excerpt: "We designed a conservative detector and span-decomposition path that preserves the single-intent baseline, distinguishes true request boundaries from conjunctions, and defines safety and coverage checks before Week 24 data generation and training.",
-                date: "June 9, 2026",
-                category: "Machine Learning & NLU",
-                readTime: "10 min read",
-                link: "blog/week-23.html",
-                archiveKey: "June 2026"
-            },
-            {
-                id: 22,
-                title: "Week 22: When One Utterance Contains Multiple Requests",
-                excerpt: "We returned to the classifier and compared single-label, flat multi-label, and span-based approaches, discovering why a set of intent labels cannot preserve request spans or repeated intent instances.",
-                date: "June 2, 2026",
-                category: "Machine Learning & NLU",
-                readTime: "10 min read",
-                link: "blog/week-22.html",
-                archiveKey: "June 2026"
-            },
-            {
-                id: 21,
-                title: "Week 21: Building and Running the Expo Mobile Client",
-                excerpt: "We built the first Expo phone client for the full voice pipeline, using phone audio and computer-hosted services; LAN addressing, Android multipart upload, and audio lifecycle behavior were the main integration work.",
-                date: "May 26, 2026",
-                category: "Mobile Engineering",
-                readTime: "11 min read",
-                link: "blog/week-21.html",
-                archiveKey: "May 2026"
-            },
-            {
-                id: 20,
-                title: "Week 20: Choosing Expo for the Mobile Test Client",
-                excerpt: "We chose React Native with Expo for a fast Android and iOS test client, keeping STT, orchestration, models, and databases on the development computer while the phone handled the user-facing audio loop.",
-                date: "May 19, 2026",
-                category: "Mobile Architecture",
-                readTime: "11 min read",
-                link: "blog/week-20.html",
-                archiveKey: "May 2026"
-            },
-            {
-                id: 19,
-                title: "Week 26: Integrating Multi-Intent Routing and Passing Phase 3 Gates",
-                excerpt: "We connected detection, span segmentation, coreference, atomic classification, and safe clause dispositions, then verified non-regression, boundary integrity, unsupported-clause preservation, and dispatch safety.",
-                date: "May 12, 2026",
-                category: "Machine Learning & System Safety",
-                readTime: "12 min read",
-                link: "blog/week-19.html",
-                archiveKey: "May 2026"
-            },
-            {
-                id: 18,
-                title: "Week 18: Moving Tab Workflows into Page Controllers",
-                excerpt: "We moved each WebGUI tab's interaction flow into a controller that owns UI state, calls injected services, and delegates rendering to reusable components.",
-                date: "May 4, 2026",
-                category: "Software Architecture",
-                readTime: "10 min read",
-                link: "blog/week-18.html",
-                archiveKey: "May 2026"
-            },
-            {
-                id: 17,
-                title: "Week 17: Extracting Reusable WebGUI Components",
-                excerpt: "We moved transcript, intent, JSON, health, and latency rendering into reusable components while leaving application state and workflow decisions in the Streamlit monolith.",
-                date: "April 27, 2026",
-                category: "Software Architecture",
-                readTime: "9 min read",
-                link: "blog/week-17.html",
-                archiveKey: "April 2026"
-            },
-            {
-                id: 16,
-                title: "Week 16: Extracting Testable Application Services",
-                excerpt: "We moved recording, orchestration, training, and configuration workflows into pure Python services with typed DTOs and a shared WorkflowResult contract, testable without Streamlit or live containers.",
-                date: "April 20, 2026",
-                category: "Software Architecture",
-                readTime: "10 min read",
-                link: "blog/week-16.html",
-                archiveKey: "April 2026"
-            },
-            {
-                id: 15,
-                title: "Week 15: Moving HTTP Calls Behind API Clients",
-                excerpt: "We moved raw HTTP calls out of the Streamlit monolith and into explicit STT, classifier/orchestration, and TTS clients, while keeping the user workflows working against live containers.",
-                date: "April 13, 2026",
-                category: "Software Architecture",
-                readTime: "9 min read",
-                link: "blog/week-15.html",
-                archiveKey: "April 2026"
-            },
-            {
-                id: 14,
-                title: "Week 14: Establishing the WebGUI Foundation",
-                excerpt: "The first step after our Streamlit architecture plan: create the package scaffold, centralize configuration, and define typed state contracts without changing the working monolith.",
-                date: "April 7, 2026",
-                category: "Software Architecture",
-                readTime: "10 min read",
-                link: "blog/week-14.html",
-                archiveKey: "April 2026"
-            },
-            {
-                id: 13,
-                title: "Week 13: Designing the WebGUI Architecture",
-                excerpt: "After outgrowing the single-file Streamlit prototype, we designed a repository structure for the GUI and planned to implement its boundaries incrementally over Weeks 14–19.",
-                date: "March 30, 2026",
-                category: "Software Architecture",
-                readTime: "8 min read",
-                link: "blog/week-13.html",
-                archiveKey: "March 2026"
-            },
-            {
-                id: 12,
-                title: "Week 12: Building the VITA End-to-End Test Console",
-                excerpt: "How a single Streamlit app let us test VITA as a user from live speech through grounded answers and TTS, and exposed the limits of a monolithic test console.",
-                date: "March 23, 2026",
-                category: "Developer Tooling",
-                readTime: "9 min read",
-                link: "blog/week-12.html",
-                archiveKey: "March 2026"
-            },
-            {
-                id: 11,
-                title: "Week 11: The Hardware Pivot: RAM Scarcity, Cloud Costs, and the Phone",
-                excerpt: "Trade and shipping disruption, soaring RAM prices, and an uneconomical cloud-terminal plan pushed VITA from hardware toward a phone app, with a fully local path under 2GB emerging by week's end.",
-                date: "March 16, 2026",
-                category: "Product Strategy",
-                readTime: "5 min read",
-                link: "blog/week-11.html",
-                archiveKey: "March 2026"
-            },
-            {
-                id: 10,
-                title: "Week 10: Repeated Intent Decomposition: Handling Duplicate Intents in Compound Utterances",
-                excerpt: "Engineering clause-level span segmentation and a 12-rule semantic validation contract to handle duplicate same-intent queries without set-theoretic collapse.",
-                date: "March 9, 2026",
-                category: "Machine Learning & NLU",
-                readTime: "18 min read",
-                link: "blog/week-10.html",
-                archiveKey: "March 2026"
-            },
-            {
-                id: 9,
-                title: "Week 9: Training the BERT Intent Classifier: Concepts, Taxonomy, and MLOps Failures",
-                excerpt: "How we built the training pipeline for our single-intent BERT classifier: engineering concepts and taxonomy, overcoming CUDA driver hell and [CLS] context limits, and calibrating thresholds.",
-                date: "March 2, 2026",
-                category: "Machine Learning & MLOps",
-                readTime: "11 min read",
-                link: "blog/week-9.html",
-                archiveKey: "March 2026"
-            },
-            {
-                id: 8,
-                title: "Week 8: Eliminating Probabilistic Drift: The BERT Intent Classifier and Auditable Voice Pipeline",
-                excerpt: "Why generative LLMs cannot be trusted for deterministic intent routing, benchmarking 4 classifier architectures, and designing our sub-5ms BERT-powered auditable voice pipeline.",
-                date: "February 23, 2026",
-                category: "Machine Learning & System Safety",
-                readTime: "11 min read",
-                link: "blog/week-8.html",
-                archiveKey: "February 2026"
-            },
-            {
-                id: 7,
-                title: "Week 7: The Knowledge Federation: Ingesting Agribalyse, Statutory Allergens, and Clinical Hypersensitivities",
-                excerpt: "Federating 4 authoritative SQLite knowledge bases: how we ingested ADEME Agribalyse LCA footprints, statutory allergen registries, and EAACI pollen cross-reactivities into an auditable engine.",
-                date: "February 16, 2026",
-                category: "Knowledge Engineering & System Safety",
-                readTime: "10 min read",
-                link: "blog/week-7.html",
-                archiveKey: "February 2026"
-            },
-            {
-                id: 6,
-                title: "Week 6: Ground Truth Nutrition: CIQUAL Integration and Auditable Database APIs",
-                excerpt: "Integrating France's ANSES CIQUAL database into VITA: why European launch demands public government data, the SQLite FTS5 importer, and why we strictly forbid LLMs from writing SQL.",
-                date: "February 9, 2026",
-                category: "Nutrition Data & System Safety",
-                readTime: "8 min read",
-                link: "blog/week-6.html",
-                archiveKey: "February 2026"
-            },
-            {
-                id: 5,
-                title: "Week 5: The Hardware Dilemma: Switching to Orange Pi 5, Qwen 2.5 1.5B, and 250€ Economics",
-                excerpt: "Upgrading to the Rockchip RK3588S: wiring the 26-pin header, accelerating Qwen 2.5 1.5B to 18 tok/s, and wrestling with our 250€ retail unit economics.",
-                date: "February 2, 2026",
-                category: "Hardware & Unit Economics",
-                readTime: "7 min read",
-                link: "blog/week-5.html",
-                archiveKey: "February 2026"
-            },
-            {
-                id: 4,
-                title: "Week 4: The LLM Brain: From Prompt Bloat to Local Containerized Orchestration",
-                excerpt: "Tackling language understanding on the Raspberry Pi: why giant OpenAI prompts failed, our pivot to structured intent templates, and running local Qwen in Docker containers.",
-                date: "January 26, 2026",
-                category: "Local LLM & Systems",
-                readTime: "8 min read",
-                link: "blog/week-4.html",
-                archiveKey: "January 2026"
-            },
-            {
-                id: 3,
-                title: "Week 3: Voice In, Voice Out: From Signal Processing to Local Neural STT & TTS",
-                excerpt: "Bootstrapping VITA's voice engine on bare-metal Raspberry Pi 4: why classical DSP and robotic speech failed, our temporary cloud API baseline, and our breakthrough running faster-whisper and Piper TTS locally on the host.",
-                date: "January 19, 2026",
-                category: "Embedded AI & Audio",
-                readTime: "7 min read",
-                link: "blog/week-3.html",
-                archiveKey: "January 2026"
-            },
-            {
-                id: 2,
-                title: "Week 2: Setting up the Raspberry Pi 4 for Local AI",
-                excerpt: "Getting our hands dirty with the hardware: flashing OS images, testing audio capture with ALSA, and running baseline audio performance metrics on the Pi.",
-                date: "January 12, 2026",
-                category: "Hardware Architecture",
-                readTime: "6 min read",
-                link: "blog/week-2.html",
-                archiveKey: "January 2026"
-            },
-            {
-                id: 1,
-                title: "Week 1: Initiating VITA: The Vision for a Personal Health Device",
-                excerpt: "We are bootstrapping VITA: an offline personal kitchen assistant device. Why we decided to build physical hardware and our initial planning with the Raspberry Pi 4.",
-                date: "January 5, 2026",
-                category: "Vision",
-                readTime: "5 min read",
-                link: "blog/week-1.html",
-                archiveKey: "January 2026"
-            }
-        ];
+      const escapeHtml = (s) =>
+        String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
 
-        // Configuration
-        const ITEMS_PER_PAGE = 5;
-        let currentPage = 1;
-        let currentFilter = { type: null, value: null };
+      function getFiltered() {
+        const q = state.query.trim().toLowerCase();
+        return posts.filter((p) => {
+          if (state.category && p.category !== state.category) return false;
+          if (state.archive && p.archiveKey !== state.archive) return false;
+          if (q && !(p.title + " " + p.excerpt + " " + p.category).toLowerCase().includes(q)) return false;
+          return true;
+        });
+      }
 
-        // Initialize when DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            initBlog();
+      function renderSidebars() {
+        const cats = new Map();
+        const archs = new Map();
+        posts.forEach((p) => {
+          cats.set(p.category, (cats.get(p.category) || 0) + 1);
+          archs.set(p.archiveKey, (archs.get(p.archiveKey) || 0) + 1);
         });
 
-        function initBlog() {
-            // Generate categories list
-            generateCategories();
-            
-            // Generate archive list
-            generateArchive();
-            
-            // Render first page
-            renderBlogPosts();
-            
-            // Setup event listeners
-            setupEventListeners();
+        archEl.innerHTML = Array.from(archs.entries())
+          .map(
+            ([k, n]) =>
+              `<li><button type="button" class="${state.archive === k ? "is-active" : ""}" data-archive="${escapeHtml(k)}"><span>${escapeHtml(k)}</span><span class="mono">${n}</span></button></li>`
+          )
+          .join("");
+
+        catEl.innerHTML = Array.from(cats.entries())
+          .map(
+            ([k, n]) =>
+              `<li><button type="button" class="${state.category === k ? "is-active" : ""}" data-cat="${escapeHtml(k)}"><span>${escapeHtml(k)}</span><span class="mono">${n}</span></button></li>`
+          )
+          .join("");
+
+        archEl.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.archive = state.archive === b.dataset.archive ? null : b.dataset.archive;
+            state.page = 1;
+            render();
+          });
+        });
+
+        catEl.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.category = state.category === b.dataset.cat ? null : b.dataset.cat;
+            state.page = 1;
+            render();
+          });
+        });
+      }
+
+      function render() {
+        const filtered = getFiltered();
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+        if (state.page > totalPages) state.page = totalPages;
+
+        const parts = [];
+        if (state.category) parts.push("Topic: " + state.category);
+        if (state.archive) parts.push("Month: " + state.archive);
+        if (state.query.trim()) parts.push('Search: "' + state.query.trim() + '"');
+        if (parts.length) {
+          barEl.style.display = "flex";
+          barTxtEl.textContent = parts.join(" · ") + " (" + filtered.length + " matching)";
+        } else {
+          barEl.style.display = "none";
         }
 
-        function generateCategories() {
-            const categories = [...new Set(blogPosts.map(post => post.category))];
-            const categoriesList = document.getElementById('categoriesList');
-            
-            // Add "All" category
-            const allLi = document.createElement('li');
-            const allLink = document.createElement('a');
-            allLink.textContent = 'All Categories';
-            allLink.href = '#';
-            allLink.dataset.category = 'all';
-            allLink.classList.add('active');
-            allLink.addEventListener('click', (e) => {
-                e.preventDefault();
-                setCategoryFilter('all');
-            });
-            allLi.appendChild(allLink);
-            categoriesList.appendChild(allLi);
-            
-            // Add each category
-            categories.forEach(category => {
-                const li = document.createElement('li');
-                const a = document.createElement('a');
-                a.innerHTML = `<i class="fas fa-${getCategoryIcon(category)}"></i> ${category}`;
-                a.href = '#';
-                a.dataset.category = category;
-                a.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    setCategoryFilter(category);
-                });
-                li.appendChild(a);
-                categoriesList.appendChild(li);
-            });
+        if (!filtered.length) {
+          listEl.innerHTML = "";
+          noResEl.style.display = "grid";
+          pagEl.innerHTML = "";
+          infoEl.textContent = "";
+          renderSidebars();
+          return;
         }
 
-        function getCategoryIcon(category) {
-            const icons = {
-                'Vision': 'eye',
-                'AI Architecture': 'brain',
-                'AI Engineering': 'brain',
-                'Technology': 'server',
-                'Data Science': 'chart-line',
-                'Nutrition Science': 'utensils',
-                'Company': 'building',
-                'Hardware Architecture': 'microchip',
-                'Software Architecture': 'code',
-                'Mobile Engineering': 'mobile-screen-button',
-                'Product Strategy': 'compass'
-            };
-            return icons[category] || 'file-lines';
-        }
+        noResEl.style.display = "none";
+        const start = (state.page - 1) * PER_PAGE;
+        const slice = filtered.slice(start, start + PER_PAGE);
 
-        function generateArchive() {
-            const archives = [...new Set(blogPosts.map(post => post.archiveKey))];
-            const archiveList = document.getElementById('archiveList');
-            
-            // Add "All" archive
-            const allLi = document.createElement('li');
-            const allLink = document.createElement('a');
-            allLink.textContent = 'All Dates';
-            allLink.href = '#';
-            allLink.dataset.archive = 'all';
-            allLink.classList.add('active');
-            allLink.addEventListener('click', (e) => {
-                e.preventDefault();
-                setArchiveFilter('all');
-            });
-            allLi.appendChild(allLink);
-            archiveList.appendChild(allLi);
-            
-            // Add each archive
-            archives.forEach(archive => {
-                const li = document.createElement('li');
-                const a = document.createElement('a');
-                a.textContent = archive;
-                a.href = '#';
-                a.dataset.archive = archive;
-                a.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    setArchiveFilter(archive);
-                });
-                li.appendChild(a);
-                archiveList.appendChild(li);
-            });
-        }
+        listEl.innerHTML = slice
+          .map(
+            (p) => `
+          <article class="blog-post">
+            <div class="post-meta">
+              <span class="post-date">${escapeHtml(p.date)}</span>
+              <button type="button" class="post-category" data-cat="${escapeHtml(p.category)}">${escapeHtml(p.category)}</button>
+            </div>
+            <h2 class="post-title" style="font-size:1.4rem;"><a href="${escapeHtml(p.link)}">${escapeHtml(p.title)}</a></h2>
+            <p>${escapeHtml(p.excerpt)}</p>
+            <div class="post-footer">
+              <span class="mono" style="color:var(--chalk-subtle);font-size:0.84rem;">${escapeHtml(p.readTime)}</span>
+              <a href="${escapeHtml(p.link)}" style="font-weight:600;">Read article</a>
+            </div>
+          </article>`
+          )
+          .join("");
 
-        function setCategoryFilter(category) {
-            currentFilter = { type: 'category', value: category };
-            currentPage = 1;
-            updateActiveFilters();
-            updateCategoryActiveState(category);
-            renderBlogPosts();
-        }
+        listEl.querySelectorAll(".post-category").forEach((b) => {
+          b.addEventListener("click", () => {
+            state.category = b.dataset.cat;
+            state.page = 1;
+            render();
+          });
+        });
 
-        function setArchiveFilter(archive) {
-            currentFilter = { type: 'archive', value: archive };
-            currentPage = 1;
-            updateActiveFilters();
-            updateArchiveActiveState(archive);
-            renderBlogPosts();
+        let pagHtml = `<button type="button" data-page="${state.page - 1}" ${state.page === 1 ? "disabled" : ""}>Prev</button>`;
+        for (let i = 1; i <= totalPages; i++) {
+          pagHtml += `<button type="button" data-page="${i}" class="${i === state.page ? "is-active" : ""}">${i}</button>`;
         }
+        pagHtml += `<button type="button" data-page="${state.page + 1}" ${state.page === totalPages ? "disabled" : ""}>Next</button>`;
+        pagEl.innerHTML = pagHtml;
 
-        function updateCategoryActiveState(activeCategory) {
-            document.querySelectorAll('#categoriesList a').forEach(link => {
-                link.classList.remove('active');
-                if (link.dataset.category === activeCategory) {
-                    link.classList.add('active');
-                }
-            });
-            
-            // Also update archive links
-            document.querySelectorAll('#archiveList a').forEach(link => {
-                link.classList.remove('active');
-                if (link.dataset.archive === 'all') {
-                    link.classList.add('active');
-                }
-            });
-        }
-
-        function updateArchiveActiveState(activeArchive) {
-            document.querySelectorAll('#archiveList a').forEach(link => {
-                link.classList.remove('active');
-                if (link.dataset.archive === activeArchive) {
-                    link.classList.add('active');
-                }
-            });
-            
-            // Also update category links
-            document.querySelectorAll('#categoriesList a').forEach(link => {
-                link.classList.remove('active');
-                if (link.dataset.category === 'all') {
-                    link.classList.add('active');
-                }
-            });
-        }
-
-        function getFilteredPosts() {
-            let filtered = [...blogPosts];
-            
-            if (currentFilter.type === 'category' && currentFilter.value !== 'all') {
-                filtered = filtered.filter(post => post.category === currentFilter.value);
-            } else if (currentFilter.type === 'archive' && currentFilter.value !== 'all') {
-                filtered = filtered.filter(post => post.archiveKey === currentFilter.value);
+        pagEl.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            const p = Number(b.dataset.page);
+            if (p >= 1 && p <= totalPages) {
+              state.page = p;
+              render();
+              window.scrollTo({ top: 0, behavior: "smooth" });
             }
-            
-            return filtered;
-        }
+          });
+        });
 
-        function renderBlogPosts() {
-            const blogList = document.getElementById('blogList');
-            const pagination = document.getElementById('pagination');
-            const paginationInfo = document.getElementById('paginationInfo');
-            const noResults = document.getElementById('noResults');
-            
-            // Clear existing content
-            blogList.innerHTML = '';
-            pagination.innerHTML = '';
-            paginationInfo.innerHTML = '';
-            
-            // Get filtered posts
-            const filteredPosts = getFilteredPosts();
-            
-            // Show no results message if no posts
-            if (filteredPosts.length === 0) {
-                noResults.style.display = 'block';
-                return;
-            }
-            
-            noResults.style.display = 'none';
-            
-            // Calculate pagination
-            const totalPages = Math.ceil(filteredPosts.length / ITEMS_PER_PAGE);
-            const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-            const endIndex = Math.min(startIndex + ITEMS_PER_PAGE, filteredPosts.length);
-            const pagePosts = filteredPosts.slice(startIndex, endIndex);
-            
-            // Render posts with staggered animation
-            pagePosts.forEach((post, index) => {
-                const article = createBlogPostElement(post, index);
-                blogList.appendChild(article);
-            });
-            
-            // Render pagination
-            renderPagination(totalPages, pagination);
-            
-            // Render pagination info
-            paginationInfo.textContent = `Showing ${startIndex + 1}-${endIndex} of ${filteredPosts.length} articles`;
-        }
+        const end = Math.min(start + PER_PAGE, filtered.length);
+        infoEl.textContent = `Showing ${start + 1}–${end} of ${filtered.length} weekly articles`;
+        renderSidebars();
+      }
 
-        function createBlogPostElement(post, index) {
-            const article = document.createElement('article');
-            article.className = 'blog-post';
-            article.style.animationDelay = `${index * 0.1}s`;
-            
-            article.innerHTML = `
-                <div class="post-header">
-                    <span class="post-date">${post.date}</span>
-                    <span class="post-category" data-category="${post.category}">${post.category}</span>
-                </div>
-                <div class="post-title">
-                    <h3><a href="${post.link}">${post.title}</a></h3>
-                </div>
-                <p class="post-excerpt">${post.excerpt}</p>
-                <div class="post-footer">
-                    <span class="read-time">${post.readTime}</span>
-                    <a href="${post.link}" class="read-more">
-                        Read article
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                </div>
-            `;
-            
-            // Add click event to category tag
-            const categoryTag = article.querySelector('.post-category');
-            categoryTag.addEventListener('click', () => {
-                setCategoryFilter(post.category);
-            });
-            
-            return article;
-        }
+      searchEl.addEventListener("input", () => {
+        state.query = searchEl.value;
+        state.page = 1;
+        render();
+      });
 
-        function renderPagination(totalPages, container) {
-            if (totalPages <= 1) return;
-            
-            // Previous button
-            const prevLink = document.createElement('a');
-            prevLink.innerHTML = '<i class="fas fa-chevron-left"></i>';
-            prevLink.title = 'Previous page';
-            if (currentPage === 1) {
-                prevLink.classList.add('disabled');
-            } else {
-                prevLink.addEventListener('click', () => {
-                    currentPage--;
-                    renderBlogPosts();
-                });
-            }
-            container.appendChild(prevLink);
-            
-            // Page numbers
-            for (let i = 1; i <= totalPages; i++) {
-                const pageLink = document.createElement('a');
-                pageLink.textContent = i;
-                if (i === currentPage) {
-                    pageLink.classList.add('active');
-                } else {
-                    pageLink.addEventListener('click', () => {
-                        currentPage = i;
-                        renderBlogPosts();
-                    });
-                }
-                container.appendChild(pageLink);
-            }
-            
-            // Next button
-            const nextLink = document.createElement('a');
-            nextLink.innerHTML = '<i class="fas fa-chevron-right"></i>';
-            nextLink.title = 'Next page';
-            if (currentPage === totalPages) {
-                nextLink.classList.add('disabled');
-            } else {
-                nextLink.addEventListener('click', () => {
-                    currentPage++;
-                    renderBlogPosts();
-                });
-            }
-            container.appendChild(nextLink);
-        }
+      clearBtn.addEventListener("click", () => {
+        state = { page: 1, category: null, archive: null, query: "" };
+        searchEl.value = "";
+        render();
+      });
 
-        function updateActiveFilters() {
-            const activeFilters = document.getElementById('activeFilters');
-            activeFilters.innerHTML = '<span>Filtered by:</span>';
-            
-            if (currentFilter.type && currentFilter.value !== 'all') {
-                const filterTag = document.createElement('div');
-                filterTag.className = 'filter-tag';
-                filterTag.innerHTML = `
-                    ${currentFilter.type === 'category' ? 'Category:' : 'Date:'} ${currentFilter.value}
-                    <button class="remove-filter" onclick="clearFilters()">×</button>
-                `;
-                activeFilters.appendChild(filterTag);
-                activeFilters.style.display = 'flex';
-                
-                const clearAll = document.createElement('a');
-                clearAll.className = 'clear-filters';
-                clearAll.textContent = 'Clear all';
-                clearAll.onclick = clearFilters;
-                activeFilters.appendChild(clearAll);
-            } else {
-                activeFilters.style.display = 'none';
-            }
-        }
-
-        function clearFilters() {
-            currentFilter = { type: null, value: null };
-            currentPage = 1;
-            updateActiveFilters();
-            updateCategoryActiveState('all');
-            updateArchiveActiveState('all');
-            renderBlogPosts();
-        }
-
-        function setupEventListeners() {
-            // Mobile menu toggle
-            const mobileToggle = document.querySelector('.mobile-nav-toggle');
-            const navLinks = document.querySelector('.nav-links');
-            
-            if (mobileToggle && navLinks) {
-                mobileToggle.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    navLinks.classList.toggle('active');
-                    const icon = mobileToggle.querySelector('i');
-                    if (navLinks.classList.contains('active')) {
-                        icon.className = 'fas fa-times';
-                    } else {
-                        icon.className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close mobile menu when clicking outside
-                document.addEventListener('click', (e) => {
-                    if (!navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close mobile menu on link click
-                navLinks.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    });
-                });
-            }
-        }
-
-    </script>
+      render();
+    });
+  </script>
 </body>
 </html>
