@@ -31,7 +31,7 @@
 
 ## Structural & Interaction Conventions
 
-- **Unified Chrome:** 72px sticky header with official VITA Interlock logo (`assets/logo.svg`), 5 primary links, single `Get access` CTA, and accessible mobile drawer (`#mobileDrawer`, Escape dismiss, 44px touch targets) shared identically across all 7 pages.
+- **Unified Chrome:** 72px sticky header with official VITA Interlock logo (`assets/logo.svg`), 5 primary links, `Log in` (opens `app.vitadevices.com/login/`, where the account lives) next to the single `Get access` CTA, and accessible mobile drawer (`#mobileDrawer`, Escape dismiss, 44px touch targets) shared identically across all 7 pages.
 - **Signature Interactions (`assets/site.js`):**
   1. Hero Closed-Loop Live Instrument (`#closedLoopDemo`): switches `Rest day` / `Upper body` / `Leg day` / `60m run` and updates daily kcal, delta, macros, and meal portions in real time.
   2. Deterministic Food Rule Tester (`#foodRuleTester`): tests allergy, halal, coeliac, and air-fryer rules on a sample dish.
