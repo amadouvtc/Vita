@@ -1,621 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../favicon.ico" sizes="48x48">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <title>Week 5: The Hardware Dilemma: Switching to Orange Pi 5, Qwen 2.5 1.5B, and 250€ Economics | VITA Blog</title>
-    <meta name="description" content="Upgrading VITA's compute to the Orange Pi 5 (RK3588S): wiring the 26-pin GPIO header, accelerating Qwen 2.5 1.5B to 18.6 tok/s, sub-1.4s voice turnaround, and confronting the 250€ unit economics dilemma.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #10b981; /* bright emerald green */
-            --primary-light: #34d399;
-            --primary-dark: #059669;
-            --accent: #f59e0b; /* amber */
-            --accent-cyan: #06b6d4; /* cyan */
-            --danger: #ef4444; /* red */
-            --background: #090d0c; /* dark warm green-gray */
-            --surface: #111816; /* deep surface */
-            --surface-hover: #16201d;
-            --surface-card: #131d1a;
-            --text-primary: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --text-light: #6b7280;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-highlight: rgba(16, 185, 129, 0.25);
-            --shadow: rgba(0, 0, 0, 0.4);
-            --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
-            --font-body: 'Inter', -apple-system, sans-serif;
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --transition-normal: 250ms ease;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: var(--font-body);
-            background-color: var(--background);
-            color: var(--text-primary);
-            line-height: 1.7;
-            padding-top: 6rem;
-        }
-        
-        h1, h2, h3, h4 {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 1.2rem;
-        }
-        
-        h1 {
-            font-size: 2.35rem;
-            line-height: 1.25;
-        }
-        
-        h2 {
-            font-size: 1.65rem;
-            margin-top: 2.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.6rem;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        h2 i {
-            color: var(--primary);
-            font-size: 1.3rem;
-        }
-        
-        h3 {
-            font-size: 1.25rem;
-            margin-top: 1.75rem;
-            color: var(--primary-light);
-        }
-        
-        p {
-            margin-bottom: 1.5rem;
-            color: var(--text-secondary);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-        
-        /* Header - Glassmorphic */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(9, 13, 12, 0.85);
-            backdrop-filter: blur(12px);
-            z-index: 1000;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.6rem;
-            color: var(--primary);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        
-        .nav-links a {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color var(--transition-normal);
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .nav-links a.active {
-            color: var(--primary);
-            font-weight: 600;
-        }
-        
-        .nav-btn {
-            padding: 0.6rem 1.25rem;
-            background-color: var(--primary);
-            color: #0c0f0e !important;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background-color var(--transition-normal);
-        }
-        
-        .nav-btn:hover {
-            background-color: var(--primary-light);
-        }
-
-        /* Mobile Navigation Toggle */
-        .mobile-nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 1100;
-            padding: 0.5rem;
-        }
-        
-        /* Layout Grid */
-        .layout-grid {
-            display: grid;
-            grid-template-columns: 1fr 340px;
-            gap: 3rem;
-            margin: 2rem 0 5rem 0;
-        }
-        
-        @media (max-width: 900px) {
-            .layout-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-        
-        /* Article Header */
-        .article-meta {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-        
-        .article-category {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--primary-light);
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid var(--border-highlight);
-        }
-        
-        .article-date {
-            font-size: 0.875rem;
-            color: var(--text-light);
-        }
-        
-        .article-body {
-            font-size: 1.05rem;
-        }
-        
-        .article-body code {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 0.2rem 0.45rem;
-            border-radius: 4px;
-            color: var(--accent);
-            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-            font-size: 0.92rem;
-        }
-
-        /* Modern Pre/Code Styling */
-        .code-container {
-            margin: 1.75rem 0;
-            background-color: #070b0a;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-        }
-
-        .code-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #111a17;
-            padding: 0.6rem 1.25rem;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            font-family: monospace;
-        }
-
-        .code-header .lang-badge {
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--primary-light);
-            padding: 0.15rem 0.5rem;
-            border-radius: 4px;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-        }
-
-        .code-header .file-name {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: #d1d5db;
-        }
-
-        pre {
-            padding: 1.25rem;
-            overflow-x: auto;
-            color: #e5e7eb;
-            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-            font-size: 0.88rem;
-            line-height: 1.55;
-        }
-
-        pre code {
-            background: transparent !important;
-            padding: 0 !important;
-            color: inherit !important;
-            font-size: inherit !important;
-        }
-
-        /* Callout Boxes */
-        .callout-box {
-            background: var(--surface-card);
-            border-left: 4px solid var(--primary);
-            border-radius: var(--radius-sm);
-            padding: 1.25rem 1.5rem;
-            margin: 2rem 0;
-            border-top: 1px solid var(--border);
-            border-right: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .callout-box.warning {
-            border-left-color: var(--accent);
-            background: rgba(245, 158, 11, 0.05);
-        }
-
-        .callout-box.danger {
-            border-left-color: var(--danger);
-            background: rgba(239, 68, 68, 0.05);
-        }
-
-        .callout-box h4 {
-            margin-bottom: 0.5rem;
-            font-size: 1.05rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .callout-box p {
-            margin-bottom: 0;
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-        }
-
-        /* Metric & Feature Cards */
-        .hardware-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-            margin: 2rem 0;
-        }
-
-        .hw-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
-            transition: transform var(--transition-normal), border-color var(--transition-normal);
-        }
-
-        .hw-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--border-highlight);
-        }
-
-        .hw-card .icon-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: rgba(16, 185, 129, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-light);
-            font-size: 1.25rem;
-            margin-bottom: 1rem;
-        }
-
-        .hw-card h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .hw-card p {
-            font-size: 0.88rem;
-            margin-bottom: 0.75rem;
-            line-height: 1.5;
-        }
-
-        .hw-card .specs {
-            font-size: 0.8rem;
-            color: var(--primary-light);
-            font-weight: 500;
-            font-family: monospace;
-            background: rgba(16, 185, 129, 0.08);
-            padding: 0.3rem 0.6rem;
-            border-radius: 6px;
-            display: inline-block;
-        }
-
-        /* Modern Tables */
-        .table-responsive {
-            overflow-x: auto;
-            margin: 2rem 0;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.92rem;
-            background: var(--surface);
-        }
-
-        thead th {
-            background: #131c19;
-            color: var(--primary-light);
-            padding: 0.9rem 1.2rem;
-            font-weight: 600;
-            border-bottom: 2px solid var(--primary-dark);
-            white-space: nowrap;
-        }
-
-        tbody td {
-            padding: 0.85rem 1.2rem;
-            border-bottom: 1px solid var(--border);
-            color: var(--text-secondary);
-        }
-
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        tbody tr:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .badge-status {
-            display: inline-block;
-            padding: 0.2rem 0.55rem;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .status-fail { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-        .status-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
-        .status-pass { background: rgba(16, 185, 129, 0.2); color: var(--primary-light); border: 1px solid rgba(16, 185, 129, 0.3); }
-
-        .badge-pin {
-            display: inline-block;
-            padding: 0.2rem 0.5rem;
-            border-radius: 4px;
-            font-weight: 700;
-            font-family: monospace;
-            font-size: 0.82rem;
-        }
-        .pin-power { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-        .pin-gnd { background: rgba(156, 163, 175, 0.2); color: #d1d5db; border: 1px solid rgba(156, 163, 175, 0.3); }
-        .pin-i2s { background: rgba(16, 185, 129, 0.2); color: var(--primary-light); border: 1px solid rgba(16, 185, 129, 0.3); }
-        .pin-gpio { background: rgba(6, 182, 212, 0.2); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.3); }
-
-        /* Diagram Containers */
-        .diagram-container {
-            margin: 2.25rem 0;
-            background: #0d1412;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
-            box-shadow: 0 10px 30px var(--shadow);
-            text-align: center;
-        }
-
-        .diagram-caption {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            margin-top: 1rem;
-            font-style: italic;
-        }
-
-        /* Metric comparison strip */
-        .metrics-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1rem;
-            margin: 2rem 0;
-        }
-
-        .metric-stat {
-            background: var(--surface-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 1.25rem;
-            text-align: center;
-        }
-
-        .metric-stat .num {
-            font-size: 1.9rem;
-            font-weight: 700;
-            color: var(--primary);
-            font-family: var(--font-heading);
-            display: block;
-        }
-
-        .metric-stat .num.warn {
-            color: var(--danger);
-        }
-
-        .metric-stat .label {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 0.25rem;
-        }
-        
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            transition: gap var(--transition-normal);
-        }
-        
-        .back-link:hover {
-            gap: 0.75rem;
-        }
-        
-        /* Sidebar */
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-        
-        .sidebar-widget {
-            background-color: var(--surface);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-        }
-        
-        .sidebar-widget h3 {
-            font-size: 1.15rem;
-            margin-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-        }
-        
-        .subscribe-form input {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: white;
-            margin-bottom: 0.75rem;
-        }
-        
-        .subscribe-form button {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: var(--primary);
-            color: #0c0f0e;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color var(--transition-normal);
-        }
-        
-        .subscribe-form button:hover {
-            background-color: var(--primary-light);
-        }
-        
-        /* Footer */
-        footer {
-            background-color: var(--surface);
-            padding: 3rem 0;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-        
-        footer a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            margin: 0 0.75rem;
-            transition: color var(--transition-normal);
-        }
-        
-        footer a:hover {
-            color: var(--primary);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Week 5: The Hardware Dilemma: Switching to Orange Pi 5, Qwen 2.5 1.5B, and 250€ Economics | VITA Blog</title>
+  <meta name="description" content="Upgrading VITA">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/blog-article.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-    <header>
-        <div class="container header-container">
-            <a href="../index.html" class="logo"><img src="../assets/logo.svg" alt="" width="30" height="30" style="height:1.25em;width:auto;vertical-align:-.27em;margin-right:.28em;display:inline-block">VITA</a>
-            
-            <button class="mobile-nav-toggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <div class="nav-links">
-                <a href="../how-it-works.html">Features</a>
-                <a href="../how-it-works.html">Device</a>
-                <a href="../how-it-works.html">Technology</a>
-                <a href="../pricing.html">Prices</a>
-                <a href="../blog.html" class="active">Blog</a>
-                <a href="../pricing.html" class="nav-btn">Prices</a>
-            </div>
-        </div>
-    </header>
-    <div style="background:#111816;border-bottom:1px solid rgba(251,191,36,.45);padding:14px 20px;text-align:center;font-size:15px;line-height:1.5;color:#f3f4f6;">
-        This article is part of our build diary and describes VITA as it was at that time. Today VITA is one app with one server, and a monthly plan. <a href="../how-it-works.html" style="color:#34d399;">See how VITA works now</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" aria-label="VITA Home">
+        <img src="../assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
     </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+    <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  </header>
 
-    <div class="container">
-        <div class="layout-grid">
-            <main>
-                <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
-                <article>
-                    <div class="article-meta">
-                        <span class="article-category">Hardware Architecture & Unit Economics</span>
-                        <span class="article-date">February 2, 2026</span>
-                    </div>
-                    <h1>Week 5: The Hardware Dilemma: Switching to Orange Pi 5, Qwen 2.5 1.5B, and 250€ Economics</h1>
-                    <div class="article-body">
-                        
-                        <p>Welcome to Week 5 of building VITA! Last week, we validated our containerized software architecture, proving that a local intent orchestrator could cleanly extract food parameters into structured JSON. But our Raspberry Pi 4 CPU was choked: generating a simple intent took almost 9 seconds on its 4 Cortex-A72 cores. Waiting 10+ seconds for a kitchen device to acknowledge a meal is dead on arrival.</p>
+  <main id="main">
+    <section class="article-masthead">
+      <div class="wrap">
+        <a href="../blog.html" class="article-back">&larr; All build logs</a>
+        <div class="article-meta-row">
+          <span class="article-cat-pill">Hardware Architecture &amp; Unit Economics</span>
+          <span class="article-date-meta">February 2, 2026</span>
+        </div>
+        <h1>Week 5: The Hardware Dilemma: Switching to Orange Pi 5, Qwen 2.5 1.5B, and 250€ Economics</h1>
+        <p class="diary-context-note">Part of our public build diary documenting VITA as it evolved week by week. Today VITA is one mobile app and one server on a monthly plan. <a href="../how-it-works.html">See how VITA works now</a>.</p>
+      </div>
+    </section>
+
+    <section class="article-band">
+      <div class="wrap article-grid">
+        <article class="article-folio">
+          <div class="article-body">
+<p>Welcome to Week 5 of building VITA! Last week, we validated our containerized software architecture, proving that a local intent orchestrator could cleanly extract food parameters into structured JSON. But our Raspberry Pi 4 CPU was choked: generating a simple intent took almost 9 seconds on its 4 Cortex-A72 cores. Waiting 10+ seconds for a kitchen device to acknowledge a meal is dead on arrival.</p>
 
                         <p>This week, we took a radical leap forward: <strong>we swapped our core compute hardware</strong>. We migrated our entire bench to the <strong>Orange Pi 5</strong> powered by the <strong>Rockchip RK3588S SoC</strong>, wired our audio peripherals to its 26-pin header, configured NPU acceleration drivers, and upgraded our model to <strong>Qwen 2.5 1.5B</strong>. By the end of the week, the system was blazing fast—transcribing speech, orchestrating intent, and speaking back in <strong>sub-1.4 seconds</strong>.</p>
 
@@ -640,7 +95,7 @@
                             </div>
                         </div>
 
-                        <h2><i class="fas fa-microchip"></i> The Hardware Upgrade: Rockchip RK3588S vs Broadcom BCM2711</h2>
+                        <h2 id="the-hardware-upgrade-rockchip-rk3588s-vs-broadco">The Hardware Upgrade: Rockchip RK3588S vs Broadcom BCM2711</h2>
                         <p>Why did we choose the Orange Pi 5? Because modern neural networks require high-bandwidth matrix multiplication engines, not just general-purpose CPU cores. The silicon specifications between our old Pi 4 and the new Orange Pi 5 represent a generational leap:</p>
 
                         <div class="table-responsive">
@@ -688,7 +143,7 @@
                             </table>
                         </div>
 
-                        <h2><i class="fas fa-project-diagram"></i> Hardware Setup: Wiring the 26-Pin GPIO Header</h2>
+                        <h2 id="hardware-setup-wiring-the-26-pin-gpio-header">Hardware Setup: Wiring the 26-Pin GPIO Header</h2>
                         <p>Migrating to the Orange Pi 5 meant abandoning the Raspberry Pi's familiar 40-pin header in favor of the Orange Pi 5's compact <strong>26-pin expansion header</strong>. We had to trace the RK3588 pin muxing tables to re-route our I2S digital audio buses, push-to-talk button, and RGB status LEDs:</p>
 
                         <!-- SVG DIAGRAM 1: Orange Pi 5 Wiring Schematic -->
@@ -819,7 +274,7 @@
                             <p class="diagram-caption">Figure 1: Complete hardware wiring schematic interfacing the Orange Pi 5 26-pin header with our I2S audio array, MAX98357A speaker amp, HMI switch, and active cooling system.</p>
                         </div>
 
-                        <h2><i class="fas fa-brain"></i> Software Setup & Upgrading to Qwen 2.5 1.5B</h2>
+                        <h2 id="software-setup-upgrading-to-qwen-2-5-1-5b">Software Setup & Upgrading to Qwen 2.5 1.5B</h2>
                         <p>With our hardware wiring finalized, we installed a headless 64-bit Linux distribution with Rockchip's 5.10 BSP kernel. The massive compute headroom of the RK3588S allowed us to make a crucial model upgrade:</p>
 
                         <p><strong>We upgraded our local language model from Qwen2.5-0.5B to Qwen2.5-1.5B.</strong></p>
@@ -850,7 +305,7 @@ emitted_json = {
 }</code></pre>
                         </div>
 
-                        <h2><i class="fas fa-bolt"></i> The Speed Breakthrough: Sub-1.5 Second Turnaround</h2>
+                        <h2 id="the-speed-breakthrough-sub-1-5-second-turnaround">The Speed Breakthrough: Sub-1.5 Second Turnaround</h2>
                         <p>The speed improvements across the entire pipeline were staggering. By offloading speech recognition to the Cortex-A76 cores and accelerating Qwen 2.5 1.5B through hardware matrix engines, every phase of the conversational turn compressed dramatically:</p>
 
                         <div class="table-responsive">
@@ -900,7 +355,7 @@ emitted_json = {
 
                         <p>For the first time on our bench, speaking to VITA felt like conversing with a real human. You released the tactile Push-to-Talk button, and within a heartbeat—1.35 seconds—the speaker chimed and responded with clear, natural audio.</p>
 
-                        <h2><i class="fas fa-coins"></i> The Commercial Dilemma: The 250€ Unit Economics Shock</h2>
+                        <h2 id="the-commercial-dilemma-the-250-unit-economics-sh">The Commercial Dilemma: The 250€ Unit Economics Shock</h2>
                         <p>Yet as we celebrated our technical victory, our financial spreadsheets told a harrowing story. Hardware engineering is unforgiving: <strong>a device that works brilliantly but cannot be sold at a sustainable margin is a dead business.</strong></p>
 
                         <div class="callout-box danger">
@@ -977,7 +432,7 @@ emitted_json = {
                             <p><strong>Our Strategic Decision</strong>: We decided to keep pushing forward on the Orange Pi 5. In hardware prototyping, the fatal mistake is optimizing for cost before you have proven that people actually want the product experience. We needed to prove that a 100% private, local voice assistant with sub-1.5s latency could deliver clinically accurate dietary intelligence. Once the software and user experience were perfected, we could tackle custom silicon or component sourcing.</p>
                         </div>
 
-                        <h2><i class="fas fa-flag-checkered"></i> Week 5 Wrap-Up & Looking Ahead to Week 6</h2>
+                        <h2 id="week-5-wrap-up-looking-ahead-to-week-6">Week 5 Wrap-Up & Looking Ahead to Week 6</h2>
                         <p>Week 5 was an electrifying mix of raw speed and sobering business reality. On our hardware bench, the vision finally worked in real-time:</p>
                         <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
                             <li><strong style="color:#fff;">Migrated seamlessly to the Orange Pi 5</strong>, rewiring our 26-pin digital audio and HMI interfaces.</li>
@@ -987,78 +442,61 @@ emitted_json = {
                         </ul>
 
                         <p>Our hardware is now lightning fast and our language model extracts intent cleanly. But there is one glaring flaw left: <strong>the data</strong>. Right now, Qwen's nutritional estimates are just statistical approximations from its pre-training weights—it still makes up calorie counts and confuses micronutrient densities. Next week in <strong>Week 6</strong>, we ground VITA in hard scientific fact: we begin importing real nutritional data from the French national <strong>CIQUAL</strong> database and injecting verified food records directly into the LLM orchestrator!</p>
+          <nav class="post-nav" aria-label="Adjacent articles"><a href="week-4.html">&larr; Week 4</a><a href="week-6.html">Week 6 &rarr;</a></nav>
+          </div>
+        </article>
 
-                    </div>
-                </article>
-            </main>
+        <aside class="article-sidebar" aria-label="Article navigation">
+          <div class="sidebar-card">
+            <h2>In this log</h2>
+            <ul class="toc-list">
+              <li><a href="#the-hardware-upgrade-rockchip-rk3588s-vs-broadco">The Hardware Upgrade: Rockchip RK3588S vs Broadcom BCM2711</a></li>
+              <li><a href="#hardware-setup-wiring-the-26-pin-gpio-header">Hardware Setup: Wiring the 26-Pin GPIO Header</a></li>
+              <li><a href="#software-setup-upgrading-to-qwen-2-5-1-5b">Software Setup &amp; Upgrading to Qwen 2.5 1.5B</a></li>
+              <li><a href="#the-speed-breakthrough-sub-1-5-second-turnaround">The Speed Breakthrough: Sub-1.5 Second Turnaround</a></li>
+              <li><a href="#the-commercial-dilemma-the-250-unit-economics-sh">The Commercial Dilemma: The 250€ Unit Economics Shock</a></li>
+              <li><a href="#week-5-wrap-up-looking-ahead-to-week-6">Week 5 Wrap-Up &amp; Looking Ahead to Week 6</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-card">
+            <h2>Build diary</h2>
+            <p>48 weekly engineering logs tracking how VITA was designed, tested, and built in Europe.</p>
+            <a href="../blog.html" class="btn btn-secondary btn-sm">Browse all 48 logs</a>
+          </div>
+          <div class="sidebar-card sidebar-cta-card">
+            <h2>Try VITA today</h2>
+            <p>Your meals, 17 vitamins and minerals, and your training in one deterministic plan. One free day, then &euro;7.99 a month.</p>
+            <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
 
-            <aside class="sidebar">
-                <div class="sidebar-widget">
-                    <h3>Follow Our Journey</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">This is one of the articles about how VITA was built.</p><a href="../blog.html" style="color:#34d399;font-weight:600;">See all articles</a>
-                </div>
-                <div class="sidebar-widget">
-                    <h3>VITA App</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Your meals and your training in one plan. One free day, then €7.99 a month.</p>
-                    <a href="../pricing.html" style="color: var(--primary); font-weight:600; text-decoration:none;">Prices</a>
-                </div>
-                <div class="sidebar-widget">
-                    <h3>Hardware Benchmarks</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Scripts for the 26-pin Orange Pi 5 GPIO mapping, Qwen 2.5 1.5B throughput tests, and unit economics BOM calculators are available in the repository.</p>
-                    <a href="../blog/week-4.html" style="color: var(--primary); font-weight:600; text-decoration:none;">&larr; Read Week 4</a> | 
-                    <a href="../blog/week-6.html" style="color: var(--primary); font-weight:600; text-decoration:none;">Read Week 6 &rarr;</a>
-                </div>
-            </aside>
-        </div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="../index.html" class="brand-link" aria-label="VITA Home">
+          <img src="../assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-works.html">How it works</a>
+          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../pricing.html">Prices</a>
+          <a href="../blog.html">Blog</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
     </div>
+  </footer>
 
-    <footer>
-        <div class="container">
-            <p style="margin-bottom: 1rem;">
-                <a href="../index.html">Home</a>
-                <a href="../blog.html">Blog</a>
-                <a href="../contact.html">Contact</a>
-                <a href="../privacy.html">Privacy</a>
-            </p>
-            <p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p>
-        </div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Mobile Menu Toggle
-            const mobileToggle = document.querySelector('.mobile-nav-toggle');
-            const navLinks = document.querySelector('.nav-links');
-            
-            if (mobileToggle && navLinks) {
-                mobileToggle.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    navLinks.classList.toggle('active');
-                    const icon = mobileToggle.querySelector('i');
-                    if (navLinks.classList.contains('active')) {
-                        icon.className = 'fas fa-times';
-                    } else {
-                        icon.className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close menu if clicking outside
-                document.addEventListener('click', function(e) {
-                    if (!navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close mobile nav when clicking a link
-                navLinks.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    });
-                });
-            }
-        });
-    </script>
+  <script src="../assets/site.js" defer></script>
 </body>
 </html>

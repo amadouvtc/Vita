@@ -1,384 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../favicon.ico" sizes="48x48">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <title>Week 19: Finalizing the WebGUI Composition Root | VITA Blog</title>
-    <meta name="description" content="We reduced the Streamlit entry point to dependency wiring, startup state, health guards, tab creation, and page dispatch, then verified the complete WebGUI journey against live containers.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #10b981; /* bright emerald green */
-            --primary-light: #34d399;
-            --primary-dark: #059669;
-            --accent: #f59e0b; /* amber */
-            --background: #090d0c; /* dark warm green-gray */
-            --surface: #111816; /* deep surface */
-            --surface-hover: #16201d;
-            --text-primary: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --text-light: #6b7280;
-            --border: rgba(255, 255, 255, 0.08);
-            --shadow: rgba(0, 0, 0, 0.4);
-            --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
-            --font-body: 'Inter', -apple-system, sans-serif;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --transition-normal: 250ms ease;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: var(--font-body);
-            background-color: var(--background);
-            color: var(--text-primary);
-            line-height: 1.7;
-            padding-top: 6rem;
-        }
-        
-        h1, h2, h3, h4 {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 1.2rem;
-        }
-        
-        h1 {
-            font-size: 2.5rem;
-            line-height: 1.2;
-        }
-        
-        h2 {
-            font-size: 1.75rem;
-            margin-top: 2rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-        }
-        
-        p {
-            margin-bottom: 1.5rem;
-            color: var(--text-secondary);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-        
-        /* Header - Glassmorphic */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(9, 13, 12, 0.8);
-            backdrop-filter: blur(12px);
-            z-index: 1000;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.6rem;
-            color: var(--primary);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        
-        .nav-links a {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color var(--transition-normal);
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .nav-links a.active {
-            color: var(--primary);
-            font-weight: 600;
-        }
-        
-        .nav-btn {
-            padding: 0.6rem 1.25rem;
-            background-color: var(--primary);
-            color: #0c0f0e !important;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background-color var(--transition-normal);
-        }
-        
-        .nav-btn:hover {
-            background-color: var(--primary-light);
-        }
-
-        /* Mobile Navigation Toggle */
-        .mobile-nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 1100;
-            padding: 0.5rem;
-        }
-        
-        /* Layout Grid */
-        .layout-grid {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 3rem;
-            margin-top: 2rem;
-        }
-        
-        /* Article Area */
-        article {
-            background-color: var(--surface);
-            padding: 2.5rem;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            box-shadow: 0 10px 30px var(--shadow);
-        }
-        
-        .article-meta {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        
-        .article-category {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 0.25rem 0.75rem;
-            background: rgba(16, 185, 129, 0.1);
-            border-radius: 100px;
-        }
-        
-        .article-date {
-            font-size: 0.875rem;
-            color: var(--text-light);
-        }
-        
-        .article-body {
-            font-size: 1.05rem;
-        }
-        
-        .article-body code {
-            background: rgba(255, 255, 255, 0.06);
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-            color: var(--accent);
-            font-family: monospace;
-            font-size: 0.95rem;
-        }
-        
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            transition: gap var(--transition-normal);
-        }
-        
-        .back-link:hover {
-            gap: 0.75rem;
-        }
-        
-        /* Sidebar */
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-        
-        .sidebar-widget {
-            background-color: var(--surface);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-        }
-        
-        .sidebar-widget h3 {
-            font-size: 1.15rem;
-            margin-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-        }
-        
-        .subscribe-form input {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: white;
-            margin-bottom: 0.75rem;
-        }
-        
-        .subscribe-form button {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: var(--primary);
-            color: #0c0f0e;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color var(--transition-normal);
-        }
-        
-        .subscribe-form button:hover {
-            background-color: var(--primary-light);
-        }
-        
-        /* Footer */
-        footer {
-            background: #060807;
-            padding: 3rem 0;
-            border-top: 1px solid var(--border);
-            margin-top: 5rem;
-            text-align: center;
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-        
-        footer a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            margin: 0 1rem;
-        }
-        
-        footer a:hover {
-            color: var(--primary);
-        }
-        
-        @media (max-width: 900px) {
-            .layout-grid {
-                grid-template-columns: 1fr;
-            }
-            body {
-                padding-top: 5rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .mobile-nav-toggle {
-                display: block;
-            }
-            
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100vh;
-                background-color: rgba(9, 13, 12, 0.95);
-                backdrop-filter: blur(20px);
-                border-left: 1px solid var(--border);
-                flex-direction: column;
-                justify-content: center;
-                gap: 2rem;
-                padding: 3rem;
-                transition: right 0.3s ease-in-out;
-                z-index: 1050;
-                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-            }
-            
-            .nav-links.active {
-                right: 0;
-            }
-            
-            .nav-links a {
-                font-size: 1.2rem;
-                width: 100%;
-                text-align: center;
-            }
-            
-            .nav-links .nav-btn {
-                width: 100%;
-                text-align: center;
-                padding: 0.75rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Week 19: Finalizing the WebGUI Composition Root | VITA Blog</title>
+  <meta name="description" content="We reduced the Streamlit entry point to dependency wiring, startup state, health guards, tab creation, and page dispatch, then verified the complete WebGUI journey against live containers.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/blog-article.css">
 </head>
 <body>
-    <header>
-        <div class="container header-container">
-            <a href="../index.html" class="logo"><img src="../assets/logo.svg" alt="" width="30" height="30" style="height:1.25em;width:auto;vertical-align:-.27em;margin-right:.28em;display:inline-block">VITA</a>
-            <button class="mobile-nav-toggle" aria-label="Toggle Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="nav-links">
-                <a href="../index.html">Home</a>
-                <a href="../blog.html" class="active">Blog</a>
-                <a href="../contact.html">Contact</a>
-                <a href="../privacy.html">Privacy</a>
-                <a href="../pricing.html" class="nav-btn">Prices</a>
-            </div>
-        </div>
-    </header>
-    <div style="background:#111816;border-bottom:1px solid rgba(251,191,36,.45);padding:14px 20px;text-align:center;font-size:15px;line-height:1.5;color:#f3f4f6;">
-        This article is part of our build diary and describes VITA as it was at that time. Today VITA is one app with one server, and a monthly plan. <a href="../how-it-works.html" style="color:#34d399;">See how VITA works now</a>
-    </div>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-    <div class="container">
-        <div class="layout-grid">
-            <main>
-                <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
-                <article>
-                    <div class="article-meta">
-                        <span class="article-category">Software Architecture</span>
-                        <span class="article-date">May 12, 2026</span>
-                    </div>
-                    <h1>Week 19: Finalizing the WebGUI Composition Root</h1>
-                    <div class="article-body">
-                        
-            <p>In Week 18, each tab got a page controller to own its user interaction and Streamlit state. We now had explicit transport clients, workflow services, reusable components, and page controllers, but <code>app.py</code> still had to bring those pieces to life in the correct order. This week we finished that job: make the entry point a composition root that wires the application together instead of another place where feature logic accumulates.</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" aria-label="VITA Home">
+        <img src="../assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+    <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="article-masthead">
+      <div class="wrap">
+        <a href="../blog.html" class="article-back">&larr; All build logs</a>
+        <div class="article-meta-row">
+          <span class="article-cat-pill">Software Architecture</span>
+          <span class="article-date-meta">May 12, 2026</span>
+        </div>
+        <h1>Week 19: Finalizing the WebGUI Composition Root</h1>
+        <p class="diary-context-note">Part of our public build diary documenting VITA as it evolved week by week. Today VITA is one mobile app and one server on a monthly plan. <a href="../how-it-works.html">See how VITA works now</a>.</p>
+      </div>
+    </section>
+
+    <section class="article-band">
+      <div class="wrap article-grid">
+        <article class="article-folio">
+          <div class="article-body">
+<p>In Week 18, each tab got a page controller to own its user interaction and Streamlit state. We now had explicit transport clients, workflow services, reusable components, and page controllers, but <code>app.py</code> still had to bring those pieces to life in the correct order. This week we finished that job: make the entry point a composition root that wires the application together instead of another place where feature logic accumulates.</p>
             <p>The distinction is practical. The app creates dependencies and hands them to pages; it does not decide how transcript orchestration works, how a correction is saved, or how TTS text is composed. Those decisions already have homes in their services and page controllers. The entry point should make the connections visible and keep startup predictable.</p>
 
-            <h2>Four Steps at Startup</h2>
+            <h2 id="four-steps-at-startup">Four Steps at Startup</h2>
             <p>The final startup path was deliberately small and ordered. First configure the Streamlit page and shared CSS. Then create API clients and inject them into application services. Initialize session defaults. Finally, query service health, handle startup guards, create tabs, and dispatch each tab to its controller.</p>
 
             <figure style="margin: 2rem 0; text-align: center;">
@@ -416,7 +111,7 @@
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The composition root constructs the graph; it does not implement the workflows inside it.</p>
             </figure>
 
-            <h2>Wire Once, Inject by Capability</h2>
+            <h2 id="wire-once-inject-by-capability">Wire Once, Inject by Capability</h2>
             <p>At startup, the app created the HTTP clients, built the services that depended on them, and passed those services to the page controllers. A recording page received a <code>RecordingService</code>; the review page received orchestration and review services; the model page received configuration capabilities. Pages did not instantiate their own clients, and they did not need to know service URLs.</p>
             <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code># Build transport clients once
 stt_client = STTClient(STT_URL)
@@ -439,11 +134,11 @@ tabs = create_tabs(cfg_service, trn_service)
 render_pages(tabs, rec_service, orc_service, ...)</code></pre>
             <p>That made dependencies explicit. A page needed a service, so <code>app.py</code> supplied it. A service needed an API client, so <code>app.py</code> supplied that too. The dependency direction could be read from the wiring rather than inferred from a long file full of imports and hidden global calls.</p>
 
-            <h2>Startup Guards Are Part of the User Journey</h2>
+            <h2 id="startup-guards-are-part-of-the-user-journey">Startup Guards Are Part of the User Journey</h2>
             <p>The composition root also handled conditions that exist before a page can run. If STT or the classifier was offline or still starting, the GUI displayed a connection guard and a retry action rather than crashing inside a tab. If the classifier service was online but had no trained model, a separate guard offered a recovery action. Health badges and model availability were collected through <code>ConfigurationService</code>, not by reaching directly into API clients from the entry point.</p>
             <p>After those checks, the tabs could be created and the page controllers could assume their required dependencies had been provided. That made startup behavior much easier to understand: either the system was ready, or the user saw the specific condition that blocked it.</p>
 
-            <h2>Put the Whole Journey Through Its Paces</h2>
+            <h2 id="put-the-whole-journey-through-its-paces">Put the Whole Journey Through Its Paces</h2>
             <p>Wiring alone was not enough. We ran a 25-step acceptance journey against the live container stack to make sure the refactor had not left behind a set of cleanly separated modules that no longer worked together.</p>
             <ol>
                 <li><strong>Record:</strong> open the assistant, start push-to-talk, observe partial transcripts, stop, and confirm the final transcript reaches review.</li>
@@ -479,78 +174,67 @@ render_pages(tabs, rec_service, orc_service, ...)</code></pre>
 
             <p>The final acceptance record reported that the session history survived tab changes, live transcripts and review worked, intent and structured output rendered, model settings updated, and the GUI recovered after a backend outage. Alongside the manual journey, the WebGUI suite and architecture audits checked the smaller contracts: no direct API calls from pages, no Streamlit imports in services, and no session-state writes in components or services.</p>
 
-            <h2>A Note on the Retraining Test</h2>
+            <h2 id="a-note-on-the-retraining-test">A Note on the Retraining Test</h2>
             <p>The acceptance report's post-sign-off note matters: the classifier retraining endpoint later changed from a synchronous response to an asynchronous job contract (<code>POST /retrain</code> returns a job ID, followed by status polling). The recorded step for retraining validates the earlier synchronous behavior; it does not validate the later queued-job protocol. We kept that caveat with the result rather than treating an old green check as proof of a newer contract.</p>
 
-            <h2>What the Composition Root Bought Us</h2>
+            <h2 id="what-the-composition-root-bought-us">What the Composition Root Bought Us</h2>
             <p>By this point, <code>app.py</code> had fallen from a 708-line monolith to a short startup and routing module. It configured the page, built clients and services, initialized state, checked readiness, created tabs, and dispatched to controllers. Feature behavior lived elsewhere, and the full user journey had a written acceptance path.</p>
             <p>The Phase 6 and Phase 7 closeout reports, completed later in the year, record the final audits and acceptance results for the work that began with our Week 12 monolith. This week was the final planned wiring step: the GUI still felt like one product to the person using it, but its code now had clear places to change when a service, workflow, or screen evolved.</p>
-        
-                    </div>
-                </article>
-            </main>
+          <nav class="post-nav" aria-label="Adjacent articles"><a href="week-18.html">&larr; Week 18</a><a href="week-20.html">Week 20 &rarr;</a></nav>
+          </div>
+        </article>
 
-            <aside class="sidebar">
-                <div class="sidebar-widget">
-                    <h3>Follow Our Journey</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">This is one of the articles about how VITA was built.</p><a href="../blog.html" style="color:#34d399;font-weight:600;">See all articles</a>
-                </div>
-                <div class="sidebar-widget">
-                    <h3>VITA App</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Your meals and your training in one plan. One free day, then €7.99 a month.</p>
-                    <a href="../pricing.html" style="color: var(--primary); font-weight:600; text-decoration:none;">Prices</a>
-                </div>
-            </aside>
-        </div>
+        <aside class="article-sidebar" aria-label="Article navigation">
+          <div class="sidebar-card">
+            <h2>In this log</h2>
+            <ul class="toc-list">
+              <li><a href="#four-steps-at-startup">Four Steps at Startup</a></li>
+              <li><a href="#wire-once-inject-by-capability">Wire Once, Inject by Capability</a></li>
+              <li><a href="#startup-guards-are-part-of-the-user-journey">Startup Guards Are Part of the User Journey</a></li>
+              <li><a href="#put-the-whole-journey-through-its-paces">Put the Whole Journey Through Its Paces</a></li>
+              <li><a href="#a-note-on-the-retraining-test">A Note on the Retraining Test</a></li>
+              <li><a href="#what-the-composition-root-bought-us">What the Composition Root Bought Us</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-card">
+            <h2>Build diary</h2>
+            <p>48 weekly engineering logs tracking how VITA was designed, tested, and built in Europe.</p>
+            <a href="../blog.html" class="btn btn-secondary btn-sm">Browse all 48 logs</a>
+          </div>
+          <div class="sidebar-card sidebar-cta-card">
+            <h2>Try VITA today</h2>
+            <p>Your meals, 17 vitamins and minerals, and your training in one deterministic plan. One free day, then &euro;7.99 a month.</p>
+            <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="../index.html" class="brand-link" aria-label="VITA Home">
+          <img src="../assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-works.html">How it works</a>
+          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../pricing.html">Prices</a>
+          <a href="../blog.html">Blog</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
     </div>
+  </footer>
 
-    <footer>
-        <div class="container">
-            <p style="margin-bottom: 1rem;">
-                <a href="../index.html">Home</a>
-                <a href="../blog.html">Blog</a>
-                <a href="../contact.html">Contact</a>
-                <a href="../privacy.html">Privacy</a>
-            </p>
-            <p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p>
-        </div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Mobile Menu Toggle
-            const mobileToggle = document.querySelector('.mobile-nav-toggle');
-            const navLinks = document.querySelector('.nav-links');
-            
-            if (mobileToggle && navLinks) {
-                mobileToggle.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    navLinks.classList.toggle('active');
-                    const icon = mobileToggle.querySelector('i');
-                    if (navLinks.classList.contains('active')) {
-                        icon.className = 'fas fa-times';
-                    } else {
-                        icon.className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close menu if clicking outside
-                document.addEventListener('click', function(e) {
-                    if (!navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close mobile nav when clicking a link
-                navLinks.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    });
-                });
-            }
-        });
-    </script>
+  <script src="../assets/site.js" defer></script>
 </body>
 </html>

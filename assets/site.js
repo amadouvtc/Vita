@@ -350,4 +350,17 @@
       }
     });
   });
+  /* 7. Editorial Reading Progress Bar (blog articles) */
+  const progressBar = document.getElementById("readProgress");
+  if (progressBar && !prefersReducedMotion) {
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+      progressBar.style.width = pct.toFixed(1) + "%";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    updateProgress();
+  }
 })();

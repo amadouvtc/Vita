@@ -1,608 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../favicon.ico" sizes="48x48">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <title>Week 4: The LLM Brain: From Prompt Bloat to Local Containerized Orchestration | VITA Blog</title>
-    <meta name="description" content="Bootstrapping conversational intelligence on Raspberry Pi 4: why direct OpenAI prompts bloated our context, pivoting to structured intent orchestration, wrestling bare-metal dependency conflicts, and containerizing local Qwen.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #10b981; /* bright emerald green */
-            --primary-light: #34d399;
-            --primary-dark: #059669;
-            --accent: #f59e0b; /* amber */
-            --accent-cyan: #06b6d4; /* cyan */
-            --danger: #ef4444; /* red */
-            --background: #090d0c; /* dark warm green-gray */
-            --surface: #111816; /* deep surface */
-            --surface-hover: #16201d;
-            --surface-card: #131d1a;
-            --text-primary: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --text-light: #6b7280;
-            --border: rgba(255, 255, 255, 0.08);
-            --border-highlight: rgba(16, 185, 129, 0.25);
-            --shadow: rgba(0, 0, 0, 0.4);
-            --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
-            --font-body: 'Inter', -apple-system, sans-serif;
-            --radius-sm: 8px;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --transition-normal: 250ms ease;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: var(--font-body);
-            background-color: var(--background);
-            color: var(--text-primary);
-            line-height: 1.7;
-            padding-top: 6rem;
-        }
-        
-        h1, h2, h3, h4 {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 1.2rem;
-        }
-        
-        h1 {
-            font-size: 2.35rem;
-            line-height: 1.25;
-        }
-        
-        h2 {
-            font-size: 1.65rem;
-            margin-top: 2.5rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.6rem;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
-        h2 i {
-            color: var(--primary);
-            font-size: 1.3rem;
-        }
-        
-        h3 {
-            font-size: 1.25rem;
-            margin-top: 1.75rem;
-            color: var(--primary-light);
-        }
-        
-        p {
-            margin-bottom: 1.5rem;
-            color: var(--text-secondary);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-        
-        /* Header - Glassmorphic */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(9, 13, 12, 0.85);
-            backdrop-filter: blur(12px);
-            z-index: 1000;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.6rem;
-            color: var(--primary);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        
-        .nav-links a {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color var(--transition-normal);
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .nav-links a.active {
-            color: var(--primary);
-            font-weight: 600;
-        }
-        
-        .nav-btn {
-            padding: 0.6rem 1.25rem;
-            background-color: var(--primary);
-            color: #0c0f0e !important;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background-color var(--transition-normal);
-        }
-        
-        .nav-btn:hover {
-            background-color: var(--primary-light);
-        }
-
-        /* Mobile Navigation Toggle */
-        .mobile-nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 1100;
-            padding: 0.5rem;
-        }
-        
-        /* Layout Grid */
-        .layout-grid {
-            display: grid;
-            grid-template-columns: 1fr 340px;
-            gap: 3rem;
-            margin: 2rem 0 5rem 0;
-        }
-        
-        @media (max-width: 900px) {
-            .layout-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-        
-        /* Article Header */
-        .article-meta {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            margin-bottom: 1rem;
-        }
-        
-        .article-category {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--primary-light);
-            padding: 0.3rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            border: 1px solid var(--border-highlight);
-        }
-        
-        .article-date {
-            font-size: 0.875rem;
-            color: var(--text-light);
-        }
-        
-        .article-body {
-            font-size: 1.05rem;
-        }
-        
-        .article-body code {
-            background: rgba(255, 255, 255, 0.08);
-            padding: 0.2rem 0.45rem;
-            border-radius: 4px;
-            color: var(--accent);
-            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-            font-size: 0.92rem;
-        }
-
-        /* Modern Pre/Code Styling */
-        .code-container {
-            margin: 1.75rem 0;
-            background-color: #070b0a;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-        }
-
-        .code-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #111a17;
-            padding: 0.6rem 1.25rem;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            font-family: monospace;
-        }
-
-        .code-header .lang-badge {
-            background: rgba(16, 185, 129, 0.2);
-            color: var(--primary-light);
-            padding: 0.15rem 0.5rem;
-            border-radius: 4px;
-            font-weight: 600;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-        }
-
-        .code-header .file-name {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            color: #d1d5db;
-        }
-
-        pre {
-            padding: 1.25rem;
-            overflow-x: auto;
-            color: #e5e7eb;
-            font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-            font-size: 0.88rem;
-            line-height: 1.55;
-        }
-
-        pre code {
-            background: transparent !important;
-            padding: 0 !important;
-            color: inherit !important;
-            font-size: inherit !important;
-        }
-
-        /* Callout Boxes */
-        .callout-box {
-            background: var(--surface-card);
-            border-left: 4px solid var(--primary);
-            border-radius: var(--radius-sm);
-            padding: 1.25rem 1.5rem;
-            margin: 2rem 0;
-            border-top: 1px solid var(--border);
-            border-right: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .callout-box.warning {
-            border-left-color: var(--accent);
-            background: rgba(245, 158, 11, 0.05);
-        }
-
-        .callout-box.danger {
-            border-left-color: var(--danger);
-            background: rgba(239, 68, 68, 0.05);
-        }
-
-        .callout-box h4 {
-            margin-bottom: 0.5rem;
-            font-size: 1.05rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .callout-box p {
-            margin-bottom: 0;
-            font-size: 0.95rem;
-            color: var(--text-secondary);
-        }
-
-        /* Metric & Feature Cards */
-        .hardware-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.25rem;
-            margin: 2rem 0;
-        }
-
-        .hw-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
-            transition: transform var(--transition-normal), border-color var(--transition-normal);
-        }
-
-        .hw-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--border-highlight);
-        }
-
-        .hw-card .icon-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
-            background: rgba(16, 185, 129, 0.12);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary-light);
-            font-size: 1.25rem;
-            margin-bottom: 1rem;
-        }
-
-        .hw-card h4 {
-            font-size: 1.1rem;
-            margin-bottom: 0.4rem;
-        }
-
-        .hw-card p {
-            font-size: 0.88rem;
-            margin-bottom: 0.75rem;
-            line-height: 1.5;
-        }
-
-        .hw-card .specs {
-            font-size: 0.8rem;
-            color: var(--primary-light);
-            font-weight: 500;
-            font-family: monospace;
-            background: rgba(16, 185, 129, 0.08);
-            padding: 0.3rem 0.6rem;
-            border-radius: 6px;
-            display: inline-block;
-        }
-
-        /* Modern Tables */
-        .table-responsive {
-            overflow-x: auto;
-            margin: 2rem 0;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            text-align: left;
-            font-size: 0.92rem;
-            background: var(--surface);
-        }
-
-        thead th {
-            background: #131c19;
-            color: var(--primary-light);
-            padding: 0.9rem 1.2rem;
-            font-weight: 600;
-            border-bottom: 2px solid var(--primary-dark);
-            white-space: nowrap;
-        }
-
-        tbody td {
-            padding: 0.85rem 1.2rem;
-            border-bottom: 1px solid var(--border);
-            color: var(--text-secondary);
-        }
-
-        tbody tr:last-child td {
-            border-bottom: none;
-        }
-
-        tbody tr:hover {
-            background: rgba(255, 255, 255, 0.02);
-        }
-
-        .badge-status {
-            display: inline-block;
-            padding: 0.2rem 0.55rem;
-            border-radius: 4px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .status-fail { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
-        .status-warn { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
-        .status-pass { background: rgba(16, 185, 129, 0.2); color: var(--primary-light); border: 1px solid rgba(16, 185, 129, 0.3); }
-
-        /* Diagram Containers */
-        .diagram-container {
-            margin: 2.25rem 0;
-            background: #0d1412;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 1.5rem;
-            box-shadow: 0 10px 30px var(--shadow);
-            text-align: center;
-        }
-
-        .diagram-caption {
-            font-size: 0.88rem;
-            color: var(--text-secondary);
-            margin-top: 1rem;
-            font-style: italic;
-        }
-
-        /* Metric comparison strip */
-        .metrics-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1rem;
-            margin: 2rem 0;
-        }
-
-        .metric-stat {
-            background: var(--surface-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 1.25rem;
-            text-align: center;
-        }
-
-        .metric-stat .num {
-            font-size: 1.9rem;
-            font-weight: 700;
-            color: var(--primary);
-            font-family: var(--font-heading);
-            display: block;
-        }
-
-        .metric-stat .num.warn {
-            color: var(--danger);
-        }
-
-        .metric-stat .label {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-top: 0.25rem;
-        }
-        
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            transition: gap var(--transition-normal);
-        }
-        
-        .back-link:hover {
-            gap: 0.75rem;
-        }
-        
-        /* Sidebar */
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-        
-        .sidebar-widget {
-            background-color: var(--surface);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-        }
-        
-        .sidebar-widget h3 {
-            font-size: 1.15rem;
-            margin-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-        }
-        
-        .subscribe-form input {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: white;
-            margin-bottom: 0.75rem;
-        }
-        
-        .subscribe-form button {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: var(--primary);
-            color: #0c0f0e;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color var(--transition-normal);
-        }
-        
-        .subscribe-form button:hover {
-            background-color: var(--primary-light);
-        }
-        
-        /* Footer */
-        footer {
-            background-color: var(--surface);
-            padding: 3rem 0;
-            border-top: 1px solid var(--border);
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-light);
-        }
-        
-        footer a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            margin: 0 0.75rem;
-            transition: color var(--transition-normal);
-        }
-        
-        footer a:hover {
-            color: var(--primary);
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Week 4: The LLM Brain: From Prompt Bloat to Local Containerized Orchestration | VITA Blog</title>
+  <meta name="description" content="Bootstrapping conversational intelligence on Raspberry Pi 4: why direct OpenAI prompts bloated our context, pivoting to structured intent orchestration, wrestling bare-metal dependency conflicts, and containerizing local Qwen.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/blog-article.css">
 </head>
 <body>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-    <header>
-        <div class="container header-container">
-            <a href="../index.html" class="logo"><img src="../assets/logo.svg" alt="" width="30" height="30" style="height:1.25em;width:auto;vertical-align:-.27em;margin-right:.28em;display:inline-block">VITA</a>
-            
-            <button class="mobile-nav-toggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <div class="nav-links">
-                <a href="../how-it-works.html">Features</a>
-                <a href="../how-it-works.html">Device</a>
-                <a href="../how-it-works.html">Technology</a>
-                <a href="../pricing.html">Prices</a>
-                <a href="../blog.html" class="active">Blog</a>
-                <a href="../pricing.html" class="nav-btn">Prices</a>
-            </div>
-        </div>
-    </header>
-    <div style="background:#111816;border-bottom:1px solid rgba(251,191,36,.45);padding:14px 20px;text-align:center;font-size:15px;line-height:1.5;color:#f3f4f6;">
-        This article is part of our build diary and describes VITA as it was at that time. Today VITA is one app with one server, and a monthly plan. <a href="../how-it-works.html" style="color:#34d399;">See how VITA works now</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" aria-label="VITA Home">
+        <img src="../assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
     </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+    <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  </header>
 
-    <div class="container">
-        <div class="layout-grid">
-            <main>
-                <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
-                <article>
-                    <div class="article-meta">
-                        <span class="article-category">Local LLM & Systems Architecture</span>
-                        <span class="article-date">January 26, 2026</span>
-                    </div>
-                    <h1>Week 4: The LLM Brain: From Prompt Bloat to Local Containerized Orchestration</h1>
-                    <div class="article-body">
-                        
-                        <p>Welcome to Week 4 of building VITA! Last week, we achieved an exciting physical milestone on our hardware bench: our Raspberry Pi 4 could capture human speech through our I2S MEMS microphone array and speak back with a natural neural voice via Piper TTS. The device had working ears and a working voice. But it still lacked the most critical component of all: <strong>a brain</strong>.</p>
+  <main id="main">
+    <section class="article-masthead">
+      <div class="wrap">
+        <a href="../blog.html" class="article-back">&larr; All build logs</a>
+        <div class="article-meta-row">
+          <span class="article-cat-pill">Local LLM &amp; Systems Architecture</span>
+          <span class="article-date-meta">January 26, 2026</span>
+        </div>
+        <h1>Week 4: The LLM Brain: From Prompt Bloat to Local Containerized Orchestration</h1>
+        <p class="diary-context-note">Part of our public build diary documenting VITA as it evolved week by week. Today VITA is one mobile app and one server on a monthly plan. <a href="../how-it-works.html">See how VITA works now</a>.</p>
+      </div>
+    </section>
+
+    <section class="article-band">
+      <div class="wrap article-grid">
+        <article class="article-folio">
+          <div class="article-body">
+<p>Welcome to Week 4 of building VITA! Last week, we achieved an exciting physical milestone on our hardware bench: our Raspberry Pi 4 could capture human speech through our I2S MEMS microphone array and speak back with a natural neural voice via Piper TTS. The device had working ears and a working voice. But it still lacked the most critical component of all: <strong>a brain</strong>.</p>
 
                         <p>We needed a language layer capable of parsing natural, unstructured human food requests (<em>"Hey VITA, I just had two scrambled eggs with olive oil and half an avocado"</em>) into actionable, clinically defensive nutritional facts. This week, we plunged into the world of Large Language Models (LLMs) on embedded hardware. What started as simple API calls to OpenAI rapidly evolved into an architectural revolution: overcoming prompt bloat, transitioning the LLM into a structured intent orchestrator, hitting a dependency wall on bare metal, and finally containerizing our first local neural model—<strong>Qwen</strong>—directly on the Raspberry Pi 4.</p>
 
@@ -625,7 +93,7 @@
                             </div>
                         </div>
 
-                        <h2><i class="fas fa-history"></i> The LLM Architecture Evolution in Week 4</h2>
+                        <h2 id="the-llm-architecture-evolution-in-week-4">The LLM Architecture Evolution in Week 4</h2>
                         <p>How do you connect speech-to-text to text-to-speech without creating a sluggish, hallucinating monster? Below is the architectural progression that transformed our voice pipeline this week:</p>
 
                         <!-- SVG DIAGRAM 1: The Three LLM Stages -->
@@ -696,7 +164,7 @@
                             <p class="diagram-caption">Figure 1: The architectural evolution of VITA's language engine in Week 4, progressing from direct cloud prompt generation to containerized local intent orchestration.</p>
                         </div>
 
-                        <h2><i class="fas fa-cloud-upload-alt"></i> Phase 1: Direct OpenAI Calls & The Prompt Bloat Nightmare</h2>
+                        <h2 id="phase-1-direct-openai-calls-the-prompt-bloat-nig">Phase 1: Direct OpenAI Calls & The Prompt Bloat Nightmare</h2>
                         <p>At the beginning of Week 4, our implementation was straightforward: once our local <code>faster-whisper</code> engine transcribed audio into text, the Raspberry Pi made an HTTPS API call to OpenAI (testing both GPT-3.5 and early GPT-4 endpoints). Whatever answer the LLM returned was piped directly into Piper TTS to be spoken aloud.</p>
 
                         <p>At first, it seemed to work. But we wanted VITA to behave like a <em>medical-grade nutrition expert</em>, not a generic chatbot. So we started crafting behavioral rules and safety prompts attached to every single user query:</p>
@@ -741,7 +209,7 @@ payload = {
                             <p><strong>2. Conversational "Fluff" Ruined TTS</strong>: Despite explicit instructions to remain under 35 words, the LLM constantly output conversational filler: <em>"Hello there! I'd be happy to log that healthy snack for you! One medium apple contains approximately 95 calories and 25 grams of carbs. Great job keeping your energy up today!"</em> Having to stand in your kitchen listening to a speaker drone on for 22 seconds to report a 95-calorie apple was an intolerable user experience.</p>
                         </div>
 
-                        <h2><i class="fas fa-sitemap"></i> Phase 2: The Architectural Pivot: The LLM as an Orchestrator</h2>
+                        <h2 id="phase-2-the-architectural-pivot-the-llm-as-an-or">Phase 2: The Architectural Pivot: The LLM as an Orchestrator</h2>
                         <p>We realized we were misusing the LLM. An autonomous food device does not need a language model to perform free-form creative writing. <strong>The LLM should be an Orchestration Layer, not a conversational author.</strong></p>
 
                         <p>We tore down the architecture and replaced it with a clean, two-step decoupled workflow:</p>
@@ -786,7 +254,7 @@ INTENT_TEMPLATES = {
                             <p>This single shift changed everything. By reducing the LLM's role to extracting structured JSON, our prompt size collapsed from <strong>1,620 tokens to just 82 tokens</strong>. Conversational hallucinations vanished. And most importantly: because the model no longer needed billions of parameters to hold complex conversational personas, <strong>it became realistic to run the LLM locally on the Raspberry Pi 4!</strong></p>
                         </div>
 
-                        <h2><i class="fas fa-cubes"></i> Phase 3: The Bare-Metal Wall & The Shift to Docker Containers</h2>
+                        <h2 id="phase-3-the-bare-metal-wall-the-shift-to-docker-">Phase 3: The Bare-Metal Wall & The Shift to Docker Containers</h2>
                         <p>Energized by our intent orchestration breakthrough, we attempted to install a local LLM runtime (<code>llama.cpp</code> / Python llama-cpp bindings) directly on our bare-metal Raspberry Pi 4 host alongside our existing <code>faster-whisper</code> and <code>piper-tts</code> virtual environments.</p>
 
                         <div class="callout-box danger">
@@ -929,7 +397,7 @@ services:
       - vita_net</code></pre>
                         </div>
 
-                        <h2><i class="fas fa-microchip"></i> Phase 4: Model Selection — Why We Chose Qwen</h2>
+                        <h2 id="phase-4-model-selection-why-we-chose-qwen">Phase 4: Model Selection — Why We Chose Qwen</h2>
                         <p>With our Docker environment stabilized, the question became: <em>Which small local language model can run on an edge device and reliably emit valid JSON without hallucinating or breaking syntax?</em></p>
 
                         <p>We benchmarked four compact open-weights models running 4-bit quantization (GGUF Q4_K_M) inside our Ollama container:</p>
@@ -980,7 +448,7 @@ services:
 
                         <p><strong>Qwen was the undisputed champion.</strong> Alibaba's Qwen2.5-0.5B displayed an astonishing ability to adhere to strict schema constraints despite its tiny parameter count. It extracted food items, quantities, and units with near-zero syntax errors.</p>
 
-                        <h2><i class="fas fa-tachometer-alt"></i> Phase 5: The CPU Reality Check: "Super Slow, But Architecturally Solid"</h2>
+                        <h2 id="phase-5-the-cpu-reality-check-super-slow-but-arc">Phase 5: The CPU Reality Check: "Super Slow, But Architecturally Solid"</h2>
                         <p>And now, the honest reality of the engineering bench: <strong>Running Qwen2.5 on the Raspberry Pi 4's quad-core Cortex-A72 CPU alongside STT and TTS was super slow.</strong></p>
 
                         <p>At an average throughput of <strong>3.4 to 4.6 tokens per second</strong>, emitting a 32-token JSON payload took <strong>7 to 9 seconds</strong>. When you combine that with STT transcription (~1.0s) and Piper audio generation (~0.4s), the user had to wait <strong>over 10 seconds</strong> between finishing their sentence and hearing VITA speak.</p>
@@ -995,7 +463,7 @@ services:
                             </ul>
                         </div>
 
-                        <h2><i class="fas fa-flag-checkered"></i> Week 4 Wrap-Up & Looking Ahead to Week 5</h2>
+                        <h2 id="week-4-wrap-up-looking-ahead-to-week-5">Week 4 Wrap-Up & Looking Ahead to Week 5</h2>
                         <p>Week 4 was one of the most critical weeks in VITA's history. We solved the conversational intelligence puzzle not by throwing bigger cloud models at the problem, but by engineering an elegant, modular orchestration architecture:</p>
                         <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
                             <li><strong style="color:#fff;">Banished prompt bloat</strong> by transitioning the LLM into a structured JSON intent extractor.</li>
@@ -1005,78 +473,62 @@ services:
                         </ul>
 
                         <p>The software architecture was locked and proven. Now, we had to fix the speed. Next week in <strong>Week 5</strong>, we leave the Raspberry Pi 4 behind to explore specialized single-board computers equipped with dedicated hardware <strong>NPUs (Neural Processing Units)</strong>—testing boards like Radxa and the Orange Pi 5 with the RK3588 processor to accelerate our local AI models into sub-second territory!</p>
+          <nav class="post-nav" aria-label="Adjacent articles"><a href="week-3.html">&larr; Week 3</a><a href="week-5.html">Week 5 &rarr;</a></nav>
+          </div>
+        </article>
 
-                    </div>
-                </article>
-            </main>
+        <aside class="article-sidebar" aria-label="Article navigation">
+          <div class="sidebar-card">
+            <h2>In this log</h2>
+            <ul class="toc-list">
+              <li><a href="#the-llm-architecture-evolution-in-week-4">The LLM Architecture Evolution in Week 4</a></li>
+              <li><a href="#phase-1-direct-openai-calls-the-prompt-bloat-nig">Phase 1: Direct OpenAI Calls &amp; The Prompt Bloat Nightmare</a></li>
+              <li><a href="#phase-2-the-architectural-pivot-the-llm-as-an-or">Phase 2: The Architectural Pivot: The LLM as an Orchestrator</a></li>
+              <li><a href="#phase-3-the-bare-metal-wall-the-shift-to-docker-">Phase 3: The Bare-Metal Wall &amp; The Shift to Docker Containers</a></li>
+              <li><a href="#phase-4-model-selection-why-we-chose-qwen">Phase 4: Model Selection — Why We Chose Qwen</a></li>
+              <li><a href="#phase-5-the-cpu-reality-check-super-slow-but-arc">Phase 5: The CPU Reality Check: &quot;Super Slow, But Architecturally Solid&quot;</a></li>
+              <li><a href="#week-4-wrap-up-looking-ahead-to-week-5">Week 4 Wrap-Up &amp; Looking Ahead to Week 5</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-card">
+            <h2>Build diary</h2>
+            <p>48 weekly engineering logs tracking how VITA was designed, tested, and built in Europe.</p>
+            <a href="../blog.html" class="btn btn-secondary btn-sm">Browse all 48 logs</a>
+          </div>
+          <div class="sidebar-card sidebar-cta-card">
+            <h2>Try VITA today</h2>
+            <p>Your meals, 17 vitamins and minerals, and your training in one deterministic plan. One free day, then &euro;7.99 a month.</p>
+            <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
 
-            <aside class="sidebar">
-                <div class="sidebar-widget">
-                    <h3>Follow Our Journey</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">This is one of the articles about how VITA was built.</p><a href="../blog.html" style="color:#34d399;font-weight:600;">See all articles</a>
-                </div>
-                <div class="sidebar-widget">
-                    <h3>VITA App</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Your meals and your training in one plan. One free day, then €7.99 a month.</p>
-                    <a href="../pricing.html" style="color: var(--primary); font-weight:600; text-decoration:none;">Prices</a>
-                </div>
-                <div class="sidebar-widget">
-                    <h3>LLM Benchmarks</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Diagnostic scripts for prompt bloat analysis, structured JSON routing, and local Qwen CPU benchmarks are included in the repository.</p>
-                    <a href="../blog/week-3.html" style="color: var(--primary); font-weight:600; text-decoration:none;">&larr; Read Week 3</a> | 
-                    <a href="../blog/week-5.html" style="color: var(--primary); font-weight:600; text-decoration:none;">Read Week 5 &rarr;</a>
-                </div>
-            </aside>
-        </div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="../index.html" class="brand-link" aria-label="VITA Home">
+          <img src="../assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-works.html">How it works</a>
+          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../pricing.html">Prices</a>
+          <a href="../blog.html">Blog</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
     </div>
+  </footer>
 
-    <footer>
-        <div class="container">
-            <p style="margin-bottom: 1rem;">
-                <a href="../index.html">Home</a>
-                <a href="../blog.html">Blog</a>
-                <a href="../contact.html">Contact</a>
-                <a href="../privacy.html">Privacy</a>
-            </p>
-            <p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p>
-        </div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Mobile Menu Toggle
-            const mobileToggle = document.querySelector('.mobile-nav-toggle');
-            const navLinks = document.querySelector('.nav-links');
-            
-            if (mobileToggle && navLinks) {
-                mobileToggle.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    navLinks.classList.toggle('active');
-                    const icon = mobileToggle.querySelector('i');
-                    if (navLinks.classList.contains('active')) {
-                        icon.className = 'fas fa-times';
-                    } else {
-                        icon.className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close menu if clicking outside
-                document.addEventListener('click', function(e) {
-                    if (!navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close mobile nav when clicking a link
-                navLinks.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    });
-                });
-            }
-        });
-    </script>
+  <script src="../assets/site.js" defer></script>
 </body>
 </html>

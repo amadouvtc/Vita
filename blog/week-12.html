@@ -1,390 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../favicon.ico" sizes="48x48">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <title>Week 12: Building the VITA End-to-End Test Console | VITA Blog</title>
-    <meta name="description" content="Why we built a personal Streamlit monolith to test VITA from speech to database-grounded response, and how the complete pipeline worked end to end.">
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --primary: #10b981; /* bright emerald green */
-            --primary-light: #34d399;
-            --primary-dark: #059669;
-            --accent: #f59e0b; /* amber */
-            --background: #090d0c; /* dark warm green-gray */
-            --surface: #111816; /* deep surface */
-            --surface-hover: #16201d;
-            --text-primary: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --text-light: #6b7280;
-            --border: rgba(255, 255, 255, 0.08);
-            --shadow: rgba(0, 0, 0, 0.4);
-            --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
-            --font-body: 'Inter', -apple-system, sans-serif;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-            --transition-normal: 250ms ease;
-        }
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        body {
-            font-family: var(--font-body);
-            background-color: var(--background);
-            color: var(--text-primary);
-            line-height: 1.7;
-            padding-top: 6rem;
-        }
-        
-        h1, h2, h3, h4 {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 1.2rem;
-        }
-        
-        h1 {
-            font-size: 2.5rem;
-            line-height: 1.2;
-        }
-        
-        h2 {
-            font-size: 1.75rem;
-            margin-top: 2rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-        }
-        
-        p {
-            margin-bottom: 1.5rem;
-            color: var(--text-secondary);
-        }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-        }
-        
-        /* Header - Glassmorphic */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            background: rgba(9, 13, 12, 0.8);
-            backdrop-filter: blur(12px);
-            z-index: 1000;
-            padding: 1.25rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-        
-        .header-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.6rem;
-            color: var(--primary);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-        }
-        
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            align-items: center;
-        }
-        
-        .nav-links a {
-            color: var(--text-primary);
-            text-decoration: none;
-            font-weight: 500;
-            transition: color var(--transition-normal);
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-        
-        .nav-links a.active {
-            color: var(--primary);
-            font-weight: 600;
-        }
-        
-        .nav-btn {
-            padding: 0.6rem 1.25rem;
-            background-color: var(--primary);
-            color: #0c0f0e !important;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background-color var(--transition-normal);
-        }
-        
-        .nav-btn:hover {
-            background-color: var(--primary-light);
-        }
-
-        /* Mobile Navigation Toggle */
-        .mobile-nav-toggle {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-            z-index: 1100;
-            padding: 0.5rem;
-        }
-        
-        /* Layout Grid */
-        .layout-grid {
-            display: grid;
-            grid-template-columns: 1fr 320px;
-            gap: 3rem;
-            margin-top: 2rem;
-        }
-        
-        /* Article Area */
-        article {
-            background-color: var(--surface);
-            padding: 2.5rem;
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            box-shadow: 0 10px 30px var(--shadow);
-        }
-        
-        .article-meta {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        
-        .article-category {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 0.25rem 0.75rem;
-            background: rgba(16, 185, 129, 0.1);
-            border-radius: 100px;
-        }
-        
-        .article-date {
-            font-size: 0.875rem;
-            color: var(--text-light);
-        }
-        
-        .article-body {
-            font-size: 1.05rem;
-        }
-        
-        .article-body code {
-            background: rgba(255, 255, 255, 0.06);
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-            color: var(--accent);
-            font-family: monospace;
-            font-size: 0.95rem;
-        }
-        
-        .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            transition: gap var(--transition-normal);
-        }
-        
-        .back-link:hover {
-            gap: 0.75rem;
-        }
-        
-        /* Sidebar */
-        .sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-        
-        .sidebar-widget {
-            background-color: var(--surface);
-            padding: 2rem;
-            border-radius: var(--radius-md);
-            border: 1px solid var(--border);
-        }
-        
-        .sidebar-widget h3 {
-            font-size: 1.15rem;
-            margin-bottom: 1rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 0.5rem;
-        }
-        
-        .subscribe-form input {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            color: white;
-            margin-bottom: 0.75rem;
-        }
-        
-        .subscribe-form button {
-            width: 100%;
-            padding: 0.75rem;
-            background-color: var(--primary);
-            color: #0c0f0e;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color var(--transition-normal);
-        }
-        
-        .subscribe-form button:hover {
-            background-color: var(--primary-light);
-        }
-        
-        /* Footer */
-        footer {
-            background: #060807;
-            padding: 3rem 0;
-            border-top: 1px solid var(--border);
-            margin-top: 5rem;
-            text-align: center;
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-        
-        footer a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            margin: 0 1rem;
-        }
-        
-        footer a:hover {
-            color: var(--primary);
-        }
-        
-        @media (max-width: 900px) {
-            .layout-grid {
-                grid-template-columns: 1fr;
-            }
-            body {
-                padding-top: 5rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .mobile-nav-toggle {
-                display: block;
-            }
-            
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100vh;
-                background-color: rgba(9, 13, 12, 0.95);
-                backdrop-filter: blur(20px);
-                border-left: 1px solid var(--border);
-                flex-direction: column;
-                justify-content: center;
-                gap: 2rem;
-                padding: 3rem;
-                transition: right 0.3s ease-in-out;
-                z-index: 1050;
-                box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-            }
-            
-            .nav-links.active {
-                right: 0;
-            }
-            
-            .nav-links a {
-                font-size: 1.2rem;
-                width: 100%;
-                text-align: center;
-            }
-            
-            .nav-links .nav-btn {
-                width: 100%;
-                text-align: center;
-                padding: 0.75rem;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Week 12: Building the VITA End-to-End Test Console | VITA Blog</title>
+  <meta name="description" content="Why we built a personal Streamlit monolith to test VITA from speech to database-grounded response, and how the complete pipeline worked end to end.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/blog-article.css">
 </head>
 <body>
-    <header>
-        <div class="container header-container">
-            <a href="../index.html" class="logo"><img src="../assets/logo.svg" alt="" width="30" height="30" style="height:1.25em;width:auto;vertical-align:-.27em;margin-right:.28em;display:inline-block">VITA</a>
-            <button class="mobile-nav-toggle" aria-label="Toggle Menu">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="nav-links">
-                <a href="../index.html">Home</a>
-                <a href="../blog.html" class="active">Blog</a>
-                <a href="../contact.html">Contact</a>
-                <a href="../privacy.html">Privacy</a>
-                <a href="../pricing.html" class="nav-btn">Prices</a>
-            </div>
-        </div>
-    </header>
-    <div style="background:#111816;border-bottom:1px solid rgba(251,191,36,.45);padding:14px 20px;text-align:center;font-size:15px;line-height:1.5;color:#f3f4f6;">
-        This article is part of our build diary and describes VITA as it was at that time. Today VITA is one app with one server, and a monthly plan. <a href="../how-it-works.html" style="color:#34d399;">See how VITA works now</a>
-    </div>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-    <div class="container">
-        <div class="layout-grid">
-            <main>
-                <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
-                <article>
-                    <div class="article-meta">
-                        <span class="article-category">Developer Tooling</span>
-                        <span class="article-date">March 23, 2026</span>
-                    </div>
-                    <h1>Week 12: Building the VITA End-to-End Test Console</h1>
-                    <div class="article-body">
-                        
-            <p>Last week, the hardware plan hit a wall. By the end of Week 11, we had moved from a dedicated kitchen device, to the idea of a Raspberry Pi cloud terminal, to a phone app. Then came the more interesting possibility: perhaps the entire VITA app could run locally on a phone if we could keep it below 2GB.</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" aria-label="VITA Home">
+        <img src="../assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+    <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="article-masthead">
+      <div class="wrap">
+        <a href="../blog.html" class="article-back">&larr; All build logs</a>
+        <div class="article-meta-row">
+          <span class="article-cat-pill">Developer Tooling</span>
+          <span class="article-date-meta">March 23, 2026</span>
+        </div>
+        <h1>Week 12: Building the VITA End-to-End Test Console</h1>
+        <p class="diary-context-note">Part of our public build diary documenting VITA as it evolved week by week. Today VITA is one mobile app and one server on a monthly plan. <a href="../how-it-works.html">See how VITA works now</a>.</p>
+      </div>
+    </section>
+
+    <section class="article-band">
+      <div class="wrap article-grid">
+        <article class="article-folio">
+          <div class="article-body">
+<p>Last week, the hardware plan hit a wall. By the end of Week 11, we had moved from a dedicated kitchen device, to the idea of a Raspberry Pi cloud terminal, to a phone app. Then came the more interesting possibility: perhaps the entire VITA app could run locally on a phone if we could keep it below 2GB.</p>
             <p>Before choosing a direction, I needed to experience the product as a user and test the complete loop. We had built the individual services and could call their APIs one at a time, but that only proved that each node answered its own request. It did not tell us whether the system worked when a person spoke, corrected a transcript, waited for a grounded answer, and heard VITA speak back.</p>
             <p>So this week was about building a tool I could use myself: a local WebGUI that connected the pieces and made the full pipeline visible. It was not a public-facing product interface. It was my test bench for asking the same questions a real user would ask, seeing where each request went, and catching failures at the boundaries between services.</p>
 
-            <h2>Why Streamlit Was the Right Tool for This Job</h2>
+            <h2 id="why-streamlit-was-the-right-tool-for-this-job">Why Streamlit Was the Right Tool for This Job</h2>
             <p>I chose Streamlit because the immediate audience was one person: me. The backend, models, and test scripts were already Python-based, so I could build the interface in the same environment and call the existing services without introducing a second application stack. A dedicated React frontend would have meant more setup, a separate build pipeline, and more code to maintain before I could test the product itself.</p>
             <p>Speed of iteration mattered more than a polished public interface. If I changed the request payload, added a review step, or needed to inspect another response field, I wanted to adjust the Python page and try the flow again. The goal was to shorten the loop between noticing a problem and reproducing it. Streamlit let me put controls, transcript text, JSON responses, and diagnostics in front of myself quickly.</p>
             <p>There was one important catch: Streamlit reruns the script when a user interacts with a widget. A quick prototype can put recording, HTTP calls, application logic, and session state into one file, but that makes every change harder to reason about. The GUI had to remain a useful test instrument as the system grew, so we eventually separated those responsibilities instead of letting the first prototype become a permanent monolith.</p>
 
-            <h2>The User Journey We Needed to Test</h2>
+            <h2 id="the-user-journey-we-needed-to-test">The User Journey We Needed to Test</h2>
             <p>The real test was not simply “does speech recognition work?” It was whether one utterance could travel through every stage while preserving the data and meaning at each boundary:</p>
             <ol>
                 <li><strong>Speak:</strong> The WebGUI starts and stops recording through the STT service. While recording, it polls for partial transcript updates.</li>
@@ -445,11 +140,11 @@
                 <figcaption style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.65rem;">STT returns the transcript to the GUI for review; the GUI submits the confirmed text to Core API, then sends the generated speech text to TTS. The diagram summarizes those stages as one testable user journey.</figcaption>
             </figure>
 
-            <h2>Why the GUI Had to Be More Than One Screen</h2>
+            <h2 id="why-the-gui-had-to-be-more-than-one-screen">Why the GUI Had to Be More Than One Screen</h2>
             <p>A useful end-to-end test console had to make failures diagnosable, not just show a final answer. The GUI grew to expose the workflow around that conversation: review and correct transcripts, inspect intent confidence and extracted JSON, view database results, check service health, switch models and voices, and inspect latency and raw payloads. That meant each tab was a different window into the same service system, not a separate implementation of the backend.</p>
             <p>One important boundary was user control. The recognizer can mishear; the classifier can choose the wrong intent; an extraction can have the wrong quantity. A test surface should let me see and correct the intermediate result before I blame the wrong service. The review step was therefore part of the end-to-end path, not a cosmetic confirmation screen.</p>
 
-            <h2>From Individual API Calls to One Testable Workflow</h2>
+            <h2 id="from-individual-api-calls-to-one-testable-workfl">From Individual API Calls to One Testable Workflow</h2>
             <p>In the early work, calling an endpoint directly was a practical way to check a container. But direct calls could not preserve the whole interaction: recording state, partial transcript polling, editable text, intent results, JSON, history, and spoken feedback all had to survive across the UI's reruns.</p>
             <p>The page controller became the place where a user action starts a workflow and the result updates the visible state. For example, the review page calls an orchestration service, checks a typed result, renders the returned intent and JSON, and then requests speech feedback:</p>
             <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>result = orc_service.orchestrate_intent(
@@ -467,81 +162,70 @@ if result.success and result.payload:
     )</code></pre>
             <p>This is deliberately a page-level example, not the implementation of the classifier or database query. The page knows about user interaction and session state; the service coordinates the use case; the transport client handles HTTP; the backend owns classification, extraction, and factual retrieval.</p>
 
-            <h2>One Streamlit Monolith, on Purpose</h2>
+            <h2 id="one-streamlit-monolith-on-purpose">One Streamlit Monolith, on Purpose</h2>
             <p>This week's GUI was a monolith. The interface, the widget callbacks, the session state, the HTTP requests, and the workflow glue all lived together in one Streamlit application. The backend was still made up of separate services and containers; it was the test interface itself that was one application.</p>
             <p>That was a deliberate choice for a personal engineering tool. I needed to test the full user journey now, not spend weeks building and rebuilding a separate frontend every time the pipeline changed. Python was already the language of the surrounding tools, and Streamlit let me put a button in front of each important action, send the API call, inspect the response, and keep moving.</p>
             <p>For the first end-to-end test bench, the trade-off made sense: one place to connect the stages and find out whether the system worked as a product. The cost appeared as the interface grew. Every new control or workflow added more behavior to the same file. UI rendering, state updates, network calls, and application logic became harder to change independently, and a small edit could have consequences elsewhere in the page.</p>
             <p>We did not refactor the interface this week. We used the monolith to learn what the GUI actually needed to do. By the end of the week, the next question was clear: how could we keep Streamlit's fast iteration while organizing the code so that adding another screen did not mean extending the same monolithic script? That design problem became Week 13.</p>
 
-            <h2>What the First GUI Proved</h2>
+            <h2 id="what-the-first-gui-proved">What the First GUI Proved</h2>
             <p>The GUI let me test VITA as a user rather than only as an engineer sending isolated API calls. I could see a missing transcript, a wrong intent, a malformed extraction, a database-grounding failure, or a TTS problem in context. It also exposed service health, model selection, and timing so I could narrow down which part of the chain needed attention.</p>
             <p>The important result was not a finished production interface. It was that I could exercise speech, review, classification, database grounding, and spoken feedback through one usable surface. That experience gave us concrete requirements for the architecture we would design next week.</p>
-        
-                    </div>
-                </article>
-            </main>
+          <nav class="post-nav" aria-label="Adjacent articles"><a href="week-11.html">&larr; Week 11</a><a href="week-13.html">Week 13 &rarr;</a></nav>
+          </div>
+        </article>
 
-            <aside class="sidebar">
-                <div class="sidebar-widget">
-                    <h3>Follow Our Journey</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">This is one of the articles about how VITA was built.</p><a href="../blog.html" style="color:#34d399;font-weight:600;">See all articles</a>
-                </div>
-                <div class="sidebar-widget">
-                    <h3>VITA App</h3>
-                    <p style="font-size: 0.9rem; margin-bottom: 1rem;">Your meals and your training in one plan. One free day, then €7.99 a month.</p>
-                    <a href="../pricing.html" style="color: var(--primary); font-weight:600; text-decoration:none;">Prices</a>
-                </div>
-            </aside>
-        </div>
+        <aside class="article-sidebar" aria-label="Article navigation">
+          <div class="sidebar-card">
+            <h2>In this log</h2>
+            <ul class="toc-list">
+              <li><a href="#why-streamlit-was-the-right-tool-for-this-job">Why Streamlit Was the Right Tool for This Job</a></li>
+              <li><a href="#the-user-journey-we-needed-to-test">The User Journey We Needed to Test</a></li>
+              <li><a href="#why-the-gui-had-to-be-more-than-one-screen">Why the GUI Had to Be More Than One Screen</a></li>
+              <li><a href="#from-individual-api-calls-to-one-testable-workfl">From Individual API Calls to One Testable Workflow</a></li>
+              <li><a href="#one-streamlit-monolith-on-purpose">One Streamlit Monolith, on Purpose</a></li>
+              <li><a href="#what-the-first-gui-proved">What the First GUI Proved</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-card">
+            <h2>Build diary</h2>
+            <p>48 weekly engineering logs tracking how VITA was designed, tested, and built in Europe.</p>
+            <a href="../blog.html" class="btn btn-secondary btn-sm">Browse all 48 logs</a>
+          </div>
+          <div class="sidebar-card sidebar-cta-card">
+            <h2>Try VITA today</h2>
+            <p>Your meals, 17 vitamins and minerals, and your training in one deterministic plan. One free day, then &euro;7.99 a month.</p>
+            <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="../index.html" class="brand-link" aria-label="VITA Home">
+          <img src="../assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-works.html">How it works</a>
+          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../pricing.html">Prices</a>
+          <a href="../blog.html">Blog</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
     </div>
+  </footer>
 
-    <footer>
-        <div class="container">
-            <p style="margin-bottom: 1rem;">
-                <a href="../index.html">Home</a>
-                <a href="../blog.html">Blog</a>
-                <a href="../contact.html">Contact</a>
-                <a href="../privacy.html">Privacy</a>
-            </p>
-            <p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p>
-        </div>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Mobile Menu Toggle
-            const mobileToggle = document.querySelector('.mobile-nav-toggle');
-            const navLinks = document.querySelector('.nav-links');
-            
-            if (mobileToggle && navLinks) {
-                mobileToggle.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    navLinks.classList.toggle('active');
-                    const icon = mobileToggle.querySelector('i');
-                    if (navLinks.classList.contains('active')) {
-                        icon.className = 'fas fa-times';
-                    } else {
-                        icon.className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close menu if clicking outside
-                document.addEventListener('click', function(e) {
-                    if (!navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    }
-                });
-                
-                // Close mobile nav when clicking a link
-                navLinks.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', () => {
-                        navLinks.classList.remove('active');
-                        mobileToggle.querySelector('i').className = 'fas fa-bars';
-                    });
-                });
-            }
-        });
-    </script>
+  <script src="../assets/site.js" defer></script>
 </body>
 </html>

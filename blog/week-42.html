@@ -1,64 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../favicon.ico" sizes="48x48">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <title>Week 42: Safety Across Days, Not Just One Plate | VITA Blog</title>
-    <meta name="description" content="How VITA specifies rolling exposure and diversity windows, distinguishes EFSA methylmercury TWI from its own planning budget, and frames M2 supplement evidence without overstating qualification.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root { --primary:#10b981; --primary-light:#34d399; --accent:#f59e0b; --background:#090d0c; --surface:#111816; --text-primary:#f3f4f6; --text-secondary:#9ca3af; --text-light:#6b7280; --border:rgba(255,255,255,.08); --shadow:rgba(0,0,0,.4); --font-heading:'Poppins','Inter',-apple-system,sans-serif; --font-body:'Inter',-apple-system,sans-serif; --radius-md:12px; --radius-lg:20px; }
-        * { margin:0; padding:0; box-sizing:border-box; }
-        body { font-family:var(--font-body); background:var(--background); color:var(--text-primary); line-height:1.7; padding-top:6rem; }
-        h1,h2,h3 { font-family:var(--font-heading); color:#fff; font-weight:700; margin-bottom:1.2rem; }
-        h1 { font-size:2.5rem; line-height:1.2; } h2 { font-size:1.75rem; margin-top:2rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
-        p { margin-bottom:1.5rem; color:var(--text-secondary); }
-        .container { max-width:1200px; margin:0 auto; padding:0 1.5rem; }
-        header { position:fixed; top:0; left:0; width:100%; background:rgba(9,13,12,.9); z-index:1000; padding:1.25rem 0; border-bottom:1px solid var(--border); }
-        .header-container { display:flex; justify-content:space-between; align-items:center; }
-        .logo { font-family:var(--font-heading); font-weight:700; font-size:1.6rem; color:var(--primary); text-decoration:none; }
-        .nav-links { display:flex; gap:2rem; align-items:center; } .nav-links a { color:var(--text-primary); text-decoration:none; font-weight:500; }
-        .nav-links a.active,.nav-links a:hover { color:var(--primary); } .nav-btn { padding:.6rem 1.25rem; background:var(--primary); color:#0c0f0e!important; border-radius:8px; font-weight:600; }
-        .mobile-nav-toggle { display:none; background:none; border:0; color:var(--text-primary); font-size:1.5rem; padding:.5rem; }
-        .layout-grid { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:3rem; margin-top:2rem; } main { min-width:0; }
-        article,.sidebar-widget { background:var(--surface); border:1px solid var(--border); box-shadow:0 10px 30px var(--shadow); }
-        article { padding:2.5rem; border-radius:var(--radius-lg); } .article-meta { display:flex; gap:1rem; align-items:center; margin-bottom:1.5rem; }
-        .article-category { color:var(--primary); background:rgba(16,185,129,.1); padding:.25rem .75rem; border-radius:100px; font-size:.75rem; font-weight:600; text-transform:uppercase; }
-        .article-date { color:var(--text-light); font-size:.875rem; } .article-body { font-size:1.05rem; }
-        .article-body code { background:rgba(255,255,255,.06); padding:.15rem .35rem; border-radius:4px; color:var(--accent); font-family:monospace; font-size:.92em; }
-        .back-link { display:inline-flex; color:var(--primary); text-decoration:none; font-weight:600; margin-bottom:1.5rem; }
-        .sidebar { display:flex; flex-direction:column; gap:2rem; } .sidebar-widget { padding:2rem; border-radius:var(--radius-md); }
-        .sidebar-widget h3 { font-size:1.15rem; border-bottom:1px solid var(--border); padding-bottom:.5rem; }
-        .subscribe-form input,.subscribe-form button { width:100%; padding:.75rem; border-radius:6px; margin-bottom:.75rem; }
-        .subscribe-form input { background:#151b18; border:1px solid var(--border); color:#fff; } .subscribe-form button { background:var(--primary); border:0; font-weight:700; }
-        figure { margin:2rem 0; text-align:center; overflow-x:auto; } figure svg { display:block; width:100%; min-width:740px; height:auto; background:#0d1210; border:1px solid var(--border); border-radius:8px; }
-        figcaption { color:var(--text-light); font-size:.875rem; margin-top:.5rem; }
-        pre { overflow-x:auto; padding:1rem 1.2rem; background:#080b0a; border:1px solid var(--border); border-radius:8px; color:#d1fae5; font-size:.88rem; line-height:1.55; margin:1.5rem 0; }
-        pre code { color:inherit!important; background:none!important; padding:0!important; }
-        .callout { padding:1rem 1.2rem; border-left:3px solid var(--accent); background:rgba(245,158,11,.08); border-radius:0 8px 8px 0; margin:1.5rem 0; color:var(--text-secondary); }
-        footer { background:#060807; padding:3rem 0; border-top:1px solid var(--border); margin-top:5rem; text-align:center; color:var(--text-light); } footer a { color:var(--text-secondary); text-decoration:none; margin:0 1rem; }
-        @media(max-width:900px) { .layout-grid { grid-template-columns:1fr; } body { padding-top:5rem; } }
-        @media(max-width:768px) { .mobile-nav-toggle { display:block; } .nav-links { position:fixed; top:0; right:-100%; width:280px; height:100vh; background:#090d0cf5; flex-direction:column; justify-content:center; gap:2rem; padding:3rem; transition:right .3s ease; z-index:1050; } .nav-links.active { right:0; } .nav-links a { font-size:1.2rem; width:100%; text-align:center; } article { padding:1.5rem; } h1 { font-size:2rem; } }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Week 42: Safety Across Days, Not Just One Plate | VITA Blog</title>
+  <meta name="description" content="How VITA specifies rolling exposure and diversity windows, distinguishes EFSA methylmercury TWI from its own planning budget, and frames M2 supplement evidence without overstating qualification.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/blog-article.css">
 </head>
 <body>
-    <header><div class="container header-container"><a href="../index.html" class="logo"><img src="../assets/logo.svg" alt="" width="30" height="30" style="height:1.25em;width:auto;vertical-align:-.27em;margin-right:.28em;display:inline-block">VITA</a><button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button><nav class="nav-links"><a href="../index.html">Home</a><a href="../blog.html" class="active">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../pricing.html" class="nav-btn">Prices</a></nav></div></header>
-    <div style="background:#111816;border-bottom:1px solid rgba(251,191,36,.45);padding:14px 20px;text-align:center;font-size:15px;line-height:1.5;color:#f3f4f6;">
-        This article is part of our build diary and describes VITA as it was at that time. Today VITA is one app with one server, and a monthly plan. <a href="../how-it-works.html" style="color:#34d399;">See how VITA works now</a>
-    </div>
-    <div class="container"><div class="layout-grid"><main><a href="../blog.html" class="back-link">&larr; Back to Blog</a><article>
-        <div class="article-meta"><span class="article-category">Longitudinal Safety</span><span class="article-date">October 21, 2026</span></div>
-        <h1>Week 42: Safety Across Days, Not Just One Plate</h1>
-        <div class="article-body">
-            <p>A meal can be safe in isolation and still be the wrong next recommendation. Methylmercury accumulates across seafood meals; repeated recipes narrow variety; liver frequency and preformed vitamin A have different time horizons. CR-03 makes those horizons explicit. That is a contract for looking beyond one plate, but the code and qualification status still determine which parts we can claim are enforced today.</p>
+  <a href="#main" class="skip-link">Skip to main content</a>
 
-            <h2>Four Windows, Four Different Questions</h2>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" aria-label="VITA Home">
+        <img src="../assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+    <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="main">
+    <section class="article-masthead">
+      <div class="wrap">
+        <a href="../blog.html" class="article-back">&larr; All build logs</a>
+        <div class="article-meta-row">
+          <span class="article-cat-pill">Longitudinal Safety</span>
+          <span class="article-date-meta">October 21, 2026</span>
+        </div>
+        <h1>Week 42: Safety Across Days, Not Just One Plate</h1>
+        <p class="diary-context-note">Part of our public build diary documenting VITA as it evolved week by week. Today VITA is one mobile app and one server on a monthly plan. <a href="../how-it-works.html">See how VITA works now</a>.</p>
+      </div>
+    </section>
+
+    <section class="article-band">
+      <div class="wrap article-grid">
+        <article class="article-folio">
+          <div class="article-body">
+<p>A meal can be safe in isolation and still be the wrong next recommendation. Methylmercury accumulates across seafood meals; repeated recipes narrow variety; liver frequency and preformed vitamin A have different time horizons. CR-03 makes those horizons explicit. That is a contract for looking beyond one plate, but the code and qualification status still determine which parts we can claim are enforced today.</p>
+
+            <h2 id="four-windows-four-different-questions">Four Windows, Four Different Questions</h2>
             <figure>
                 <svg viewBox="0 0 920 330" role="img" aria-labelledby="window-title window-desc">
                     <title id="window-title">Four separate rolling history windows</title>
@@ -78,7 +92,7 @@
             <p>The CR-03 contract separates a rolling 7-day exposure window, a 28-day diversity window, a 30-day offal-frequency window, and a rolling 24-hour preformed-vitamin-A window. The production code's timestamp helper uses continuous intervals of the form <code>[T - span, T)</code>, so an event exactly at the left boundary is included and an event at T is not.</p>
             <p>For the 28-day diversity policy, the contract treats consumed and recommended meals as diversity history, while exposure sums use confirmed consumed history. A repeated main recipe in the immediately preceding equivalent meal-slot class is a hard repeat block; repeated primary protein in the recent sequence can instead be a soft ranking penalty. A soft penalty is not a toxicology failure and must not rewrite Pareto scores.</p>
 
-            <h2>Methylmercury: Reference Limit and Product Budget</h2>
+            <h2 id="methylmercury-reference-limit-and-product-budget">Methylmercury: Reference Limit and Product Budget</h2>
             <p>For a candidate evaluated at time T, the 7-day safety calculation sums confirmed consumed exposure in the rolling window, the candidate's materialized exposure, and applicable same-day projected siblings. Ingredient mass is converted from grams to kilograms and multiplied by a species-linked occurrence concentration in micrograms per kilogram. Missing identity or occurrence evidence for a sensitive food fails closed; it is not treated as zero.</p>
             <pre><code>projected_ug = historical_consumed_ug
              + candidate_ug
@@ -88,12 +102,12 @@ PASS when projected_ug &lt;= EFSA_TWI_ug</code></pre>
             <p>EFSA's methylmercury TWI is 1.3 micrograms per kilogram body weight per week. For a 70 kg adult, that reference limit is 91 micrograms per week. In the current <code>longitudinal.py</code> evaluator, Gate 4A compares projected exposure against this TWI.</p>
             <p>A separate VITA weekly-planning policy uses 0.91 micrograms/kg/week, or 70% of the EFSA TWI, reserving 30% headroom. At 70 kg that budget is 63.7 micrograms/week. It is a VITA product-policy cap, not an EFSA value. The older weekly <code>PlanConstraintValidator</code> uses that P-11 budget; it is a separate policy surface from CR-03's Gate 4A statutory-reference comparison, not a reason to relabel 0.91 as the TWI.</p>
 
-            <h2>What the Current Window Code Proves</h2>
+            <h2 id="what-the-current-window-code-proves">What the Current Window Code Proves</h2>
             <p><code>get_window_span()</code> returns distinct 7-day, 28-day, 30-day, and 24-hour durations, and <code>test_temporal_windows.py</code> checks their separation and boundary behavior. In the current <code>longitudinal.py</code>, I can trace an active rolling-7-day methylmercury evaluator and 28-day diversity/exact-repeat evaluation. I do not find corresponding cumulative offal-frequency or preformed-vitamin-A evaluators there: for those two policies, the window definitions and duration tests are not proof that the exposure rules are being enforced in the planning path.</p>
             <p>There is also a projection-boundary mismatch to resolve. CR-03 limits accepted-future exposure projections to the same day and treats sibling candidates as part of the current planning request. The current Gate 4A code adds projection exposure based on the event role, but that loop does not check each projected timestamp against the candidate day. The contract's same-day boundary should not be claimed as enforced by that code path until it is reconciled.</p>
             <p>The CR-03 spec also marks broad implementation qualification pending, the 30-day behavioral qualification pending, and production contaminant dataset pinning pending. It records a green synthetic L1 mercury acceptance oracle, which is useful but narrower: a fixture oracle is not a pinned production occurrence provider or a complete release qualification.</p>
 
-            <h2>M2 Adds a Second Evidence Gate</h2>
+            <h2 id="m2-adds-a-second-evidence-gate">M2 Adds a Second Evidence Gate</h2>
             <p>The M2 supplement specification allows an automated recommendation only when safety, upper-limit, and dose-policy checks pass, and at least one of two evidence routes qualifies:</p>
             <pre><code>Eligible = SafetyPass AND ULPass AND DosePolicyPass
            AND (FoodShortfallEvidenceQualification
@@ -102,10 +116,59 @@ PASS when projected_ug &lt;= EFSA_TWI_ug</code></pre>
             <p>The October 8 M2 persona simulation report describes 12 personas over 30 days, 360 person-days, 12/12 decision concordance, and a reported 74.65 ms pipeline time. Those numbers describe simulation evidence, not qualified deployment. The M2 master still says qualification and test execution are pending, and external M2-8 launch gates remain open, including legal/regulatory classification, GDPR DPIA, clinical protocol review, and merchant terms. Its guideline records are identified as synthetic fixtures pending external authority verification.</p>
 
             <p>Across both milestones, the design principle is simple: a day-scale threshold, a week-scale exposure budget, and a month-scale recurrence policy answer different questions. Preserve the units, preserve the window, and preserve the status of the evidence behind each decision.</p>
-        </div>
-    </article></main>
-    <aside class="sidebar"><div class="sidebar-widget"><h3>Follow Our Journey</h3><p style="font-size:.9rem;margin-bottom:1rem;">This is one of the articles about how VITA was built.</p><a href="../blog.html" style="color:#34d399;font-weight:600;">See all articles</a></div><div class="sidebar-widget"><h3>VITA App</h3><p style="font-size:.9rem;margin-bottom:1rem;">Your meals and your training in one plan. One free day, then €7.99 a month.</p><a href="../pricing.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Prices</a></div></aside></div></div>
-    <footer><div class="container"><p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p><p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p></div></footer>
-    <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
+          <nav class="post-nav" aria-label="Adjacent articles"><a href="week-41.html">&larr; Week 41</a><a href="week-43.html">Week 43 &rarr;</a></nav>
+          </div>
+        </article>
+
+        <aside class="article-sidebar" aria-label="Article navigation">
+          <div class="sidebar-card">
+            <h2>In this log</h2>
+            <ul class="toc-list">
+              <li><a href="#four-windows-four-different-questions">Four Windows, Four Different Questions</a></li>
+              <li><a href="#methylmercury-reference-limit-and-product-budget">Methylmercury: Reference Limit and Product Budget</a></li>
+              <li><a href="#what-the-current-window-code-proves">What the Current Window Code Proves</a></li>
+              <li><a href="#m2-adds-a-second-evidence-gate">M2 Adds a Second Evidence Gate</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-card">
+            <h2>Build diary</h2>
+            <p>48 weekly engineering logs tracking how VITA was designed, tested, and built in Europe.</p>
+            <a href="../blog.html" class="btn btn-secondary btn-sm">Browse all 48 logs</a>
+          </div>
+          <div class="sidebar-card sidebar-cta-card">
+            <h2>Try VITA today</h2>
+            <p>Your meals, 17 vitamins and minerals, and your training in one deterministic plan. One free day, then &euro;7.99 a month.</p>
+            <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="../index.html" class="brand-link" aria-label="VITA Home">
+          <img src="../assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-works.html">How it works</a>
+          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../pricing.html">Prices</a>
+          <a href="../blog.html">Blog</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js" defer></script>
 </body>
 </html>

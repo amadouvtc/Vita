@@ -1,135 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="../favicon.ico" sizes="48x48">
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-    <title>Week 48: The Science-Based Goal Engine, GDPR Security Hardening, and Native Mobile UX (M0–M3) | VITA Blog</title>
-    <meta name="description" content="Delivering the deterministic Goal & Timeline Engine (Phases 1.1-2.6 + Option A), GDPR erasure tombstones, OS-level single-writer flock protection, FEFO pantry deduction, Post-Workout Refuel slots, and the complete M0-M3 Native Mobile UX Migration on Expo Router.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #10b981;
-            --primary-light: #34d399;
-            --accent: #f59e0b;
-            --accent-cyan: #06b6d4;
-            --danger: #ef4444;
-            --background: #090d0c;
-            --surface: #111816;
-            --surface-card: #131d1a;
-            --text-primary: #f3f4f6;
-            --text-secondary: #9ca3af;
-            --text-light: #6b7280;
-            --border: rgba(255, 255, 255, .08);
-            --shadow: rgba(0, 0, 0, .4);
-            --font-heading: 'Poppins', 'Inter', -apple-system, sans-serif;
-            --font-body: 'Inter', -apple-system, sans-serif;
-            --radius-md: 12px;
-            --radius-lg: 20px;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: var(--font-body); background: var(--background); color: var(--text-primary); line-height: 1.75; padding-top: 6rem; }
-        h1, h2, h3, h4 { font-family: var(--font-heading); color: #fff; font-weight: 700; margin-bottom: 1.15rem; letter-spacing: -0.015em; }
-        h1 { font-size: 2.4rem; line-height: 1.22; background: linear-gradient(135deg, #fff 45%, var(--primary-light) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        h2 { font-size: 1.65rem; margin-top: 2.6rem; border-bottom: 1px solid var(--border); padding-bottom: .55rem; display: flex; align-items: center; gap: .65rem; }
-        h2 i { color: var(--primary); font-size: 1.3rem; }
-        h3 { font-size: 1.2rem; margin-top: 1.75rem; color: var(--primary-light); }
-        p { margin-bottom: 1.35rem; color: #d1d5db; font-size: 1.03rem; }
-        ul, ol { margin: 0 0 1.45rem 1.5rem; color: #d1d5db; }
-        li { margin-bottom: .55rem; }
-        .container { max-width: 1220px; margin: 0 auto; padding: 0 1.5rem; }
-        header { position: fixed; top: 0; left: 0; width: 100%; background: rgba(9, 13, 12, .92); backdrop-filter: blur(12px); z-index: 1000; padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
-        .header-container { display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-family: var(--font-heading); font-weight: 700; font-size: 1.6rem; color: var(--primary); text-decoration: none; }
-        .nav-links { display: flex; gap: 2rem; align-items: center; }
-        .nav-links a { color: var(--text-primary); text-decoration: none; font-weight: 500; }
-        .nav-links a.active, .nav-links a:hover { color: var(--primary); }
-        .nav-btn { padding: .6rem 1.25rem; background: var(--primary); color: #0c0f0e !important; border-radius: 8px; font-weight: 600; }
-        .mobile-nav-toggle { display: none; background: none; border: 0; color: var(--text-primary); font-size: 1.5rem; padding: .5rem; cursor: pointer; }
-        .layout-grid { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 2.75rem; margin-top: 2rem; }
-        main { min-width: 0; }
-        article, .sidebar-widget { background: var(--surface); border: 1px solid var(--border); box-shadow: 0 10px 30px var(--shadow); }
-        article { padding: 2.6rem; border-radius: var(--radius-lg); }
-        .article-meta { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.35rem; flex-wrap: wrap; }
-        .article-category { color: var(--primary); background: rgba(16, 185, 129, .12); padding: .28rem .8rem; border-radius: 100px; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-        .article-date { color: var(--text-light); font-size: .875rem; }
-        .article-body code { background: rgba(255, 255, 255, .07); padding: .15rem .4rem; border-radius: 4px; color: var(--accent); font-family: monospace; font-size: .9em; }
-        .back-link { display: inline-flex; color: var(--primary); text-decoration: none; font-weight: 600; margin-bottom: 1.4rem; }
-        .sidebar { display: flex; flex-direction: column; gap: 1.8rem; }
-        .sidebar-widget { padding: 1.75rem; border-radius: var(--radius-md); }
-        .sidebar-widget h3 { font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: .5rem; color: #fff; margin-top: 0; margin-bottom: 1rem; }
-        .toc-list { list-style: none; margin: 0; padding: 0; }
-        .toc-list li { margin-bottom: .55rem; font-size: .9rem; }
-        .toc-list a { color: var(--text-secondary); text-decoration: none; transition: color .2s; }
-        .toc-list a:hover { color: var(--primary-light); }
-        .subscribe-form input, .subscribe-form button { width: 100%; padding: .75rem; border-radius: 6px; margin-bottom: .75rem; }
-        .subscribe-form input { background: #151b18; border: 1px solid var(--border); color: #fff; }
-        .subscribe-form button { background: var(--primary); border: 0; font-weight: 700; cursor: pointer; color: #062118; }
-        figure { margin: 2rem 0; text-align: center; overflow-x: auto; }
-        figure svg { display: block; width: 100%; min-width: 740px; height: auto; background: #0d1210; border: 1px solid var(--border); border-radius: 10px; }
-        figcaption { color: var(--text-light); font-size: .875rem; margin-top: .6rem; }
-        .code-block { margin: 1.6rem 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); background: #080b0a; }
-        .code-header { background: #121a17; padding: .55rem 1rem; font-family: monospace; font-size: .82rem; color: var(--primary-light); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
-        pre { overflow-x: auto; padding: 1.1rem 1.25rem; background: #080b0a; color: #d1fae5; font-size: .86rem; line-height: 1.58; margin: 0; }
-        pre code { color: inherit !important; background: none !important; padding: 0 !important; }
-        .callout { padding: 1.15rem 1.35rem; border-left: 3px solid var(--accent); background: rgba(245, 158, 11, .08); border-radius: 0 10px 10px 0; margin: 1.6rem 0; color: #e5e7eb; }
-        .user-story { padding: 1.2rem 1.4rem; border-left: 3px solid var(--primary); background: rgba(16, 185, 129, .08); border-radius: 0 10px 10px 0; margin: 1.6rem 0; }
-        .user-story-label { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary-light); margin-bottom: .45rem; display: block; }
-        .user-story p { margin-bottom: 0; color: #f3f4f6; font-size: .98rem; }
-        .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 1.75rem 0; }
-        .kpi-card { background: var(--surface-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; text-align: center; }
-        .kpi-value { font-family: var(--font-heading); font-size: 1.55rem; font-weight: 700; color: var(--primary-light); display: block; }
-        .kpi-label { font-size: .8rem; color: var(--text-secondary); margin-top: .25rem; display: block; }
-        .metrics-table { width: 100%; border-collapse: collapse; margin: 1.6rem 0; font-size: .9rem; }
-        .metrics-table th, .metrics-table td { padding: .72rem .85rem; border: 1px solid var(--border); text-align: left; }
-        .metrics-table th { background: rgba(16, 185, 129, .12); color: #fff; font-weight: 600; }
-        .metrics-table td { color: #d1d5db; }
-        .metrics-table tr:nth-child(even) td { background: rgba(255, 255, 255, .02); }
-        .post-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
-        .post-nav a { color: var(--primary); text-decoration: none; font-weight: 600; }
-        footer { background: #060807; padding: 3rem 0; border-top: 1px solid var(--border); margin-top: 5rem; text-align: center; color: var(--text-light); }
-        footer a { color: var(--text-secondary); text-decoration: none; margin: 0 1rem; }
-        @media(max-width:960px) { .layout-grid { grid-template-columns: 1fr; } .kpi-grid { grid-template-columns: repeat(2, 1fr); } body { padding-top: 5rem; } }
-        @media(max-width:768px) { .mobile-nav-toggle { display: block; } .nav-links { position: fixed; top: 0; right: -100%; width: 280px; height: 100vh; background: #090d0cf5; flex-direction: column; justify-content: center; gap: 2rem; padding: 3rem; transition: right .3s ease; z-index: 1050; } .nav-links.active { right: 0; } .nav-links a { font-size: 1.2rem; width: 100%; text-align: center; } article { padding: 1.5rem; } h1 { font-size: 1.9rem; } }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="../favicon.ico" sizes="48x48">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <title>Week 48: The Science-Based Goal Engine, GDPR Security Hardening, and Native Mobile UX (M0–M3) | VITA Blog</title>
+  <meta name="description" content="Delivering the deterministic Goal &amp; Timeline Engine (Phases 1.1-2.6 + Option A), GDPR erasure tombstones, OS-level single-writer flock protection, FEFO pantry deduction, Post-Workout Refuel slots, and the complete M0-M3 Native Mobile UX Migration on Expo Router.">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/blog-article.css">
 </head>
 <body>
-    <header>
-        <div class="container header-container">
-            <a href="../index.html" class="logo"><img src="../assets/logo.svg" alt="" width="30" height="30" style="height:1.25em;width:auto;vertical-align:-.27em;margin-right:.28em;display:inline-block">VITA</a>
-            <button class="mobile-nav-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
-            <nav class="nav-links">
-                <a href="../index.html">Home</a>
-                <a href="../blog.html" class="active">Blog</a>
-                <a href="../contact.html">Contact</a>
-                <a href="../privacy.html">Privacy</a>
-                <a href="../pricing.html" class="nav-btn">Prices</a>
-            </nav>
-        </div>
-    </header>
-    <div style="background:#111816;border-bottom:1px solid rgba(251,191,36,.45);padding:14px 20px;text-align:center;font-size:15px;line-height:1.5;color:#f3f4f6;">
-        This article is part of our build diary and describes VITA as it was at that time. Today VITA is one app with one server, and a monthly plan. <a href="../how-it-works.html" style="color:#34d399;">See how VITA works now</a>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link" aria-label="VITA Home">
+        <img src="../assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="17" y2="6"></line>
+            <line x1="3" y1="10" x2="17" y2="10"></line>
+            <line x1="3" y1="14" x2="17" y2="14"></line>
+          </svg>
+        </button>
+      </div>
     </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="../index.html">Home</a>
+        <a href="../how-it-works.html">How it works</a>
+        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../pricing.html">Prices</a>
+        <a href="../blog.html" aria-current="page">Blog</a>
+        <a href="../contact.html">Contact</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+    <div id="readProgress" class="read-progress" aria-hidden="true"></div>
+  </header>
 
-    <div class="container">
-        <div class="layout-grid">
-            <main>
-                <a href="../blog.html" class="back-link">&larr; Back to Blog</a>
-                <article>
-                    <div class="article-meta">
-                        <span class="article-category">Goal Engine &amp; Native Mobile</span>
-                        <span class="article-date">December 2, 2026</span>
-                        <span class="article-date">&middot; 17 min read</span>
-                    </div>
-                    <h1>Week 48: The Science-Based Goal Engine, GDPR Security Hardening, and Native Mobile UX (M0–M3)</h1>
+  <main id="main">
+    <section class="article-masthead">
+      <div class="wrap">
+        <a href="../blog.html" class="article-back">&larr; All build logs</a>
+        <div class="article-meta-row">
+          <span class="article-cat-pill">Goal Engine &amp; Native Mobile</span>
+          <span class="article-date-meta">December 2, 2026</span>
+          <span class="article-date-meta">&middot; 17 min read</span>
+        </div>
+        <h1>Week 48: The Science-Based Goal Engine, GDPR Security Hardening, and Native Mobile UX (M0–M3)</h1>
+        <p class="diary-context-note">Part of our public build diary documenting VITA as it evolved week by week. Today VITA is one mobile app and one server on a monthly plan. <a href="../how-it-works.html">See how VITA works now</a>.</p>
+      </div>
+    </section>
 
-                    <div class="article-body">
-                        <p>Week 48 (November 27 – December 4) was our V1 closeout sprint—spanning over 55 commits across three major tracks, all verified green in CI. We delivered the deterministic <strong>Goal &amp; Timeline Engine (Phases 1.1–2.6 + Option A)</strong>, hardened our <strong>Smart Kitchen OS &amp; GDPR security perimeter</strong> (including external erasure tombstones and an OS-level <code>fcntl.flock</code> process guard), and closed the entire <strong>M0–M3 Native Mobile UX Migration</strong> on Expo Router Native Stack.</p>
+    <section class="article-band">
+      <div class="wrap article-grid">
+        <article class="article-folio">
+          <div class="article-body">
+<p>Week 48 (November 27 – December 4) was our V1 closeout sprint—spanning over 55 commits across three major tracks, all verified green in CI. We delivered the deterministic <strong>Goal &amp; Timeline Engine (Phases 1.1–2.6 + Option A)</strong>, hardened our <strong>Smart Kitchen OS &amp; GDPR security perimeter</strong> (including external erasure tombstones and an OS-level <code>fcntl.flock</code> process guard), and closed the entire <strong>M0–M3 Native Mobile UX Migration</strong> on Expo Router Native Stack.</p>
 
                         <div class="kpi-grid">
                             <div class="kpi-card"><span class="kpi-value">99.5%</span><span class="kpi-label">Goal Engine Stmt Coverage (74 Tests)</span></div>
@@ -138,7 +80,7 @@
                             <div class="kpi-card"><span class="kpi-value">3 / 3</span><span class="kpi-label">GitHub Actions CI Jobs Green</span></div>
                         </div>
 
-                        <h2 id="sec-goal"><i class="fas fa-bullseye"></i> 1. The Pure Science-Based Goal &amp; Timeline Engine (Phases 1.1–2.6 + Option A)</h2>
+                        <h2 id="sec-goal">1. The Pure Science-Based Goal &amp; Timeline Engine (Phases 1.1–2.6 + Option A)</h2>
                         <p>Most fitness apps let users type an arbitrary target date and blindly prescribe 1,000 kcal crash diets. In VITA, <code>core/kitchen/goal_engine.py</code> is a pure, side-effect-free scientific kernel (zero database, HTTP, or UI imports; <strong>74 tests, 99.5% statement / 97.1% branch coverage</strong>) supporting 9 canonical goal and athletic modes (<code>cut_aggressive</code> through <code>athletic_hybrid</code>):</p>
                         <ul>
                             <li><strong>Hard Physiological Intake Floor:</strong> <code>intake_floor = max(BMR, 35 kcal/kg FFM + EEE)</code> using Mifflin-St Jeor BMR, optional Non-Exercise Activity Factor (<code>NEAF [1.20, 1.55]</code>), matched-weight FFM provenance (only <code>DEXA</code>, <code>BOD_POD</code>, and <code>CALIPER</code> are authoritative for floors and recomp deadlines; <code>BIA_SCALE</code> is informational), and a 28-day Theil-Sen robust weight trend estimator.</li>
@@ -163,7 +105,7 @@ CANONICAL_GOAL_MODES = frozenset({
 # Guarantees: allocated_macro_kcal &lt;= prescribed_intake_kcal &gt;= ceil(intake_policy_floor_kcal)</code></pre>
                         </div>
 
-                        <h2 id="sec-kitchen"><i class="fas fa-boxes"></i> 2. Smart Kitchen Operations &amp; Phase 2.6 Security Hardening</h2>
+                        <h2 id="sec-kitchen">2. Smart Kitchen Operations &amp; Phase 2.6 Security Hardening</h2>
                         <p>Between November 28 and December 1, we closed four high-impact Kitchen capabilities alongside our production security and disaster-recovery hardening:</p>
                         <ul>
                             <li><strong>Today-Only Post-Workout Refuel (<code>cc34f7711</code>):</strong> When all planned meals are consumed and a logged workout adds <code>&ge; 40 kcal</code>, VITA offers a bonus refuel slot (<code>allocation_pct = 0%</code>) <em>only for today</em>, leaving tomorrow's <code>meal_slots_k</code> untouched and fitting real recipes across <code>[0.25&times;, 4.0&times;]</code>.</li>
@@ -183,7 +125,7 @@ CANONICAL_GOAL_MODES = frozenset({
         raise ProcessIsolationConfigError("VITA_ERASURE_LEDGER_DB must not reside inside VITA_USERS_DB_DIR.")</code></pre>
                         </div>
 
-                        <h2 id="sec-native"><i class="fas fa-mobile-alt"></i> 3. Native Mobile UX Migration (M0–M3 Official Closeout)</h2>
+                        <h2 id="sec-native">3. Native Mobile UX Migration (M0–M3 Official Closeout)</h2>
                         <p>Over 19 focused commits (<code>599a2da48</code> &rarr; <code>95cafc864</code>), followed by full <code>react-native-keyboard-controller</code> adoption across all 11 input screens (<code>e57666602</code> &rarr; <code>a947e2619</code>), we migrated <code>mobile-ui/</code> from an inline SPA modal shell into a genuine native mobile experience on <strong>Expo Router Native Stack</strong> while preserving strict L1–L5 layer separation.</p>
 
                         <table class="metrics-table">
@@ -248,7 +190,7 @@ CANONICAL_GOAL_MODES = frozenset({
                             <figcaption>Native navigation, keyboard handling, post-commit haptics, and crash-safe persistence now form one cohesive mobile architecture.</figcaption>
                         </figure>
 
-                        <h2 id="sec-verify"><i class="fas fa-check-circle"></i> 4. Full Verification Scorecard &amp; V1 Release Boundary</h2>
+                        <h2 id="sec-verify">4. Full Verification Scorecard &amp; V1 Release Boundary</h2>
                         <figure>
                             <svg viewBox="0 0 920 295" role="img" aria-labelledby="w48-score-title w48-score-desc">
                                 <title id="w48-score-title">Week 48 Goal Engine, Security, and Native Mobile Verification Scorecard</title>
@@ -288,39 +230,58 @@ CANONICAL_GOAL_MODES = frozenset({
                             <a href="week-47.html">&larr; Week 47: VITA Kitchen v4.3 Live Culinary Intelligence</a>
                             <a href="../blog.html">Back to All Posts &rarr;</a>
                         </div>
-                    </div>
-                </article>
-            </main>
+          </div>
+        </article>
 
-            <aside class="sidebar">
-                <div class="sidebar-widget">
-                    <h3>Table of Contents</h3>
-                    <ul class="toc-list">
-                        <li><a href="#sec-goal">1. Goal &amp; Timeline Engine (v3.16)</a></li>
-                        <li><a href="#sec-kitchen">2. Smart Kitchen &amp; Phase 2.6 Security</a></li>
-                        <li><a href="#sec-native">3. Native Mobile UX (M0–M3)</a></li>
-                        <li><a href="#sec-verify">4. Verification &amp; V1 Release Boundary</a></li>
-                    </ul>
-                </div>
-                <div class="sidebar-widget">
-                    <h3>Follow Our Journey</h3>
-                    <p style="font-size:.9rem;margin-bottom:1rem;">This is one of the articles about how VITA was built.</p><a href="../blog.html" style="color:#34d399;font-weight:600;">See all articles</a>
-                </div>
-                <div class="sidebar-widget">
-                    <h3>VITA App</h3>
-                    <p style="font-size:.9rem;margin-bottom:1rem;">Your meals and your training in one plan. One free day, then €7.99 a month.</p>
-                    <a href="../pricing.html" style="color:var(--primary);font-weight:600;text-decoration:none;">Prices</a>
-                </div>
-            </aside>
-        </div>
+        <aside class="article-sidebar" aria-label="Article navigation">
+          <div class="sidebar-card">
+            <h2>In this log</h2>
+            <ul class="toc-list">
+              <li><a href="#sec-goal">1. The Pure Science-Based Goal &amp; Timeline Engine (Phases 1.1–2.6 + Option A)</a></li>
+              <li><a href="#sec-kitchen">2. Smart Kitchen Operations &amp; Phase 2.6 Security Hardening</a></li>
+              <li><a href="#sec-native">3. Native Mobile UX Migration (M0–M3 Official Closeout)</a></li>
+              <li><a href="#sec-verify">4. Full Verification Scorecard &amp; V1 Release Boundary</a></li>
+            </ul>
+          </div>
+          <div class="sidebar-card">
+            <h2>Build diary</h2>
+            <p>48 weekly engineering logs tracking how VITA was designed, tested, and built in Europe.</p>
+            <a href="../blog.html" class="btn btn-secondary btn-sm">Browse all 48 logs</a>
+          </div>
+          <div class="sidebar-card sidebar-cta-card">
+            <h2>Try VITA today</h2>
+            <p>Your meals, 17 vitamins and minerals, and your training in one deterministic plan. One free day, then &euro;7.99 a month.</p>
+            <a href="../contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="../index.html" class="brand-link" aria-label="VITA Home">
+          <img src="../assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="../index.html">Home</a>
+          <a href="../how-it-works.html">How it works</a>
+          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../pricing.html">Prices</a>
+          <a href="../blog.html">Blog</a>
+          <a href="../contact.html">Contact</a>
+          <a href="../privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
     </div>
+  </footer>
 
-    <footer>
-        <div class="container">
-            <p style="margin-bottom:1rem;"><a href="../index.html">Home</a><a href="../blog.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a></p>
-            <p>&copy; 2026 VITA. All rights reserved. Designed in Europe.</p>
-        </div>
-    </footer>
-    <script>document.addEventListener('DOMContentLoaded',function(){const mobileToggle=document.querySelector('.mobile-nav-toggle');const navLinks=document.querySelector('.nav-links');if(mobileToggle&&navLinks){mobileToggle.addEventListener('click',function(e){e.stopPropagation();navLinks.classList.toggle('active');const icon=mobileToggle.querySelector('i');icon.className=navLinks.classList.contains('active')?'fas fa-times':'fas fa-bars';});document.addEventListener('click',function(e){if(!navLinks.contains(e.target)&&!mobileToggle.contains(e.target)){navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}});navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('active');mobileToggle.querySelector('i').className='fas fa-bars';}));}});</script>
+  <script src="../assets/site.js" defer></script>
 </body>
 </html>
