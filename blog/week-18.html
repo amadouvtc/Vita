@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -83,42 +93,42 @@
                 <svg viewBox="0 0 900 390" role="img" aria-labelledby="page-title page-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="page-title">Week 18 page-controller architecture</title>
                     <desc id="page-desc">The app entry point creates tabs and injects dependencies into page controllers. Each controller owns its UI state, calls application services, and delegates rendering to components. Services call API clients and backend microservices. Shared models carry DTOs and workflow results.</desc>
-                    <defs><marker id="page-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Tabs become focused interaction controllers</text>
-                    <rect x="325" y="58" width="250" height="55" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="450" y="82" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">app.py · tab router</text>
-                    <text x="450" y="101" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">creates dependencies · dispatches pages</text>
-                    <path d="M450 115 V136" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#page-arrow)"/>
-                    <rect x="28" y="144" width="300" height="100" rx="8" fill="#111816" stroke="#06b6d4"/>
-                    <text x="178" y="169" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">PAGE CONTROLLERS · pages/</text>
-                    <text x="178" y="193" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">assistant · review · models</text>
-                    <text x="178" y="215" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">training · debug · database explorer</text>
-                    <text x="178" y="234" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">own widget events + st.session_state</text>
-                    <rect x="355" y="144" width="205" height="100" rx="8" fill="#111816" stroke="#fbbf24"/>
-                    <text x="457" y="171" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">SERVICES</text>
-                    <text x="457" y="195" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">recording · orchestration</text>
-                    <text x="457" y="216" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">training · configuration</text>
-                    <rect x="586" y="144" width="286" height="100" rx="8" fill="#111816" stroke="#34d399"/>
-                    <text x="729" y="171" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">COMPONENTS</text>
-                    <text x="729" y="195" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">transcript · review card</text>
-                    <text x="729" y="216" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">intent · JSON · health · latency</text>
-                    <path d="M329 193 H348" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#page-arrow)"/>
-                    <path d="M329 215 C420 267 565 267 583 215" fill="none" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#page-arrow)"/>
-                    <path d="M458 247 V274" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#page-arrow)"/>
-                    <rect x="355" y="282" width="205" height="52" rx="8" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="457" y="304" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">API clients → backends</text>
-                    <text x="457" y="322" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">HTTP remains below services</text>
-                    <rect x="28" y="282" width="300" height="52" rx="8" fill="#101715" stroke="rgba(255,255,255,0.18)"/>
-                    <text x="178" y="304" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">SHARED MODELS</text>
-                    <text x="178" y="322" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">DTOs · ReviewActions · WorkflowResult</text>
-                    <text x="30" y="366" fill="#9ca3af" font-family="sans-serif" font-size="10">Page controllers own presentation state; services and API clients never mutate Streamlit session state.</text>
+                    <defs><marker id="page-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Tabs become focused interaction controllers</text>
+                    <rect x="325" y="58" width="250" height="55" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="450" y="82" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="13" font-weight="700">app.py · tab router</text>
+                    <text x="450" y="101" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">creates dependencies · dispatches pages</text>
+                    <path d="M450 115 V136" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#page-arrow)"/>
+                    <rect x="28" y="144" width="300" height="100" rx="8" fill="#121917" stroke="#60a5fa"/>
+                    <text x="178" y="169" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="700">PAGE CONTROLLERS · pages/</text>
+                    <text x="178" y="193" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">assistant · review · models</text>
+                    <text x="178" y="215" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">training · debug · database explorer</text>
+                    <text x="178" y="234" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="9">own widget events + st.session_state</text>
+                    <rect x="355" y="144" width="205" height="100" rx="8" fill="#121917" stroke="#fbbf24"/>
+                    <text x="457" y="171" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="700">SERVICES</text>
+                    <text x="457" y="195" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">recording · orchestration</text>
+                    <text x="457" y="216" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">training · configuration</text>
+                    <rect x="586" y="144" width="286" height="100" rx="8" fill="#121917" stroke="#34d399"/>
+                    <text x="729" y="171" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">COMPONENTS</text>
+                    <text x="729" y="195" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">transcript · review card</text>
+                    <text x="729" y="216" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">intent · JSON · health · latency</text>
+                    <path d="M329 193 H348" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#page-arrow)"/>
+                    <path d="M329 215 C420 267 565 267 583 215" fill="none" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#page-arrow)"/>
+                    <path d="M458 247 V274" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#page-arrow)"/>
+                    <rect x="355" y="282" width="205" height="52" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="457" y="304" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">API clients → backends</text>
+                    <text x="457" y="322" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">HTTP remains below services</text>
+                    <rect x="28" y="282" width="300" height="52" rx="8" fill="#121917" stroke="rgba(255,255,255,0.18)"/>
+                    <text x="178" y="304" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">SHARED MODELS</text>
+                    <text x="178" y="322" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">DTOs · ReviewActions · WorkflowResult</text>
+                    <text x="30" y="366" fill="#a6b7b1" font-family="sans-serif" font-size="10">Page controllers own presentation state; services and API clients never mutate Streamlit session state.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The controller owns the tab's interaction flow; reusable components render, and services perform the application work.</p>
             </figure>
 
             <h2 id="review-is-a-good-example">Review Is a Good Example</h2>
             <p>The review page shows why a controller is more than a rendering wrapper. It receives the typed action object from the review component, copies the edited transcript into Streamlit state, calls the orchestration service only when confirmation is clicked, then records the result and asks for TTS feedback.</p>
-            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>actions = render_review_card(...)
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.9375rem; line-height: 1.55;"><code>actions = render_review_card(...)
 st.session_state.editable_transcript = actions.edited_text
 
 if actions.confirm_clicked:
@@ -185,8 +195,16 @@ if actions.confirm_clicked:
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

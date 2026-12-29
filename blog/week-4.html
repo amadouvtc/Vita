@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -101,66 +111,66 @@
                         <!-- SVG DIAGRAM 1: The Three LLM Stages -->
                         <div class="diagram-container">
                             <svg viewBox="0 0 920 320" width="100%" height="auto" style="border-radius: var(--radius-sm); font-family: var(--font-body);">
-                                <rect width="920" height="320" fill="#080e0c" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                                <rect width="920" height="320" fill="#0b100e" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
                                 
-                                <text x="30" y="34" fill="#10b981" font-size="15" font-weight="700" letter-spacing="1">WEEK 4 ARCHITECTURAL PIVOT: THE CONVERSATIONAL BRAIN</text>
-                                <text x="30" y="52" fill="#6b7280" font-size="11">From Monolithic Prompt Bloat to Containerized Local Intent Orchestration</text>
+                                <text x="30" y="34" fill="#34d399" font-size="15" font-weight="700" letter-spacing="1">WEEK 4 ARCHITECTURAL PIVOT: THE CONVERSATIONAL BRAIN</text>
+                                <text x="30" y="52" fill="#899e97" font-size="11">From Monolithic Prompt Bloat to Containerized Local Intent Orchestration</text>
 
                                 <!-- Stage 1: Cloud API Direct -->
                                 <g transform="translate(30, 80)">
-                                    <rect width="265" height="210" rx="10" fill="#141c19" stroke="#ef4444" stroke-width="1.2"/>
+                                    <rect width="265" height="210" rx="10" fill="#17211e" stroke="#f87171" stroke-width="1.2"/>
                                     <text x="20" y="28" fill="#f87171" font-size="13" font-weight="bold">STAGE 1: Monolithic Cloud LLM</text>
-                                    <text x="20" y="46" fill="#9ca3af" font-size="10">Direct API Prompt Generation</text>
+                                    <text x="20" y="46" fill="#a6b7b1" font-size="10">Direct API Prompt Generation</text>
 
-                                    <rect x="15" y="60" width="235" height="85" rx="6" fill="#0c1310" stroke="rgba(255,255,255,0.05)"/>
-                                    <text x="25" y="80" fill="#d1d5db" font-size="10">• STT Text ➔ OpenAI API Endpoint</text>
-                                    <text x="25" y="98" fill="#d1d5db" font-size="10">• 1,600+ Token System Prompt</text>
-                                    <text x="25" y="116" fill="#d1d5db" font-size="10">• Conversational Free-Form Text</text>
-                                    <text x="25" y="134" fill="#d1d5db" font-size="10">• Latency: 3.5s - 5.2s Round-Trip</text>
+                                    <rect x="15" y="60" width="235" height="85" rx="6" fill="#0b100e" stroke="rgba(255,255,255,0.05)"/>
+                                    <text x="25" y="80" fill="#f3f7f5" font-size="10">• STT Text ➔ OpenAI API Endpoint</text>
+                                    <text x="25" y="98" fill="#f3f7f5" font-size="10">• 1,600+ Token System Prompt</text>
+                                    <text x="25" y="116" fill="#f3f7f5" font-size="10">• Conversational Free-Form Text</text>
+                                    <text x="25" y="134" fill="#f3f7f5" font-size="10">• Latency: 3.5s - 5.2s Round-Trip</text>
 
-                                    <rect x="15" y="155" width="235" height="38" rx="6" fill="rgba(239, 68, 68, 0.1)" stroke="#ef4444"/>
+                                    <rect x="15" y="155" width="235" height="38" rx="6" fill="rgba(239, 68, 68, 0.1)" stroke="#f87171"/>
                                     <text x="132" y="173" fill="#f87171" font-size="10" font-weight="bold" text-anchor="middle">VERDICT: PROMPT BLOAT</text>
-                                    <text x="132" y="187" fill="#9ca3af" font-size="9" text-anchor="middle">Context collapse • Fluffy TTS audio</text>
+                                    <text x="132" y="187" fill="#a6b7b1" font-size="9" text-anchor="middle">Context collapse • Fluffy TTS audio</text>
                                 </g>
 
                                 <!-- Arrow 1 to 2 -->
-                                <path d="M 305 185 L 325 185" fill="none" stroke="#6b7280" stroke-width="2"/>
+                                <path d="M 305 185 L 325 185" fill="none" stroke="#899e97" stroke-width="2"/>
 
                                 <!-- Stage 2: Orchestration Layer -->
                                 <g transform="translate(330, 80)">
-                                    <rect width="265" height="210" rx="10" fill="#141c19" stroke="#f59e0b" stroke-width="1.2"/>
-                                    <text x="20" y="28" fill="#fcd34d" font-size="13" font-weight="bold">STAGE 2: Intent Orchestrator</text>
-                                    <text x="20" y="46" fill="#9ca3af" font-size="10">Structured JSON + Templates</text>
+                                    <rect width="265" height="210" rx="10" fill="#17211e" stroke="#fbbf24" stroke-width="1.2"/>
+                                    <text x="20" y="28" fill="#fbbf24" font-size="13" font-weight="bold">STAGE 2: Intent Orchestrator</text>
+                                    <text x="20" y="46" fill="#a6b7b1" font-size="10">Structured JSON + Templates</text>
 
-                                    <rect x="15" y="60" width="235" height="85" rx="6" fill="#0c1310" stroke="rgba(255,255,255,0.05)"/>
-                                    <text x="25" y="80" fill="#d1d5db" font-size="10">• LLM demoted to Orchestration</text>
-                                    <text x="25" y="98" fill="#d1d5db" font-size="10">• Extracts Intent & Entity Slots</text>
-                                    <text x="25" y="116" fill="#d1d5db" font-size="10">• Emits Deterministic JSON</text>
-                                    <text x="25" y="134" fill="#d1d5db" font-size="10">• Injects Verified Message Templates</text>
+                                    <rect x="15" y="60" width="235" height="85" rx="6" fill="#0b100e" stroke="rgba(255,255,255,0.05)"/>
+                                    <text x="25" y="80" fill="#f3f7f5" font-size="10">• LLM demoted to Orchestration</text>
+                                    <text x="25" y="98" fill="#f3f7f5" font-size="10">• Extracts Intent & Entity Slots</text>
+                                    <text x="25" y="116" fill="#f3f7f5" font-size="10">• Emits Deterministic JSON</text>
+                                    <text x="25" y="134" fill="#f3f7f5" font-size="10">• Injects Verified Message Templates</text>
 
-                                    <rect x="15" y="155" width="235" height="38" rx="6" fill="rgba(245, 158, 11, 0.1)" stroke="#f59e0b"/>
-                                    <text x="132" y="173" fill="#fcd34d" font-size="10" font-weight="bold" text-anchor="middle">VERDICT: ARCHITECTURE OK</text>
-                                    <text x="132" y="187" fill="#9ca3af" font-size="9" text-anchor="middle">Zero fluff • Fast • Still in Cloud</text>
+                                    <rect x="15" y="155" width="235" height="38" rx="6" fill="rgba(245, 158, 11, 0.1)" stroke="#fbbf24"/>
+                                    <text x="132" y="173" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">VERDICT: ARCHITECTURE OK</text>
+                                    <text x="132" y="187" fill="#a6b7b1" font-size="9" text-anchor="middle">Zero fluff • Fast • Still in Cloud</text>
                                 </g>
 
                                 <!-- Arrow 2 to 3 -->
-                                <path d="M 605 185 L 625 185" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 605 185 L 625 185" fill="none" stroke="#34d399" stroke-width="2"/>
 
                                 <!-- Stage 3: Local Qwen in Docker -->
                                 <g transform="translate(630, 80)">
-                                    <rect width="260" height="210" rx="10" fill="#182e26" stroke="#10b981" stroke-width="1.5"/>
+                                    <rect width="260" height="210" rx="10" fill="#182e26" stroke="#34d399" stroke-width="1.5"/>
                                     <text x="20" y="28" fill="#34d399" font-size="13" font-weight="bold">STAGE 3: Local Qwen (Docker)</text>
-                                    <text x="20" y="46" fill="#9ca3af" font-size="10">Isolated Microservice Topology</text>
+                                    <text x="20" y="46" fill="#a6b7b1" font-size="10">Isolated Microservice Topology</text>
 
-                                    <rect x="15" y="60" width="230" height="85" rx="6" fill="#0c1310" stroke="#10b981"/>
+                                    <rect x="15" y="60" width="230" height="85" rx="6" fill="#0b100e" stroke="#34d399"/>
                                     <text x="25" y="80" fill="#34d399" font-size="10">• Docker container isolation</text>
                                     <text x="25" y="98" fill="#34d399" font-size="10">• Qwen2.5-0.5B / 1.5B via Ollama</text>
                                     <text x="25" y="116" fill="#34d399" font-size="10">• 100% Offline • Zero Egress</text>
-                                    <text x="25" y="134" fill="#fcd34d" font-size="10">• CPU Speed: ~3.4 tok/s (Slow!)</text>
+                                    <text x="25" y="134" fill="#fbbf24" font-size="10">• CPU Speed: ~3.4 tok/s (Slow!)</text>
 
-                                    <rect x="15" y="155" width="230" height="38" rx="6" fill="rgba(16, 185, 129, 0.15)" stroke="#10b981"/>
+                                    <rect x="15" y="155" width="230" height="38" rx="6" fill="rgba(16, 185, 129, 0.15)" stroke="#34d399"/>
                                     <text x="130" y="173" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">FOUNDATION VALIDATED</text>
-                                    <text x="130" y="187" fill="#ffffff" font-size="9" text-anchor="middle">Next: Dedicated NPU Hardware</text>
+                                    <text x="130" y="187" fill="#f3f7f5" font-size="9" text-anchor="middle">Next: Dedicated NPU Hardware</text>
                                 </g>
                             </svg>
                             <p class="diagram-caption">Figure 1: The architectural evolution of VITA's language engine in Week 4, progressing from direct cloud prompt generation to containerized local intent orchestration.</p>
@@ -274,10 +284,10 @@ INTENT_TEMPLATES = {
                         <!-- SVG DIAGRAM 2: Multi-Container Microservice Topology -->
                         <div class="diagram-container">
                             <svg viewBox="0 0 920 330" width="100%" height="auto" style="border-radius: var(--radius-sm); font-family: var(--font-body);">
-                                <rect width="920" height="330" fill="#080e0c" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                                <rect width="920" height="330" fill="#0b100e" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
                                 
-                                <text x="30" y="32" fill="#10b981" font-size="14" font-weight="700">VITA CONTAINERIZED MICROSERVICE TOPOLOGY ON RASPBERRY PI 4</text>
-                                <text x="30" y="48" fill="#6b7280" font-size="11">Internal Docker Bridge Network (vita_net) with Direct Hardware Device Bindings</text>
+                                <text x="30" y="32" fill="#34d399" font-size="14" font-weight="700">VITA CONTAINERIZED MICROSERVICE TOPOLOGY ON RASPBERRY PI 4</text>
+                                <text x="30" y="48" fill="#899e97" font-size="11">Internal Docker Bridge Network (vita_net) with Direct Hardware Device Bindings</text>
 
                                 <!-- Host Container Box -->
                                 <rect x="25" y="65" width="870" height="245" rx="10" fill="#0d1613" stroke="rgba(255,255,255,0.1)"/>
@@ -285,68 +295,68 @@ INTENT_TEMPLATES = {
 
                                 <!-- Container 1: STT -->
                                 <g transform="translate(45, 110)">
-                                    <rect width="185" height="180" rx="8" fill="#14241f" stroke="#10b981" stroke-width="1.2"/>
+                                    <rect width="185" height="180" rx="8" fill="#14241f" stroke="#34d399" stroke-width="1.2"/>
                                     <text x="92" y="28" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">stt:8001</text>
-                                    <text x="92" y="45" fill="#9ca3af" font-size="9" text-anchor="middle">FastAPI + faster-whisper</text>
+                                    <text x="92" y="45" fill="#a6b7b1" font-size="9" text-anchor="middle">FastAPI + faster-whisper</text>
                                     
-                                    <rect x="15" y="60" width="155" height="50" rx="4" fill="#0c1310"/>
-                                    <text x="92" y="78" fill="#d1d5db" font-size="9" text-anchor="middle">Device: /dev/snd</text>
+                                    <rect x="15" y="60" width="155" height="50" rx="4" fill="#0b100e"/>
+                                    <text x="92" y="78" fill="#f3f7f5" font-size="9" text-anchor="middle">Device: /dev/snd</text>
                                     <text x="92" y="94" fill="#34d399" font-size="8" text-anchor="middle">hw:1,0 (INMP441 Mic)</text>
 
                                     <rect x="15" y="120" width="155" height="45" rx="4" fill="rgba(16, 185, 129, 0.1)"/>
                                     <text x="92" y="138" fill="#34d399" font-size="9" text-anchor="middle" font-weight="bold">POST /transcribe</text>
-                                    <text x="92" y="152" fill="#9ca3af" font-size="8" text-anchor="middle">Emits text transcript</text>
+                                    <text x="92" y="152" fill="#a6b7b1" font-size="8" text-anchor="middle">Emits text transcript</text>
                                 </g>
 
-                                <path d="M 230 195 L 265 195" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 230 195 L 265 195" fill="none" stroke="#34d399" stroke-width="2"/>
 
                                 <!-- Container 2: Orchestrator Core -->
                                 <g transform="translate(265, 110)">
-                                    <rect width="200" height="180" rx="8" fill="#14241f" stroke="#06b6d4" stroke-width="1.2"/>
-                                    <text x="100" y="28" fill="#67e8f9" font-size="12" font-weight="bold" text-anchor="middle">core-orchestrator</text>
-                                    <text x="100" y="45" fill="#9ca3af" font-size="9" text-anchor="middle">FastAPI Intent Pipeline</text>
+                                    <rect width="200" height="180" rx="8" fill="#14241f" stroke="#60a5fa" stroke-width="1.2"/>
+                                    <text x="100" y="28" fill="#60a5fa" font-size="12" font-weight="bold" text-anchor="middle">core-orchestrator</text>
+                                    <text x="100" y="45" fill="#a6b7b1" font-size="9" text-anchor="middle">FastAPI Intent Pipeline</text>
 
-                                    <rect x="15" y="60" width="170" height="50" rx="4" fill="#0c1310"/>
-                                    <text x="100" y="78" fill="#d1d5db" font-size="9" text-anchor="middle">Schema Validation</text>
-                                    <text x="100" y="94" fill="#67e8f9" font-size="8" text-anchor="middle">Template Engine & Cache</text>
+                                    <rect x="15" y="60" width="170" height="50" rx="4" fill="#0b100e"/>
+                                    <text x="100" y="78" fill="#f3f7f5" font-size="9" text-anchor="middle">Schema Validation</text>
+                                    <text x="100" y="94" fill="#60a5fa" font-size="8" text-anchor="middle">Template Engine & Cache</text>
 
                                     <rect x="15" y="120" width="170" height="45" rx="4" fill="rgba(6, 182, 212, 0.1)"/>
-                                    <text x="100" y="138" fill="#67e8f9" font-size="9" text-anchor="middle" font-weight="bold">Routes Intent Calls</text>
-                                    <text x="100" y="152" fill="#9ca3af" font-size="8" text-anchor="middle">Dispatches JSON Slots</text>
+                                    <text x="100" y="138" fill="#60a5fa" font-size="9" text-anchor="middle" font-weight="bold">Routes Intent Calls</text>
+                                    <text x="100" y="152" fill="#a6b7b1" font-size="8" text-anchor="middle">Dispatches JSON Slots</text>
                                 </g>
 
-                                <path d="M 465 195 L 500 195" fill="none" stroke="#06b6d4" stroke-width="2"/>
+                                <path d="M 465 195 L 500 195" fill="none" stroke="#60a5fa" stroke-width="2"/>
 
                                 <!-- Container 3: Local LLM (Ollama / Qwen) -->
                                 <g transform="translate(500, 110)">
-                                    <rect width="200" height="180" rx="8" fill="#192a24" stroke="#10b981" stroke-width="1.5"/>
+                                    <rect width="200" height="180" rx="8" fill="#192a24" stroke="#34d399" stroke-width="1.5"/>
                                     <text x="100" y="28" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">ollama:11434</text>
-                                    <text x="100" y="45" fill="#9ca3af" font-size="9" text-anchor="middle">Qwen2.5-0.5B (GGUF Q4)</text>
+                                    <text x="100" y="45" fill="#a6b7b1" font-size="9" text-anchor="middle">Qwen2.5-0.5B (GGUF Q4)</text>
 
-                                    <rect x="15" y="60" width="170" height="50" rx="4" fill="#0c1310" stroke="#10b981"/>
+                                    <rect x="15" y="60" width="170" height="50" rx="4" fill="#0b100e" stroke="#34d399"/>
                                     <text x="100" y="78" fill="#34d399" font-size="9" text-anchor="middle">4x Cortex-A72 CPU</text>
-                                    <text x="100" y="94" fill="#fcd34d" font-size="8" text-anchor="middle">Speed: ~3.4 tok/s (Slow!)</text>
+                                    <text x="100" y="94" fill="#fbbf24" font-size="8" text-anchor="middle">Speed: ~3.4 tok/s (Slow!)</text>
 
                                     <rect x="15" y="120" width="170" height="45" rx="4" fill="rgba(16, 185, 129, 0.1)"/>
                                     <text x="100" y="138" fill="#34d399" font-size="9" text-anchor="middle" font-weight="bold">POST /api/generate</text>
-                                    <text x="100" y="152" fill="#9ca3af" font-size="8" text-anchor="middle">Outputs Strict JSON</text>
+                                    <text x="100" y="152" fill="#a6b7b1" font-size="8" text-anchor="middle">Outputs Strict JSON</text>
                                 </g>
 
-                                <path d="M 700 195 L 725 195" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 700 195 L 725 195" fill="none" stroke="#34d399" stroke-width="2"/>
 
                                 <!-- Container 4: TTS -->
                                 <g transform="translate(725, 110)">
-                                    <rect width="150" height="180" rx="8" fill="#14241f" stroke="#10b981" stroke-width="1.2"/>
+                                    <rect width="150" height="180" rx="8" fill="#14241f" stroke="#34d399" stroke-width="1.2"/>
                                     <text x="75" y="28" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">tts:8002</text>
-                                    <text x="75" y="45" fill="#9ca3af" font-size="9" text-anchor="middle">Piper ONNX Voice</text>
+                                    <text x="75" y="45" fill="#a6b7b1" font-size="9" text-anchor="middle">Piper ONNX Voice</text>
 
-                                    <rect x="12" y="60" width="126" height="50" rx="4" fill="#0c1310"/>
-                                    <text x="75" y="78" fill="#d1d5db" font-size="9" text-anchor="middle">Device: /dev/snd</text>
+                                    <rect x="12" y="60" width="126" height="50" rx="4" fill="#0b100e"/>
+                                    <text x="75" y="78" fill="#f3f7f5" font-size="9" text-anchor="middle">Device: /dev/snd</text>
                                     <text x="75" y="94" fill="#34d399" font-size="8" text-anchor="middle">hw:0,0 (MAX98357A)</text>
 
                                     <rect x="12" y="120" width="126" height="45" rx="4" fill="rgba(16, 185, 129, 0.1)"/>
                                     <text x="75" y="138" fill="#34d399" font-size="9" text-anchor="middle" font-weight="bold">POST /synthesize</text>
-                                    <text x="75" y="152" fill="#9ca3af" font-size="8" text-anchor="middle">Plays audio on speaker</text>
+                                    <text x="75" y="152" fill="#a6b7b1" font-size="8" text-anchor="middle">Plays audio on speaker</text>
                                 </g>
                             </svg>
                             <p class="diagram-caption">Figure 2: The containerized microservice topology established in Week 4, isolating audio devices, model runtimes, and HTTP endpoints.</p>
@@ -468,10 +478,10 @@ services:
                         <h2 id="week-4-wrap-up-looking-ahead-to-week-5">Week 4 Wrap-Up & Looking Ahead to Week 5</h2>
                         <p>Week 4 was one of the most critical weeks in VITA's history. We solved the conversational intelligence puzzle not by throwing bigger cloud models at the problem, but by engineering an elegant, modular orchestration architecture:</p>
                         <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
-                            <li><strong style="color:#fff;">Banished prompt bloat</strong> by transitioning the LLM into a structured JSON intent extractor.</li>
-                            <li><strong style="color:#fff;">Established microservice containerization</strong> with Docker, stabilizing our multi-model runtime environment.</li>
-                            <li><strong style="color:#fff;">Selected Qwen2.5</strong> as our high-precision edge model for schema extraction.</li>
-                            <li><strong style="color:#fff;">Identified the ultimate bottleneck</strong>: the Raspberry Pi 4's general-purpose CPU cores simply cannot compute transformer matrix multiplications fast enough.</li>
+                            <li><strong style="color:inherit;">Banished prompt bloat</strong> by transitioning the LLM into a structured JSON intent extractor.</li>
+                            <li><strong style="color:inherit;">Established microservice containerization</strong> with Docker, stabilizing our multi-model runtime environment.</li>
+                            <li><strong style="color:inherit;">Selected Qwen2.5</strong> as our high-precision edge model for schema extraction.</li>
+                            <li><strong style="color:inherit;">Identified the ultimate bottleneck</strong>: the Raspberry Pi 4's general-purpose CPU cores simply cannot compute transformer matrix multiplications fast enough.</li>
                         </ul>
 
                         <p>The software architecture was locked and proven. Now, we had to fix the speed. Next week in <strong>Week 5</strong>, we leave the Raspberry Pi 4 behind to explore specialized single-board computers equipped with dedicated hardware <strong>NPUs (Neural Processing Units)</strong>—testing boards like Radxa and the Orange Pi 5 with the RK3588 processor to accelerate our local AI models into sub-second territory!</p>
@@ -517,8 +527,16 @@ services:
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

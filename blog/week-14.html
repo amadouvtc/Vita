@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -77,7 +87,7 @@
 
             <h2 id="start-with-the-shape-of-the-repository">Start with the Shape of the Repository</h2>
             <p>Before moving code, we created the package scaffold. The directories made our intended boundaries visible, but at this point most of them were only package initializers. API clients, application services, components, and page controllers would come in later steps. Creating an empty folder was not the same as having completed that layer.</p>
-            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>webgui/
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.9375rem; line-height: 1.55;"><code>webgui/
   app.py                 # existing Streamlit monolith, still running the UI
   config.py              # shared environment and runtime settings
   models/
@@ -94,25 +104,25 @@
                 <svg viewBox="0 0 820 330" role="img" aria-labelledby="foundation-title foundation-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="foundation-title">Week 14 WebGUI foundation</title>
                     <desc id="foundation-desc">The existing Streamlit app remains the runtime monolith. Around it, package folders for models, API, services, components, and pages are created as future homes. Centralized configuration and typed state contracts are the first implemented foundation.</desc>
-                    <defs><marker id="foundation-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Keep the working app; prepare the places it will grow into</text>
-                    <rect x="30" y="74" width="230" height="104" rx="9" fill="#17201d" stroke="#34d399" stroke-width="1.5"/>
-                    <text x="145" y="103" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13" font-weight="700">RUNTIME, UNCHANGED</text>
-                    <text x="145" y="130" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="15" font-weight="700">Streamlit app.py</text>
-                    <text x="145" y="153" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">monolithic UI + workflow glue</text>
-                    <path d="M264 126 H306" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#foundation-arrow)"/>
-                    <rect x="315" y="74" width="215" height="104" rx="9" fill="#17201d" stroke="#fbbf24" stroke-width="1.5"/>
-                    <text x="422" y="103" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">FOUNDATION ADDED</text>
-                    <text x="422" y="130" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="14" font-weight="700">config.py + models/</text>
-                    <text x="422" y="153" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">settings + typed contracts</text>
-                    <path d="M534 126 H576" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#foundation-arrow)"/>
-                    <rect x="585" y="74" width="205" height="104" rx="9" fill="#111816" stroke="#6b7280" stroke-dasharray="6 4"/>
-                    <text x="687" y="103" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="13" font-weight="700">PREPARED, NOT BUILT</text>
-                    <text x="687" y="130" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13">api · services</text>
-                    <text x="687" y="151" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13">components · pages</text>
-                    <rect x="30" y="216" width="760" height="72" rx="9" fill="#101715" stroke="rgba(255,255,255,0.14)"/>
-                    <text x="54" y="244" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Week 14 principle</text>
-                    <text x="54" y="267" fill="#d1d5db" font-family="sans-serif" font-size="12">Create stable names, settings, and state contracts first; preserve the working end-to-end GUI while behavior stays put.</text>
+                    <defs><marker id="foundation-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Keep the working app; prepare the places it will grow into</text>
+                    <rect x="30" y="74" width="230" height="104" rx="9" fill="#17211e" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="145" y="103" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="13" font-weight="700">RUNTIME, UNCHANGED</text>
+                    <text x="145" y="130" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="15" font-weight="700">Streamlit app.py</text>
+                    <text x="145" y="153" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="11">monolithic UI + workflow glue</text>
+                    <path d="M264 126 H306" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#foundation-arrow)"/>
+                    <rect x="315" y="74" width="215" height="104" rx="9" fill="#17211e" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="422" y="103" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="700">FOUNDATION ADDED</text>
+                    <text x="422" y="130" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="14" font-weight="700">config.py + models/</text>
+                    <text x="422" y="153" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="11">settings + typed contracts</text>
+                    <path d="M534 126 H576" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#foundation-arrow)"/>
+                    <rect x="585" y="74" width="205" height="104" rx="9" fill="#121917" stroke="#899e97" stroke-dasharray="6 4"/>
+                    <text x="687" y="103" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="13" font-weight="700">PREPARED, NOT BUILT</text>
+                    <text x="687" y="130" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="13">api · services</text>
+                    <text x="687" y="151" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="13">components · pages</text>
+                    <rect x="30" y="216" width="760" height="72" rx="9" fill="#121917" stroke="rgba(255,255,255,0.14)"/>
+                    <text x="54" y="244" fill="#f3f7f5" font-family="sans-serif" font-size="13" font-weight="700">Week 14 principle</text>
+                    <text x="54" y="267" fill="#f3f7f5" font-family="sans-serif" font-size="12">Create stable names, settings, and state contracts first; preserve the working end-to-end GUI while behavior stays put.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The package folders were scaffolding for upcoming work; only configuration and shared state definitions were extracted in this foundation step.</p>
             </figure>
@@ -120,7 +130,7 @@
             <h2 id="one-place-for-configuration">One Place for Configuration</h2>
             <p>The monolith had accumulated service URLs, polling intervals, and timeouts alongside its interface logic. We moved those shared values into <code>webgui/config.py</code>. That gave the app one source of truth and made it possible to run the same Python code on a developer machine or inside Docker, where service names and hostnames differ.</p>
             <p>For example, the configuration selected container DNS names when running in Docker and localhost URLs for host development:</p>
-            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>_IN_DOCKER = os.path.exists("/.dockerenv")
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.9375rem; line-height: 1.55;"><code>_IN_DOCKER = os.path.exists("/.dockerenv")
 
 STT_URL = os.environ.get(
     "STT_URL",
@@ -140,7 +150,7 @@ class Config:
 
             <h2 id="define-state-before-extracting-workflows">Define State Before Extracting Workflows</h2>
             <p>The other foundation was a shared vocabulary for what the interface could be doing. Instead of letting each interaction invent its own state strings and return shapes, we defined lifecycle states and data containers for the active transcript, conversation history, backend health, and settings.</p>
-            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>class AppState(str, Enum):
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.9375rem; line-height: 1.55;"><code>class AppState(str, Enum):
     IDLE = "idle"
     RECORDING = "recording"
     REVIEW = "review"
@@ -164,25 +174,25 @@ class WorkflowResult(Generic[T]):
                 <svg viewBox="0 0 820 210" role="img" aria-labelledby="roadmap-title roadmap-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="roadmap-title">WebGUI refactoring sequence from Week 12 through Week 19</title>
                     <desc id="roadmap-desc">Week 12 built the monolithic Streamlit test console, Week 13 designed its architecture, Week 14 created shared models, configuration, and package scaffolding, and Weeks 15 through 19 would implement the planned boundaries incrementally.</desc>
-                    <defs><marker id="roadmap-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="17" font-weight="700">A deliberate build-up, not a rewrite</text>
-                    <line x1="70" y1="104" x2="750" y2="104" stroke="#6b7280" stroke-width="2" marker-end="url(#roadmap-arrow)"/>
+                    <defs><marker id="roadmap-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="34" fill="#f3f7f5" font-family="sans-serif" font-size="17" font-weight="700">A deliberate build-up, not a rewrite</text>
+                    <line x1="70" y1="104" x2="750" y2="104" stroke="#899e97" stroke-width="2" marker-end="url(#roadmap-arrow)"/>
                     <circle cx="105" cy="104" r="10" fill="#34d399"/>
-                    <circle cx="300" cy="104" r="10" fill="#06b6d4"/>
+                    <circle cx="300" cy="104" r="10" fill="#60a5fa"/>
                     <circle cx="495" cy="104" r="10" fill="#fbbf24"/>
-                    <circle cx="710" cy="104" r="10" fill="#6b7280"/>
-                    <text x="105" y="78" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">WEEK 12</text>
-                    <text x="300" y="78" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">WEEK 13</text>
-                    <text x="495" y="78" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">WEEK 14</text>
-                    <text x="710" y="78" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="12" font-weight="700">WEEKS 15–19</text>
-                    <text x="105" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">working monolith</text>
-                    <text x="105" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">test as a user</text>
-                    <text x="300" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">design the repo</text>
-                    <text x="300" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">choose boundaries</text>
-                    <text x="495" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">foundation</text>
-                    <text x="495" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">config + typed state</text>
-                    <text x="710" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">incremental extraction</text>
-                    <text x="710" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">one boundary at a time</text>
+                    <circle cx="710" cy="104" r="10" fill="#899e97"/>
+                    <text x="105" y="78" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">WEEK 12</text>
+                    <text x="300" y="78" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="700">WEEK 13</text>
+                    <text x="495" y="78" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="700">WEEK 14</text>
+                    <text x="710" y="78" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">WEEKS 15–19</text>
+                    <text x="105" y="137" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">working monolith</text>
+                    <text x="105" y="154" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">test as a user</text>
+                    <text x="300" y="137" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">design the repo</text>
+                    <text x="300" y="154" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">choose boundaries</text>
+                    <text x="495" y="137" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">foundation</text>
+                    <text x="495" y="154" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">config + typed state</text>
+                    <text x="710" y="137" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">incremental extraction</text>
+                    <text x="710" y="154" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">one boundary at a time</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Week 14 made the first change behind the interface while keeping the end-to-end test path intact.</p>
             </figure>
@@ -227,8 +237,16 @@ class WorkflowResult(Generic[T]):
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

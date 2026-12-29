@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -83,36 +93,36 @@
                 <svg viewBox="0 0 900 350" role="img" aria-labelledby="feedback-title feedback-desc" style="display: block; width: 100%; min-width: 760px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="feedback-title">Reviewed feedback to versioned dataset to model candidate</title>
                     <desc id="feedback-desc">Corrections enter a pending review queue. Two-review consensus and contamination checks gate admission to a dataset release. The versioned dataset is compiled with a manifest and promotion ledger, then an isolated worker retrains and evaluates a candidate before compare-and-swap publication.</desc>
-                    <defs><marker id="feedback-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="38" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Corrections are reviewed before they can change a model</text>
-                    <rect x="28" y="78" width="165" height="76" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="110" y="108" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">POST /correct</text>
-                    <text x="110" y="132" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">UUID + text hash</text>
-                    <path d="M197 116 H225" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
-                    <rect x="232" y="78" width="160" height="76" rx="8" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="312" y="108" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">Pending review</text>
-                    <text x="312" y="132" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">never training data yet</text>
-                    <path d="M396 116 H424" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
-                    <rect x="431" y="78" width="178" height="76" rx="8" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="520" y="108" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">2-review consensus</text>
-                    <text x="520" y="132" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">3rd review if disputed</text>
-                    <path d="M613 116 H641" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
-                    <rect x="648" y="78" width="220" height="76" rx="8" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="758" y="108" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">Eligibility + safeguards</text>
-                    <text x="758" y="132" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">kappa · dedupe · Gold contamination</text>
-                    <path d="M758 156 V207 H680" fill="none" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
-                    <rect x="462" y="218" width="215" height="82" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="569" y="249" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">Immutable dataset release</text>
-                    <text x="569" y="273" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">SemVer + manifest + ledger</text>
-                    <path d="M460 259 H428" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
-                    <rect x="235" y="218" width="185" height="82" rx="8" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="327" y="249" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">Isolated MLOps worker</text>
-                    <text x="327" y="273" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">train · calibrate · evaluate</text>
-                    <path d="M233 259 H201" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
-                    <rect x="28" y="218" width="165" height="82" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="110" y="249" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">Gold gates + CAS</text>
-                    <text x="110" y="273" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">pass: publish · fail: keep active</text>
-                    <text x="450" y="330" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Only a validated candidate can replace the active immutable runtime bundle.</text>
+                    <defs><marker id="feedback-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="38" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Corrections are reviewed before they can change a model</text>
+                    <rect x="28" y="78" width="165" height="76" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="110" y="108" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">POST /correct</text>
+                    <text x="110" y="132" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">UUID + text hash</text>
+                    <path d="M197 116 H225" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="232" y="78" width="160" height="76" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="312" y="108" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="700">Pending review</text>
+                    <text x="312" y="132" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">never training data yet</text>
+                    <path d="M396 116 H424" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="431" y="78" width="178" height="76" rx="8" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="520" y="108" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="700">2-review consensus</text>
+                    <text x="520" y="132" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">3rd review if disputed</text>
+                    <path d="M613 116 H641" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="648" y="78" width="220" height="76" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="758" y="108" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="700">Eligibility + safeguards</text>
+                    <text x="758" y="132" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">kappa · dedupe · Gold contamination</text>
+                    <path d="M758 156 V207 H680" fill="none" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="462" y="218" width="215" height="82" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="569" y="249" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">Immutable dataset release</text>
+                    <text x="569" y="273" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="10">SemVer + manifest + ledger</text>
+                    <path d="M460 259 H428" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="235" y="218" width="185" height="82" rx="8" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="327" y="249" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="700">Isolated MLOps worker</text>
+                    <text x="327" y="273" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="10">train · calibrate · evaluate</text>
+                    <path d="M233 259 H201" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#feedback-arrow)"/>
+                    <rect x="28" y="218" width="165" height="82" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="110" y="249" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">Gold gates + CAS</text>
+                    <text x="110" y="273" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="10">pass: publish · fail: keep active</text>
+                    <text x="450" y="330" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">Only a validated candidate can replace the active immutable runtime bundle.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The online API records feedback; adjudication, dataset publication, training, and model publication are separate gated steps.</p>
             </figure>
@@ -165,8 +175,16 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

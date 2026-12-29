@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -80,20 +90,20 @@
                 <svg viewBox="0 0 920 400" role="img" aria-labelledby="boundary-title boundary-desc" style="min-width:760px;">
                     <title id="boundary-title">VITA's live backend boundaries between classification, fact retrieval, planning, and language output</title>
                     <desc id="boundary-desc">Classifier intent labels feed the sequential service orchestrator. The orchestrator calls read-only knowledge repositories and returns a grounded payload for GUI or chat rendering. Planning is a separate deterministic calculation path with no classifier dependency.</desc>
-                    <defs><marker id="boundary-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Classifier routes. Knowledge retrieves. Planning decides.</text>
-                    <text x="30" y="70" fill="#67e8f9" font-family="sans-serif" font-size="11" font-weight="700">FACT-GROUNDING PATH</text>
-                    <rect x="30" y="88" width="155" height="68" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="107" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Classifier</text><text x="107" y="137" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">intent candidates</text>
-                    <path d="M190 122 H222" stroke="#9ca3af" marker-end="url(#boundary-arrow)"/>
-                    <rect x="230" y="88" width="200" height="68" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="330" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">ServiceOrchestrator</text><text x="330" y="137" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">sequential handlers + status</text>
-                    <path d="M435 122 H467" stroke="#9ca3af" marker-end="url(#boundary-arrow)"/>
-                    <rect x="475" y="78" width="220" height="88" rx="8" fill="#17201d" stroke="#34d399"/><text x="585" y="108" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">KnowledgeFacade</text><text x="585" y="130" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">read-only SQLite repositories</text><text x="585" y="148" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="10">facts + provenance + missing-data status</text>
-                    <path d="M700 122 H730" stroke="#9ca3af" marker-end="url(#boundary-arrow)"/>
-                    <rect x="738" y="88" width="150" height="68" rx="8" fill="#17201d" stroke="#34d399"/><text x="813" y="116" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">GroundingPayload</text><text x="813" y="137" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">COMPLETE / PARTIAL / FAILED</text>
+                    <defs><marker id="boundary-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="28" y="34" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Classifier routes. Knowledge retrieves. Planning decides.</text>
+                    <text x="30" y="70" fill="#60a5fa" font-family="sans-serif" font-size="11" font-weight="700">FACT-GROUNDING PATH</text>
+                    <rect x="30" y="88" width="155" height="68" rx="8" fill="#17211e" stroke="#60a5fa"/><text x="107" y="116" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Classifier</text><text x="107" y="137" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">intent candidates</text>
+                    <path d="M190 122 H222" stroke="#a6b7b1" marker-end="url(#boundary-arrow)"/>
+                    <rect x="230" y="88" width="200" height="68" rx="8" fill="#17211e" stroke="#60a5fa"/><text x="330" y="116" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">ServiceOrchestrator</text><text x="330" y="137" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">sequential handlers + status</text>
+                    <path d="M435 122 H467" stroke="#a6b7b1" marker-end="url(#boundary-arrow)"/>
+                    <rect x="475" y="78" width="220" height="88" rx="8" fill="#17211e" stroke="#34d399"/><text x="585" y="108" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">KnowledgeFacade</text><text x="585" y="130" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">read-only SQLite repositories</text><text x="585" y="148" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="10">facts + provenance + missing-data status</text>
+                    <path d="M700 122 H730" stroke="#a6b7b1" marker-end="url(#boundary-arrow)"/>
+                    <rect x="738" y="88" width="150" height="68" rx="8" fill="#17211e" stroke="#34d399"/><text x="813" y="116" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">GroundingPayload</text><text x="813" y="137" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">COMPLETE / PARTIAL / FAILED</text>
                     <path d="M585 169 V204 H445" fill="none" stroke="#34d399" stroke-dasharray="5 4" marker-end="url(#boundary-arrow)"/>
-                    <rect x="250" y="214" width="390" height="54" rx="8" fill="#101715" stroke="rgba(255,255,255,.2)"/><text x="445" y="237" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Database facts: CIQUAL · Agribalyse · allergens · hypersensitivities</text><text x="445" y="255" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">No business decision is made by the repository.</text>
-                    <text x="30" y="313" fill="#fcd34d" font-family="sans-serif" font-size="11" font-weight="700">SEPARATE PLANNING PATH</text>
-                    <rect x="30" y="328" width="858" height="48" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="459" y="349" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Typed planning request → deterministic eligibility, calculations, constraints, search, and selection</text><text x="459" y="367" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Planning owns decisions; it must not make the classifier the source of food facts.</text>
+                    <rect x="250" y="214" width="390" height="54" rx="8" fill="#121917" stroke="rgba(255,255,255,.2)"/><text x="445" y="237" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Database facts: CIQUAL · Agribalyse · allergens · hypersensitivities</text><text x="445" y="255" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">No business decision is made by the repository.</text>
+                    <text x="30" y="313" fill="#fbbf24" font-family="sans-serif" font-size="11" font-weight="700">SEPARATE PLANNING PATH</text>
+                    <rect x="30" y="328" width="858" height="48" rx="8" fill="#17211e" stroke="#fbbf24"/><text x="459" y="349" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Typed planning request → deterministic eligibility, calculations, constraints, search, and selection</text><text x="459" y="367" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">Planning owns decisions; it must not make the classifier the source of food facts.</text>
                 </svg>
                 <figcaption>Boundary map based on the current repository code; the planning lane is deliberately shown separately from the service-grounding queue.</figcaption>
             </figure>
@@ -114,26 +124,26 @@ payload = queue.build_payload(
             <p>The Phase 9 plan also contains an earlier weighted-sum example. It first turns protein and environmental results into 0-to-1 scores, then combines them: <code>one score = 0.8 × protein + 0.2 × environment</code>. In its worked example that gives tofu 0.20, chicken 0.948, and beef 0.528. This is easy to rank, but the weights decide how much a protein gain is allowed to outweigh an environmental loss. It is a planning example, not the current M1 Pareto implementation.</p>
 
             <figure style="margin:2rem 0;text-align:center;overflow-x:auto;">
-                <svg viewBox="0 0 900 390" role="img" aria-labelledby="pareto-title pareto-desc" style="display:block;width:100%;min-width:740px;height:auto;background:#0d1210;border:1px solid var(--border);border-radius:8px;">
+                <svg viewBox="0 0 900 390" role="img" aria-labelledby="pareto-title pareto-desc" style="display:block;width:100%;min-width:740px;height:auto;background:#0b100e;border:1px solid var(--border);border-radius:8px;">
                     <title id="pareto-title">Illustration of four-dimensional and five-dimensional meal comparisons</title>
                     <desc id="pareto-desc">Two hypothetical meals trade off across four scores: meal A is stronger in culinary harmony and PEF efficiency, while meal B is stronger in nutrient completeness and carbon efficiency. Neither dominates. A later five-dimensional M1 contract adds macro-target alignment as a fifth score.</desc>
-                    <text x="28" y="34" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Pareto keeps tradeoffs visible instead of hiding them in one total</text>
-                    <text x="28" y="61" fill="#9ca3af" font-family="sans-serif" font-size="10">Illustrative normalized values only; not measurements from VITA meal candidates.</text>
-                    <text x="270" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">NUTRITION</text>
-                    <text x="410" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">CULINARY</text>
-                    <text x="550" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">CARBON</text>
-                    <text x="690" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">PEF</text>
-                    <text x="830" y="95" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">MACROS*</text>
-                    <text x="28" y="145" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">MEAL A</text>
-                    <text x="28" y="215" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">MEAL B</text>
+                    <text x="28" y="34" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Pareto keeps tradeoffs visible instead of hiding them in one total</text>
+                    <text x="28" y="61" fill="#a6b7b1" font-family="sans-serif" font-size="10">Illustrative normalized values only; not measurements from VITA meal candidates.</text>
+                    <text x="270" y="95" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">NUTRITION</text>
+                    <text x="410" y="95" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">CULINARY</text>
+                    <text x="550" y="95" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">CARBON</text>
+                    <text x="690" y="95" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">PEF</text>
+                    <text x="830" y="95" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">MACROS*</text>
+                    <text x="28" y="145" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">MEAL A</text>
+                    <text x="28" y="215" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="700">MEAL B</text>
                     <g fill="#34d399"><rect x="220" y="124" width="70" height="18" rx="4"/><rect x="360" y="124" width="90" height="18" rx="4"/><rect x="500" y="124" width="80" height="18" rx="4"/><rect x="640" y="124" width="60" height="18" rx="4"/></g>
-                    <g fill="#06b6d4"><rect x="220" y="194" width="90" height="18" rx="4"/><rect x="360" y="194" width="70" height="18" rx="4"/><rect x="500" y="194" width="60" height="18" rx="4"/><rect x="640" y="194" width="80" height="18" rx="4"/></g>
-                    <text x="270" y="160" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.70</text><text x="410" y="160" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.90</text><text x="550" y="160" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.80</text><text x="690" y="160" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.60</text>
-                    <text x="270" y="230" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.90</text><text x="410" y="230" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.70</text><text x="550" y="230" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.60</text><text x="690" y="230" text-anchor="middle" fill="#9ca3af" font-family="monospace" font-size="9">0.80</text>
-                    <rect x="760" y="113" width="140" height="106" rx="7" fill="none" stroke="#475569" stroke-dasharray="5 4"/><text x="830" y="154" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">not in current</text><text x="830" y="171" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">4D selector</text>
-                    <rect x="28" y="264" width="410" height="74" rx="8" fill="#17201d" stroke="#34d399"/><text x="48" y="291" fill="#6ee7b7" font-family="sans-serif" font-size="11" font-weight="700">4D · CURRENT CODE</text><text x="48" y="315" fill="#d1d5db" font-family="sans-serif" font-size="10">A leads on two columns; B leads on two. Neither is better in every column,</text><text x="48" y="330" fill="#d1d5db" font-family="sans-serif" font-size="10">so both can stay on the Pareto frontier for later deterministic ordering.</text>
-                    <rect x="454" y="264" width="446" height="74" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="474" y="291" fill="#fcd34d" font-family="sans-serif" font-size="11" font-weight="700">5D · LATER M1 CONTRACT</text><text x="474" y="315" fill="#d1d5db" font-family="sans-serif" font-size="10">Adds macro-target alignment: how close the meal is to its energy and</text><text x="474" y="330" fill="#d1d5db" font-family="sans-serif" font-size="10">protein / carbohydrate / fat targets. *A fifth comparison, not a new nutrient.</text>
-                    <text x="28" y="367" fill="#9ca3af" font-family="sans-serif" font-size="10">Pareto dominance: one option wins only if it is at least as good in every score and better in one.</text>
+                    <g fill="#60a5fa"><rect x="220" y="194" width="90" height="18" rx="4"/><rect x="360" y="194" width="70" height="18" rx="4"/><rect x="500" y="194" width="60" height="18" rx="4"/><rect x="640" y="194" width="80" height="18" rx="4"/></g>
+                    <text x="270" y="160" text-anchor="middle" fill="#a6b7b1" font-family="monospace" font-size="9">0.70</text><text x="410" y="160" text-anchor="middle" fill="#a6b7b1" font-family="monospace" font-size="9">0.90</text><text x="550" y="160" text-anchor="middle" fill="#a6b7b1" font-family="monospace" font-size="9">0.80</text><text x="690" y="160" text-anchor="middle" fill="#a6b7b1" font-family="monospace" font-size="9">0.60</text>
+                    <text x="270" y="230" text-anchor="middle" fill="#a6b7b1" font-family="monospace" font-size="9">0.90</text><text x="410" y="230" text-anchor="middle" fill="#a6b7b1" font-family="monospace" font-size="9">0.70</text><text x="550" y="230" text-anchor="middle" fill="#a6b7b1" font-family="monospace" font-size="9">0.60</text><text x="690" y="230" text-anchor="middle" fill="#a6b7b1" font-family="monospace" font-size="9">0.80</text>
+                    <rect x="760" y="113" width="140" height="106" rx="7" fill="none" stroke="#475569" stroke-dasharray="5 4"/><text x="830" y="154" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">not in current</text><text x="830" y="171" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">4D selector</text>
+                    <rect x="28" y="264" width="410" height="74" rx="8" fill="#17211e" stroke="#34d399"/><text x="48" y="291" fill="#34d399" font-family="sans-serif" font-size="11" font-weight="700">4D · CURRENT CODE</text><text x="48" y="315" fill="#f3f7f5" font-family="sans-serif" font-size="10">A leads on two columns; B leads on two. Neither is better in every column,</text><text x="48" y="330" fill="#f3f7f5" font-family="sans-serif" font-size="10">so both can stay on the Pareto frontier for later deterministic ordering.</text>
+                    <rect x="454" y="264" width="446" height="74" rx="8" fill="#17211e" stroke="#fbbf24"/><text x="474" y="291" fill="#fbbf24" font-family="sans-serif" font-size="11" font-weight="700">5D · LATER M1 CONTRACT</text><text x="474" y="315" fill="#f3f7f5" font-family="sans-serif" font-size="10">Adds macro-target alignment: how close the meal is to its energy and</text><text x="474" y="330" fill="#f3f7f5" font-family="sans-serif" font-size="10">protein / carbohydrate / fat targets. *A fifth comparison, not a new nutrient.</text>
+                    <text x="28" y="367" fill="#a6b7b1" font-family="sans-serif" font-size="10">Pareto dominance: one option wins only if it is at least as good in every score and better in one.</text>
                 </svg>
                 <figcaption>The example values illustrate the idea only. The article's code/status comparison comes from <code>core/planning/pareto.py</code> and the later CR-01 specification.</figcaption>
             </figure>
@@ -183,8 +193,16 @@ payload = queue.build_payload(
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

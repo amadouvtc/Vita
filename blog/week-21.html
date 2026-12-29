@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -82,48 +92,48 @@
                 <svg viewBox="0 0 920 390" role="img" aria-labelledby="week21-title week21-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="week21-title">Week 21 Expo phone-to-computer voice pipeline</title>
                     <desc id="week21-desc">The Expo app records with the phone microphone, uploads audio over local Wi-Fi to STT on the development computer, sends the transcript to Core API for orchestration with classifier, LLM, and knowledge databases, requests TTS, and plays the returned audio on the phone.</desc>
-                    <defs><marker id="week21-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">The first mobile client moves audio, not model weights</text>
-                    <rect x="30" y="82" width="205" height="245" rx="13" fill="#111816" stroke="#34d399" stroke-width="1.5"/>
-                    <text x="132" y="111" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13" font-weight="700">ANDROID PHONE</text>
-                    <rect x="55" y="135" width="155" height="48" rx="7" fill="#17201d" stroke="#34d399"/>
-                    <text x="132" y="155" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Expo app</text>
-                    <text x="132" y="172" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">screens + workflow</text>
-                    <rect x="55" y="198" width="155" height="46" rx="7" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="132" y="218" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Phone microphone</text>
-                    <text x="132" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">expo-audio records</text>
-                    <rect x="55" y="259" width="155" height="46" rx="7" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="132" y="279" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Phone speaker</text>
-                    <text x="132" y="296" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">plays returned WAV</text>
-                    <path d="M238 173 H285" stroke="#06b6d4" stroke-width="1.8" marker-end="url(#week21-arrow)"/>
-                    <text x="261" y="159" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="9">M4A + text</text>
-                    <path d="M285 278 H238" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#week21-arrow)"/>
-                    <text x="261" y="298" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="9">WAV</text>
-                    <rect x="292" y="82" width="598" height="245" rx="13" fill="#111816" stroke="#f59e0b" stroke-width="1.5"/>
-                    <text x="591" y="111" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">DEVELOPMENT COMPUTER · SERVICES ALREADY RUNNING</text>
-                    <rect x="316" y="145" width="124" height="62" rx="7" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="378" y="170" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">STT :8000</text>
-                    <text x="378" y="189" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">audio → transcript</text>
-                    <path d="M443 176 H470" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#week21-arrow)"/>
-                    <rect x="477" y="145" width="145" height="62" rx="7" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="549" y="170" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Core API :9100</text>
-                    <text x="549" y="189" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">orchestration</text>
-                    <path d="M625 176 H652" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#week21-arrow)"/>
-                    <rect x="659" y="145" width="202" height="62" rx="7" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="760" y="170" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">TTS :8001</text>
-                    <text x="760" y="189" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">text → synthesized audio</text>
+                    <defs><marker id="week21-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">The first mobile client moves audio, not model weights</text>
+                    <rect x="30" y="82" width="205" height="245" rx="13" fill="#121917" stroke="#34d399" stroke-width="1.5"/>
+                    <text x="132" y="111" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="13" font-weight="700">ANDROID PHONE</text>
+                    <rect x="55" y="135" width="155" height="48" rx="7" fill="#17211e" stroke="#34d399"/>
+                    <text x="132" y="155" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Expo app</text>
+                    <text x="132" y="172" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">screens + workflow</text>
+                    <rect x="55" y="198" width="155" height="46" rx="7" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="132" y="218" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Phone microphone</text>
+                    <text x="132" y="235" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">expo-audio records</text>
+                    <rect x="55" y="259" width="155" height="46" rx="7" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="132" y="279" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Phone speaker</text>
+                    <text x="132" y="296" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">plays returned WAV</text>
+                    <path d="M238 173 H285" stroke="#60a5fa" stroke-width="1.8" marker-end="url(#week21-arrow)"/>
+                    <text x="261" y="159" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="9">M4A + text</text>
+                    <path d="M285 278 H238" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#week21-arrow)"/>
+                    <text x="261" y="298" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9">WAV</text>
+                    <rect x="292" y="82" width="598" height="245" rx="13" fill="#121917" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="591" y="111" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="700">DEVELOPMENT COMPUTER · SERVICES ALREADY RUNNING</text>
+                    <rect x="316" y="145" width="124" height="62" rx="7" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="378" y="170" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">STT :8000</text>
+                    <text x="378" y="189" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">audio → transcript</text>
+                    <path d="M443 176 H470" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#week21-arrow)"/>
+                    <rect x="477" y="145" width="145" height="62" rx="7" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="549" y="170" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Core API :9100</text>
+                    <text x="549" y="189" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">orchestration</text>
+                    <path d="M625 176 H652" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#week21-arrow)"/>
+                    <rect x="659" y="145" width="202" height="62" rx="7" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="760" y="170" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">TTS :8001</text>
+                    <text x="760" y="189" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">text → synthesized audio</text>
                     <rect x="412" y="235" width="365" height="62" rx="7" fill="#0c1210" stroke="rgba(255,255,255,0.2)"/>
-                    <text x="594" y="260" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Classifier · LLM · knowledge databases</text>
-                    <text x="594" y="281" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">called behind Core API; not loaded into phone RAM</text>
-                    <path d="M549 210 V229" stroke="#9ca3af" stroke-width="1.4" marker-end="url(#week21-arrow)"/>
-                    <text x="591" y="318" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">Phone and host must be reachable over the same LAN; localhost on the phone is not the computer.</text>
+                    <text x="594" y="260" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Classifier · LLM · knowledge databases</text>
+                    <text x="594" y="281" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">called behind Core API; not loaded into phone RAM</text>
+                    <path d="M549 210 V229" stroke="#a6b7b1" stroke-width="1.4" marker-end="url(#week21-arrow)"/>
+                    <text x="591" y="318" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">Phone and host must be reachable over the same LAN; localhost on the phone is not the computer.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The phone captured and played audio; model inference and database access stayed on the host for this test.</p>
             </figure>
 
             <h2 id="the-app-structure">The App Structure</h2>
             <p>We kept the same separation-of-concerns idea from the WebGUI, but implemented it in TypeScript for a mobile client. Screens lived under <code>app/</code>; reusable visual pieces under <code>src/components/</code>; backend clients under <code>src/api/</code>; audio and voice-turn coordination under <code>src/services/</code>; host IP and port settings under <code>src/config/</code>; and API/state contracts under <code>src/types/</code>.</p>
-            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>mobile-ui/
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.9375rem; line-height: 1.55;"><code>mobile-ui/
   app/                  # Expo Router screens
   src/
     components/         # push-to-talk, transcript, response cards
@@ -141,7 +151,7 @@
 
             <h2 id="the-mobile-voice-state-machine">The Mobile Voice State Machine</h2>
             <p>The voice workflow made the sequence explicit: idle, recording, transcription, orchestration, then playback. If recording or STT failed, the user could retry capture. If orchestration failed after a transcript existed, we could reuse that cached transcript instead of asking the user to say everything again.</p>
-            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>IDLE
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.9375rem; line-height: 1.55;"><code>IDLE
   → RECORDING        phone mic · expo-audio
   → TRANSCRIBING     upload file to STT on host
   → ORCHESTRATING    transcript to Core API
@@ -197,8 +207,16 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

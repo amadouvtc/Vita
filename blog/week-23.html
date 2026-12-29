@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -85,38 +95,38 @@
                 <svg viewBox="0 0 920 420" role="img" aria-labelledby="gate-title gate-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="gate-title">Planned gated multi-intent architecture</title>
                     <desc id="gate-desc">A multi-intent detector keeps single requests on the existing frozen atomic classifier. Compound requests go to a span segmenter; each exact text span then goes through the same atomic classifier, with pronoun resolution and safe disposition for unsupported or ambiguous clauses.</desc>
-                    <defs><marker id="gate-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Protect the atomic path; add a compound path beside it</text>
-                    <rect x="30" y="145" width="155" height="70" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="107" y="174" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Full utterance x</text>
-                    <text x="107" y="195" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">after transcript repair</text>
-                    <path d="M188 180 H226" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
+                    <defs><marker id="gate-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Protect the atomic path; add a compound path beside it</text>
+                    <rect x="30" y="145" width="155" height="70" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="107" y="174" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Full utterance x</text>
+                    <text x="107" y="195" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">after transcript repair</text>
+                    <path d="M188 180 H226" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
                     <path d="M304 129 V93 H350" fill="none" stroke="#34d399" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
-                    <path d="M304 201 V268 H350" fill="none" stroke="#06b6d4" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
-                    <polygon points="265,130 304,180 265,230 226,180" fill="#111816" stroke="#fbbf24" stroke-width="1.5"/>
-                    <text x="265" y="176" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">multi?</text>
-                    <text x="265" y="194" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="9">threshold</text>
-                    <text x="345" y="81" fill="#6ee7b7" font-family="sans-serif" font-size="10">NO · fast path</text>
-                    <rect x="357" y="57" width="205" height="72" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="459" y="85" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Frozen atomic classifier</text>
-                    <text x="459" y="107" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">same single-intent contract</text>
-                    <text x="345" y="254" fill="#67e8f9" font-family="sans-serif" font-size="10">YES · compound path</text>
-                    <rect x="357" y="269" width="205" height="72" rx="8" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="459" y="297" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Communicative spans</text>
-                    <text x="459" y="319" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">B-SPAN / I-SPAN / O design</text>
-                    <path d="M565 305 H610" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
-                    <rect x="617" y="269" width="145" height="72" rx="8" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="689" y="297" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Resolve + classify</text>
-                    <text x="689" y="319" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">each span separately</text>
-                    <path d="M765 305 H801" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
-                    <rect x="807" y="269" width="86" height="72" rx="8" fill="#17201d" stroke="#fbbf24"/>
-                    <text x="850" y="294" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="10" font-weight="700">Dispatch</text>
-                    <text x="850" y="312" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">safe only</text>
-                    <rect x="617" y="76" width="276" height="82" rx="8" fill="#101715" stroke="rgba(255,255,255,0.18)"/>
-                    <text x="755" y="102" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Every clause gets a disposition</text>
-                    <text x="755" y="123" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">dispatched · unsupported · blocked</text>
-                    <text x="755" y="143" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">ambiguous clauses do not silently execute</text>
-                    <text x="30" y="386" fill="#9ca3af" font-family="sans-serif" font-size="10">This is the planned model path; the full supervision set and training run come next week.</text>
+                    <path d="M304 201 V268 H350" fill="none" stroke="#60a5fa" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
+                    <polygon points="265,130 304,180 265,230 226,180" fill="#121917" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="265" y="176" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">multi?</text>
+                    <text x="265" y="194" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9">threshold</text>
+                    <text x="345" y="81" fill="#34d399" font-family="sans-serif" font-size="10">NO · fast path</text>
+                    <rect x="357" y="57" width="205" height="72" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="459" y="85" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Frozen atomic classifier</text>
+                    <text x="459" y="107" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">same single-intent contract</text>
+                    <text x="345" y="254" fill="#60a5fa" font-family="sans-serif" font-size="10">YES · compound path</text>
+                    <rect x="357" y="269" width="205" height="72" rx="8" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="459" y="297" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Communicative spans</text>
+                    <text x="459" y="319" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">B-SPAN / I-SPAN / O design</text>
+                    <path d="M565 305 H610" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
+                    <rect x="617" y="269" width="145" height="72" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="689" y="297" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Resolve + classify</text>
+                    <text x="689" y="319" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">each span separately</text>
+                    <path d="M765 305 H801" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#gate-arrow)"/>
+                    <rect x="807" y="269" width="86" height="72" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="850" y="294" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="10" font-weight="700">Dispatch</text>
+                    <text x="850" y="312" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="9">safe only</text>
+                    <rect x="617" y="76" width="276" height="82" rx="8" fill="#121917" stroke="rgba(255,255,255,0.18)"/>
+                    <text x="755" y="102" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Every clause gets a disposition</text>
+                    <text x="755" y="123" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">dispatched · unsupported · blocked</text>
+                    <text x="755" y="143" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="9">ambiguous clauses do not silently execute</text>
+                    <text x="30" y="386" fill="#a6b7b1" font-family="sans-serif" font-size="10">This is the planned model path; the full supervision set and training run come next week.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The design separates “is this compound?” from “where are the requests?” and “what intent does each span express?”</p>
             </figure>
@@ -124,7 +134,7 @@
             <h2 id="what-counts-as-a-boundary">What Counts as a Boundary?</h2>
             <p>We could not label every conjunction as a split. The annotation and model need to distinguish independent requests from one request with several entities or attributes:</p>
             <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem;">
-                <thead><tr style="border-bottom: 1px solid var(--border); text-align: left;"><th style="padding: 0.7rem; color: #fff;">Utterance shape</th><th style="padding: 0.7rem; color: #fff;">Target</th><th style="padding: 0.7rem; color: #fff;">Why</th></tr></thead>
+                <thead><tr style="border-bottom: 1px solid var(--border); text-align: left;"><th style="padding: 0.7rem; color: inherit;">Utterance shape</th><th style="padding: 0.7rem; color: inherit;">Target</th><th style="padding: 0.7rem; color: inherit;">Why</th></tr></thead>
                 <tbody>
                     <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.7rem; color: var(--text-secondary);">“Protein, carbs, and fat in oats?”</td><td style="padding: 0.7rem; color: var(--primary-light);">1 request</td><td style="padding: 0.7rem; color: var(--text-secondary);">One food, one lookup intent, several attributes.</td></tr>
                     <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.7rem; color: var(--text-secondary);">“Compare protein in salmon and tuna.”</td><td style="padding: 0.7rem; color: var(--primary-light);">1 request</td><td style="padding: 0.7rem; color: var(--text-secondary);">One comparative predicate over an entity set.</td></tr>
@@ -181,8 +191,16 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

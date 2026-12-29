@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -106,63 +116,63 @@
                         <!-- SVG DIAGRAM 1: The Three Evolution Phases -->
                         <div class="diagram-container">
                             <svg viewBox="0 0 920 310" width="100%" height="auto" style="border-radius: var(--radius-sm); font-family: var(--font-body);">
-                                <rect width="920" height="310" fill="#080e0c" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                                <rect width="920" height="310" fill="#0b100e" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
                                 
-                                <text x="30" y="34" fill="#10b981" font-size="15" font-weight="700" letter-spacing="1">WEEK 3 ARCHITECTURAL EVOLUTION: THE VOICE ENGINE</text>
-                                <text x="30" y="52" fill="#6b7280" font-size="11">Iterating on Voice-In (STT) and Voice-Out (TTS) on Raspberry Pi 4 Bare-Metal Host</text>
+                                <text x="30" y="34" fill="#34d399" font-size="15" font-weight="700" letter-spacing="1">WEEK 3 ARCHITECTURAL EVOLUTION: THE VOICE ENGINE</text>
+                                <text x="30" y="52" fill="#899e97" font-size="11">Iterating on Voice-In (STT) and Voice-Out (TTS) on Raspberry Pi 4 Bare-Metal Host</text>
 
                                 <!-- Phase 1: Pure DSP -->
                                 <g transform="translate(30, 80)">
-                                    <rect width="265" height="200" rx="10" fill="#141c19" stroke="#ef4444" stroke-width="1.2"/>
+                                    <rect width="265" height="200" rx="10" fill="#17211e" stroke="#f87171" stroke-width="1.2"/>
                                     <text x="20" y="28" fill="#f87171" font-size="13" font-weight="bold">PHASE 1: Classical DSP</text>
-                                    <text x="20" y="46" fill="#9ca3af" font-size="10">Heuristic Spectral Processing</text>
+                                    <text x="20" y="46" fill="#a6b7b1" font-size="10">Heuristic Spectral Processing</text>
 
-                                    <rect x="15" y="60" width="235" height="75" rx="6" fill="#0c1310" stroke="rgba(255,255,255,0.05)"/>
-                                    <text x="25" y="80" fill="#d1d5db" font-size="10">• STT: MFCC bands + DTW matching</text>
-                                    <text x="25" y="98" fill="#d1d5db" font-size="10">• TTS: Formants & diphone concatenation</text>
-                                    <text x="25" y="116" fill="#d1d5db" font-size="10">• Host: Bare-metal Python / C math</text>
+                                    <rect x="15" y="60" width="235" height="75" rx="6" fill="#0b100e" stroke="rgba(255,255,255,0.05)"/>
+                                    <text x="25" y="80" fill="#f3f7f5" font-size="10">• STT: MFCC bands + DTW matching</text>
+                                    <text x="25" y="98" fill="#f3f7f5" font-size="10">• TTS: Formants & diphone concatenation</text>
+                                    <text x="25" y="116" fill="#f3f7f5" font-size="10">• Host: Bare-metal Python / C math</text>
 
-                                    <rect x="15" y="148" width="235" height="38" rx="6" fill="rgba(239, 68, 68, 0.1)" stroke="#ef4444"/>
+                                    <rect x="15" y="148" width="235" height="38" rx="6" fill="rgba(239, 68, 68, 0.1)" stroke="#f87171"/>
                                     <text x="132" y="166" fill="#f87171" font-size="10" font-weight="bold" text-anchor="middle">VERDICT: FAILED</text>
-                                    <text x="132" y="180" fill="#9ca3af" font-size="9" text-anchor="middle">Missed words • Metallic robotic stitches</text>
+                                    <text x="132" y="180" fill="#a6b7b1" font-size="9" text-anchor="middle">Missed words • Metallic robotic stitches</text>
                                 </g>
 
                                 <!-- Arrow 1 to 2 -->
-                                <path d="M 305 180 L 325 180" fill="none" stroke="#6b7280" stroke-width="2"/>
+                                <path d="M 305 180 L 325 180" fill="none" stroke="#899e97" stroke-width="2"/>
 
                                 <!-- Phase 2: Cloud API -->
                                 <g transform="translate(330, 80)">
-                                    <rect width="265" height="200" rx="10" fill="#141c19" stroke="#f59e0b" stroke-width="1.2"/>
-                                    <text x="20" y="28" fill="#fcd34d" font-size="13" font-weight="bold">PHASE 2: Cloud API Pivot</text>
-                                    <text x="20" y="46" fill="#9ca3af" font-size="10">Full Speech POST & Streaming WAV</text>
+                                    <rect width="265" height="200" rx="10" fill="#17211e" stroke="#fbbf24" stroke-width="1.2"/>
+                                    <text x="20" y="28" fill="#fbbf24" font-size="13" font-weight="bold">PHASE 2: Cloud API Pivot</text>
+                                    <text x="20" y="46" fill="#a6b7b1" font-size="10">Full Speech POST & Streaming WAV</text>
 
-                                    <rect x="15" y="60" width="235" height="75" rx="6" fill="#0c1310" stroke="rgba(255,255,255,0.05)"/>
-                                    <text x="25" y="80" fill="#d1d5db" font-size="10">• STT: Full WAV HTTPS POST to API</text>
-                                    <text x="25" y="98" fill="#d1d5db" font-size="10">• TTS: Remote neural audio stream</text>
-                                    <text x="25" y="116" fill="#d1d5db" font-size="10">• Output: Played via aplay on MAX98357A</text>
+                                    <rect x="15" y="60" width="235" height="75" rx="6" fill="#0b100e" stroke="rgba(255,255,255,0.05)"/>
+                                    <text x="25" y="80" fill="#f3f7f5" font-size="10">• STT: Full WAV HTTPS POST to API</text>
+                                    <text x="25" y="98" fill="#f3f7f5" font-size="10">• TTS: Remote neural audio stream</text>
+                                    <text x="25" y="116" fill="#f3f7f5" font-size="10">• Output: Played via aplay on MAX98357A</text>
 
-                                    <rect x="15" y="148" width="235" height="38" rx="6" fill="rgba(245, 158, 11, 0.1)" stroke="#f59e0b"/>
-                                    <text x="132" y="166" fill="#fcd34d" font-size="10" font-weight="bold" text-anchor="middle">VERDICT: PRIVACY BREACH</text>
-                                    <text x="132" y="180" fill="#9ca3af" font-size="9" text-anchor="middle">98% accurate, but breaks sovereignty</text>
+                                    <rect x="15" y="148" width="235" height="38" rx="6" fill="rgba(245, 158, 11, 0.1)" stroke="#fbbf24"/>
+                                    <text x="132" y="166" fill="#fbbf24" font-size="10" font-weight="bold" text-anchor="middle">VERDICT: PRIVACY BREACH</text>
+                                    <text x="132" y="180" fill="#a6b7b1" font-size="9" text-anchor="middle">98% accurate, but breaks sovereignty</text>
                                 </g>
 
                                 <!-- Arrow 2 to 3 -->
-                                <path d="M 605 180 L 625 180" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 605 180 L 625 180" fill="none" stroke="#34d399" stroke-width="2"/>
 
                                 <!-- Phase 3: Host Neural -->
                                 <g transform="translate(630, 80)">
-                                    <rect width="260" height="200" rx="10" fill="#182e26" stroke="#10b981" stroke-width="1.5"/>
+                                    <rect width="260" height="200" rx="10" fill="#182e26" stroke="#34d399" stroke-width="1.5"/>
                                     <text x="20" y="28" fill="#34d399" font-size="13" font-weight="bold">PHASE 3: Host Neural Engine</text>
-                                    <text x="20" y="46" fill="#9ca3af" font-size="10">Bare-Metal ARM Cortex-A72 Models</text>
+                                    <text x="20" y="46" fill="#a6b7b1" font-size="10">Bare-Metal ARM Cortex-A72 Models</text>
 
-                                    <rect x="15" y="60" width="230" height="75" rx="6" fill="#0c1310" stroke="#10b981"/>
+                                    <rect x="15" y="60" width="230" height="75" rx="6" fill="#0b100e" stroke="#34d399"/>
                                     <text x="25" y="80" fill="#34d399" font-size="10">• STT: faster-whisper (INT8 quantized)</text>
                                     <text x="25" y="98" fill="#34d399" font-size="10">• TTS: Piper ONNX Runtime CPU</text>
                                     <text x="25" y="116" fill="#34d399" font-size="10">• Deployment: Host Native (No Docker)</text>
 
-                                    <rect x="15" y="148" width="230" height="38" rx="6" fill="rgba(16, 185, 129, 0.15)" stroke="#10b981"/>
+                                    <rect x="15" y="148" width="230" height="38" rx="6" fill="rgba(16, 185, 129, 0.15)" stroke="#34d399"/>
                                     <text x="130" y="166" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">VERDICT: BREAKTHROUGH</text>
-                                    <text x="130" y="180" fill="#ffffff" font-size="9" text-anchor="middle">100% Offline • 0.38s TTS • Private</text>
+                                    <text x="130" y="180" fill="#f3f7f5" font-size="9" text-anchor="middle">100% Offline • 0.38s TTS • Private</text>
                                 </g>
                             </svg>
                             <p class="diagram-caption">Figure 1: The three architectural phases evaluated in Week 3, culminating in bare-metal local neural execution on the Raspberry Pi 4 host.</p>
@@ -259,89 +269,89 @@ os.system("aplay -D default -q /tmp/cloud_reply.wav")</code></pre>
                         <!-- SVG DIAGRAM 2: Host Bare-Metal Pipeline -->
                         <div class="diagram-container">
                             <svg viewBox="0 0 900 320" width="100%" height="auto" style="border-radius: var(--radius-sm); font-family: var(--font-body);">
-                                <rect width="900" height="320" fill="#080e0c" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                                <rect width="900" height="320" fill="#0b100e" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
                                 
-                                <text x="25" y="32" fill="#10b981" font-size="14" font-weight="700">HOST BARE-METAL NEURAL VOICE ENGINE TOPOLOGY</text>
-                                <text x="25" y="48" fill="#6b7280" font-size="11">Raspberry Pi 4 Model B (Quad Cortex-A72 @ 1.5 GHz) • Zero Containers</text>
+                                <text x="25" y="32" fill="#34d399" font-size="14" font-weight="700">HOST BARE-METAL NEURAL VOICE ENGINE TOPOLOGY</text>
+                                <text x="25" y="48" fill="#899e97" font-size="11">Raspberry Pi 4 Model B (Quad Cortex-A72 @ 1.5 GHz) • Zero Containers</text>
 
                                 <!-- Hardware Input -->
                                 <g transform="translate(25, 75)">
-                                    <rect width="130" height="210" rx="8" fill="#131e1a" stroke="#10b981" stroke-width="1.2"/>
+                                    <rect width="130" height="210" rx="8" fill="#17211e" stroke="#34d399" stroke-width="1.2"/>
                                     <text x="65" y="28" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">I2S Capture</text>
-                                    <text x="65" y="50" fill="#9ca3af" font-size="10" text-anchor="middle">INMP441 Mics</text>
-                                    <rect x="15" y="75" width="100" height="40" rx="4" fill="#0c1310" stroke="rgba(255,255,255,0.1)"/>
+                                    <text x="65" y="50" fill="#a6b7b1" font-size="10" text-anchor="middle">INMP441 Mics</text>
+                                    <rect x="15" y="75" width="100" height="40" rx="4" fill="#0b100e" stroke="rgba(255,255,255,0.1)"/>
                                     <text x="65" y="93" fill="#34d399" font-size="9" text-anchor="middle">ALSA hw:1,0</text>
-                                    <text x="65" y="106" fill="#6b7280" font-size="8" text-anchor="middle">16kHz 16-bit PCM</text>
-                                    <text x="65" y="145" fill="#fcd34d" font-size="9" text-anchor="middle">PTT Event</text>
-                                    <text x="65" y="160" fill="#9ca3af" font-size="8" text-anchor="middle">GPIO 17 Rising</text>
+                                    <text x="65" y="106" fill="#899e97" font-size="8" text-anchor="middle">16kHz 16-bit PCM</text>
+                                    <text x="65" y="145" fill="#fbbf24" font-size="9" text-anchor="middle">PTT Event</text>
+                                    <text x="65" y="160" fill="#a6b7b1" font-size="8" text-anchor="middle">GPIO 17 Rising</text>
                                 </g>
 
-                                <path d="M 155 180 L 180 180" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 155 180 L 180 180" fill="none" stroke="#34d399" stroke-width="2"/>
 
                                 <!-- STT Engine: faster-whisper -->
                                 <g transform="translate(180, 75)">
-                                    <rect width="210" height="210" rx="8" fill="#152420" stroke="#10b981" stroke-width="1.5"/>
+                                    <rect width="210" height="210" rx="8" fill="#152420" stroke="#34d399" stroke-width="1.5"/>
                                     <text x="105" y="28" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">faster-whisper (STT)</text>
-                                    <text x="105" y="48" fill="#9ca3af" font-size="10" text-anchor="middle">CTranslate2 INT8 Quantized</text>
+                                    <text x="105" y="48" fill="#a6b7b1" font-size="10" text-anchor="middle">CTranslate2 INT8 Quantized</text>
 
-                                    <rect x="15" y="65" width="180" height="60" rx="6" fill="#0c1310" stroke="rgba(255,255,255,0.06)"/>
+                                    <rect x="15" y="65" width="180" height="60" rx="6" fill="#0b100e" stroke="rgba(255,255,255,0.06)"/>
                                     <text x="25" y="85" fill="#34d399" font-size="10">• Model: tiny.en / base.en</text>
-                                    <text x="25" y="102" fill="#d1d5db" font-size="9">• WebRTC VAD Silence Filter</text>
-                                    <text x="25" y="117" fill="#d1d5db" font-size="9">• 4x Cortex-A72 NEON SIMD</text>
+                                    <text x="25" y="102" fill="#f3f7f5" font-size="9">• WebRTC VAD Silence Filter</text>
+                                    <text x="25" y="117" fill="#f3f7f5" font-size="9">• 4x Cortex-A72 NEON SIMD</text>
 
                                     <rect x="15" y="140" width="180" height="50" rx="6" fill="rgba(16, 185, 129, 0.1)"/>
                                     <text x="105" y="158" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">Inference: ~0.95s</text>
-                                    <text x="105" y="174" fill="#9ca3af" font-size="9" text-anchor="middle">Accuracy: 94.8% on Food</text>
+                                    <text x="105" y="174" fill="#a6b7b1" font-size="9" text-anchor="middle">Accuracy: 94.8% on Food</text>
                                 </g>
 
-                                <path d="M 390 180 L 415 180" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 390 180 L 415 180" fill="none" stroke="#34d399" stroke-width="2"/>
 
                                 <!-- Host Native Orchestrator Loop -->
                                 <g transform="translate(415, 75)">
-                                    <rect width="180" height="210" rx="8" fill="#131e1a" stroke="#06b6d4" stroke-width="1.2"/>
-                                    <text x="90" y="28" fill="#67e8f9" font-size="12" font-weight="bold" text-anchor="middle">Host Orchestrator</text>
-                                    <text x="90" y="48" fill="#9ca3af" font-size="10" text-anchor="middle">Native Python Loop</text>
+                                    <rect width="180" height="210" rx="8" fill="#17211e" stroke="#60a5fa" stroke-width="1.2"/>
+                                    <text x="90" y="28" fill="#60a5fa" font-size="12" font-weight="bold" text-anchor="middle">Host Orchestrator</text>
+                                    <text x="90" y="48" fill="#a6b7b1" font-size="10" text-anchor="middle">Native Python Loop</text>
 
-                                    <rect x="15" y="65" width="150" height="60" rx="6" fill="#0c1310" stroke="rgba(255,255,255,0.06)"/>
-                                    <text x="25" y="86" fill="#d1d5db" font-size="9">• Text Normalization</text>
-                                    <text x="25" y="103" fill="#d1d5db" font-size="9">• Food Query Dispatch</text>
-                                    <text x="25" y="119" fill="#d1d5db" font-size="9">• Voice Prompt Gen</text>
+                                    <rect x="15" y="65" width="150" height="60" rx="6" fill="#0b100e" stroke="rgba(255,255,255,0.06)"/>
+                                    <text x="25" y="86" fill="#f3f7f5" font-size="9">• Text Normalization</text>
+                                    <text x="25" y="103" fill="#f3f7f5" font-size="9">• Food Query Dispatch</text>
+                                    <text x="25" y="119" fill="#f3f7f5" font-size="9">• Voice Prompt Gen</text>
 
                                     <rect x="15" y="140" width="150" height="50" rx="6" fill="rgba(6, 182, 212, 0.1)"/>
-                                    <text x="90" y="158" fill="#67e8f9" font-size="10" font-weight="bold" text-anchor="middle">Zero Containers</text>
-                                    <text x="90" y="174" fill="#9ca3af" font-size="9" text-anchor="middle">Host Shared Memory</text>
+                                    <text x="90" y="158" fill="#60a5fa" font-size="10" font-weight="bold" text-anchor="middle">Zero Containers</text>
+                                    <text x="90" y="174" fill="#a6b7b1" font-size="9" text-anchor="middle">Host Shared Memory</text>
                                 </g>
 
-                                <path d="M 595 180 L 620 180" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 595 180 L 620 180" fill="none" stroke="#34d399" stroke-width="2"/>
 
                                 <!-- TTS Engine: Piper ONNX -->
                                 <g transform="translate(620, 75)">
-                                    <rect width="155" height="210" rx="8" fill="#152420" stroke="#10b981" stroke-width="1.5"/>
+                                    <rect width="155" height="210" rx="8" fill="#152420" stroke="#34d399" stroke-width="1.5"/>
                                     <text x="77" y="28" fill="#34d399" font-size="12" font-weight="bold" text-anchor="middle">Piper TTS</text>
-                                    <text x="77" y="48" fill="#9ca3af" font-size="10" text-anchor="middle">ONNX Runtime CPU</text>
+                                    <text x="77" y="48" fill="#a6b7b1" font-size="10" text-anchor="middle">ONNX Runtime CPU</text>
 
-                                    <rect x="12" y="65" width="131" height="60" rx="6" fill="#0c1310" stroke="rgba(255,255,255,0.06)"/>
+                                    <rect x="12" y="65" width="131" height="60" rx="6" fill="#0b100e" stroke="rgba(255,255,255,0.06)"/>
                                     <text x="20" y="85" fill="#34d399" font-size="9">• lessac-medium</text>
-                                    <text x="20" y="102" fill="#d1d5db" font-size="8">• 22.05 kHz Output</text>
-                                    <text x="20" y="117" fill="#d1d5db" font-size="8">• Zero Stitches</text>
+                                    <text x="20" y="102" fill="#f3f7f5" font-size="8">• 22.05 kHz Output</text>
+                                    <text x="20" y="117" fill="#f3f7f5" font-size="8">• Zero Stitches</text>
 
                                     <rect x="12" y="140" width="131" height="50" rx="6" fill="rgba(16, 185, 129, 0.1)"/>
                                     <text x="77" y="158" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">Latency: 0.38s</text>
-                                    <text x="77" y="174" fill="#9ca3af" font-size="9" text-anchor="middle">Pre-Warmed Pool</text>
+                                    <text x="77" y="174" fill="#a6b7b1" font-size="9" text-anchor="middle">Pre-Warmed Pool</text>
                                 </g>
 
-                                <path d="M 775 180 L 800 180" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 775 180 L 800 180" fill="none" stroke="#34d399" stroke-width="2"/>
 
                                 <!-- Hardware Output -->
                                 <g transform="translate(800, 75)">
-                                    <rect width="80" height="210" rx="8" fill="#131e1a" stroke="#10b981" stroke-width="1.2"/>
+                                    <rect width="80" height="210" rx="8" fill="#17211e" stroke="#34d399" stroke-width="1.2"/>
                                     <text x="40" y="28" fill="#34d399" font-size="11" font-weight="bold" text-anchor="middle">I2S DAC</text>
-                                    <text x="40" y="48" fill="#9ca3af" font-size="8" text-anchor="middle">MAX98357A</text>
-                                    <rect x="10" y="75" width="60" height="40" rx="4" fill="#0c1310"/>
+                                    <text x="40" y="48" fill="#a6b7b1" font-size="8" text-anchor="middle">MAX98357A</text>
+                                    <rect x="10" y="75" width="60" height="40" rx="4" fill="#0b100e"/>
                                     <text x="40" y="93" fill="#34d399" font-size="8" text-anchor="middle">hw:0,0</text>
-                                    <text x="40" y="106" fill="#6b7280" font-size="7" text-anchor="middle">aplay</text>
+                                    <text x="40" y="106" fill="#899e97" font-size="7" text-anchor="middle">aplay</text>
                                     <text x="40" y="145" fill="#34d399" font-size="9" text-anchor="middle">3W</text>
-                                    <text x="40" y="160" fill="#9ca3af" font-size="8" text-anchor="middle">Speaker</text>
+                                    <text x="40" y="160" fill="#a6b7b1" font-size="8" text-anchor="middle">Speaker</text>
                                 </g>
                             </svg>
                             <p class="diagram-caption">Figure 2: VITA's bare-metal neural voice topology running on the Raspberry Pi 4 host without containers.</p>
@@ -460,10 +470,10 @@ os.system("aplay -D default -q /tmp/reply.wav")</code></pre>
                         <h2 id="week-3-wrap-up-looking-ahead-to-week-4">Week 3 Wrap-Up & Looking Ahead to Week 4</h2>
                         <p>Week 3 ended with a triumphant breakthrough on our hardware bench. We proved that we do not need to compromise on VITA's core ethos: <strong>we do not need the cloud to have a smart, articulate voice assistant</strong>. By running <code>faster-whisper</code> and <code>piper-tts</code> directly on the bare-metal Raspberry Pi 4 host, we achieved:</p>
                         <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
-                            <li><strong style="color:#fff;">Crystal-clear voice recognition</strong> without dropping syllables in noisy kitchen acoustics.</li>
-                            <li><strong style="color:#fff;">Warm, natural speech synthesis</strong> completely free of the jarring stitches and metallic buzz of legacy formant engines.</li>
-                            <li><strong style="color:#fff;">Sub-1.5 second conversational turnaround</strong>, running entirely offline with zero container virtualization overhead.</li>
-                            <li><strong style="color:#fff;">Absolute data sovereignty</strong>: audio waveforms never leave the device.</li>
+                            <li><strong style="color:inherit;">Crystal-clear voice recognition</strong> without dropping syllables in noisy kitchen acoustics.</li>
+                            <li><strong style="color:inherit;">Warm, natural speech synthesis</strong> completely free of the jarring stitches and metallic buzz of legacy formant engines.</li>
+                            <li><strong style="color:inherit;">Sub-1.5 second conversational turnaround</strong>, running entirely offline with zero container virtualization overhead.</li>
+                            <li><strong style="color:inherit;">Absolute data sovereignty</strong>: audio waveforms never leave the device.</li>
                         </ul>
 
                         <p>With our Raspberry Pi 4 now equipped with both ears and a voice, our hardware can officially communicate with humans. Now, it needs a brain that can understand human language and formulate coherent thoughts. Next week in <strong>Week 4</strong>, we will explore Large Language Models (LLMs) to bring true conversational intelligence to the device.</p>
@@ -508,8 +518,16 @@ os.system("aplay -D default -q /tmp/reply.wav")</code></pre>
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -78,7 +88,7 @@
             <h2 id="move-repeated-work-out-of-the-batch-loop">Move Repeated Work Out of the Batch Loop</h2>
             <p>The fix pre-tokenizes the dataset once into in-memory <code>input_ids</code> and <code>attention_mask</code> tensors. The training batches then index the prepared tensors instead of asking the tokenizer to re-process the same text every epoch. The training runner also exposes an explicit device choice, tests CUDA allocation before committing to that path, and allows configurable CPU threads.</p>
 
-            <pre style="overflow-x:auto;padding:1rem 1.2rem;background:#080b0a;border:1px solid var(--border);border-radius:8px;color:#d1fae5;font-size:.88rem;line-height:1.55;"><code style="padding:0;background:none;color:inherit;"># Tokenize each split once; batches index the prepared tensors.
+            <pre style="overflow-x:auto;padding:1rem 1.2rem;background:#080b0a;border:1px solid var(--border);border-radius:8px;color:#f3f7f5;font-size:.88rem;line-height:1.55;"><code style="padding:0;background:none;color:inherit;"># Tokenize each split once; batches index the prepared tensors.
 train_ds = IntentDataset(
     splits.train, tokenizer, registry, max_length=max_length, pretokenize=True
 )
@@ -96,29 +106,29 @@ ids = batch["input_ids"].to(device, non_blocking=True)</code></pre>
                 <svg viewBox="0 0 820 330" role="img" aria-labelledby="perf-title perf-desc" style="display: block; width: 100%; min-width: 700px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="perf-title">Classifier training performance before and after the Phase PERF changes</title>
                     <desc id="perf-desc">Reported training step time fell from 2130 seconds on CPU to 327 seconds on a GTX 1050 GPU, a 6.5 times speedup. Validation evaluation time fell from 92.7 seconds to 20.9 seconds, a 4.4 times speedup.</desc>
-                    <text x="28" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Training got faster; the classifier contract stayed fixed</text>
-                    <text x="28" y="61" fill="#9ca3af" font-family="sans-serif" font-size="11">Measured training step time · seconds · lower is better</text>
+                    <text x="28" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Training got faster; the classifier contract stayed fixed</text>
+                    <text x="28" y="61" fill="#a6b7b1" font-family="sans-serif" font-size="11">Measured training step time · seconds · lower is better</text>
                     <line x1="220" y1="215" x2="740" y2="215" stroke="rgba(255,255,255,0.25)"/>
                     <line x1="220" y1="90" x2="220" y2="215" stroke="rgba(255,255,255,0.25)"/>
                     <line x1="350" y1="90" x2="350" y2="215" stroke="rgba(255,255,255,0.08)"/>
                     <line x1="480" y1="90" x2="480" y2="215" stroke="rgba(255,255,255,0.08)"/>
                     <line x1="610" y1="90" x2="610" y2="215" stroke="rgba(255,255,255,0.08)"/>
                     <line x1="740" y1="90" x2="740" y2="215" stroke="rgba(255,255,255,0.08)"/>
-                    <text x="220" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">0</text>
-                    <text x="350" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">600</text>
-                    <text x="480" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">1,200</text>
-                    <text x="610" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">1,800</text>
-                    <text x="740" y="235" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">2,400 s</text>
-                    <text x="32" y="132" fill="#d1d5db" font-family="sans-serif" font-size="12" font-weight="700">CPU baseline</text>
+                    <text x="220" y="235" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">0</text>
+                    <text x="350" y="235" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">600</text>
+                    <text x="480" y="235" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">1,200</text>
+                    <text x="610" y="235" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">1,800</text>
+                    <text x="740" y="235" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">2,400 s</text>
+                    <text x="32" y="132" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">CPU baseline</text>
                     <rect x="220" y="110" width="461.5" height="30" rx="5" fill="#64748b"/>
-                    <text x="691" y="130" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">2,130 s</text>
-                    <text x="32" y="185" fill="#d1d5db" font-family="sans-serif" font-size="12" font-weight="700">GTX 1050 GPU</text>
+                    <text x="691" y="130" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">2,130 s</text>
+                    <text x="32" y="185" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">GTX 1050 GPU</text>
                     <rect x="220" y="163" width="70.85" height="30" rx="5" fill="#34d399"/>
-                    <text x="302" y="183" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">327 s</text>
-                    <rect x="602" y="258" width="172" height="34" rx="17" fill="#17201d" stroke="#34d399"/>
-                    <text x="688" y="280" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">6.5× faster</text>
-                    <text x="28" y="279" fill="#9ca3af" font-family="sans-serif" font-size="10">Validation: 92.7 s → 20.9 s (4.4×). Peak VRAM: 1,048.6 / 1,950 MB at batch size 16.</text>
-                    <text x="28" y="306" fill="#9ca3af" font-family="sans-serif" font-size="10">Timing gains are execution metrics—not accuracy gains or a production certification result.</text>
+                    <text x="302" y="183" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">327 s</text>
+                    <rect x="602" y="258" width="172" height="34" rx="17" fill="#17211e" stroke="#34d399"/>
+                    <text x="688" y="280" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">6.5× faster</text>
+                    <text x="28" y="279" fill="#a6b7b1" font-family="sans-serif" font-size="10">Validation: 92.7 s → 20.9 s (4.4×). Peak VRAM: 1,048.6 / 1,950 MB at batch size 16.</text>
+                    <text x="28" y="306" fill="#a6b7b1" font-family="sans-serif" font-size="10">Timing gains are execution metrics—not accuracy gains or a production certification result.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Phase PERF execution report measurements on the host's GTX 1050 training setup.</p>
             </figure>
@@ -166,8 +176,16 @@ ids = batch["input_ids"].to(device, non_blocking=True)</code></pre>
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

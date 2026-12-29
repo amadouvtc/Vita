@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -96,48 +106,48 @@
                     <title id="pipeline-title">VITA's end-to-end user test pipeline</title>
                     <desc id="pipeline-desc">A user speaks in the WebGUI. STT returns a transcript for review. The Core API routes it through intent classification, schema-constrained LLM extraction, database grounding, grounded response generation, and TTS playback.</desc>
                     <defs>
-                        <marker id="pipeline-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#6b7280"/></marker>
+                        <marker id="pipeline-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#899e97"/></marker>
                     </defs>
-                    <text x="34" y="38" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">The test was the whole conversation, not a single endpoint</text>
-                    <rect x="30" y="75" width="145" height="66" rx="8" fill="#16201d" stroke="#34d399"/>
-                    <text x="102" y="103" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="14" font-weight="700">User</text>
-                    <text x="102" y="123" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="12">speaks / edits</text>
-                    <path d="M178 108 H218" stroke="#6b7280" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
-                    <rect x="225" y="75" width="145" height="66" rx="8" fill="#16201d" stroke="#34d399"/>
-                    <text x="297" y="103" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="14" font-weight="700">Streamlit GUI</text>
-                    <text x="297" y="123" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="12">review + controls</text>
-                    <path d="M373 108 H413" stroke="#6b7280" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
-                    <rect x="420" y="75" width="145" height="66" rx="8" fill="#16201d" stroke="#06b6d4"/>
-                    <text x="492" y="103" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="14" font-weight="700">STT :8000</text>
-                    <text x="492" y="123" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="12">audio → transcript</text>
-                    <path d="M568 108 H608" stroke="#6b7280" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
-                    <rect x="615" y="75" width="145" height="66" rx="8" fill="#16201d" stroke="#06b6d4"/>
-                    <text x="687" y="103" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="14" font-weight="700">Core API :9100</text>
-                    <text x="687" y="123" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="12">coordinates workflow</text>
-                    <path d="M763 108 H803" stroke="#6b7280" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
-                    <rect x="810" y="75" width="145" height="66" rx="8" fill="#16201d" stroke="#f59e0b"/>
-                    <text x="882" y="103" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="14" font-weight="700">TTS :8001</text>
-                    <text x="882" y="123" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="12">spoken audio back</text>
+                    <text x="34" y="38" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">The test was the whole conversation, not a single endpoint</text>
+                    <rect x="30" y="75" width="145" height="66" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="102" y="103" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="14" font-weight="700">User</text>
+                    <text x="102" y="123" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="12">speaks / edits</text>
+                    <path d="M178 108 H218" stroke="#899e97" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
+                    <rect x="225" y="75" width="145" height="66" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="297" y="103" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="14" font-weight="700">Streamlit GUI</text>
+                    <text x="297" y="123" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="12">review + controls</text>
+                    <path d="M373 108 H413" stroke="#899e97" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
+                    <rect x="420" y="75" width="145" height="66" rx="8" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="492" y="103" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="14" font-weight="700">STT :8000</text>
+                    <text x="492" y="123" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="12">audio → transcript</text>
+                    <path d="M568 108 H608" stroke="#899e97" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
+                    <rect x="615" y="75" width="145" height="66" rx="8" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="687" y="103" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="14" font-weight="700">Core API :9100</text>
+                    <text x="687" y="123" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="12">coordinates workflow</text>
+                    <path d="M763 108 H803" stroke="#899e97" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
+                    <rect x="810" y="75" width="145" height="66" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="882" y="103" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="14" font-weight="700">TTS :8001</text>
+                    <text x="882" y="123" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="12">spoken audio back</text>
                     <rect x="200" y="190" width="625" height="184" rx="12" fill="#0c1210" stroke="rgba(6,182,212,0.55)"/>
-                    <text x="224" y="220" fill="#67e8f9" font-family="sans-serif" font-size="13" font-weight="700">INSIDE THE CORE ORCHESTRATION</text>
-                    <rect x="225" y="246" width="128" height="76" rx="7" fill="#16201d" stroke="rgba(255,255,255,0.15)"/>
-                    <text x="289" y="275" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Classifier</text>
-                    <text x="289" y="296" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">intent :9000</text>
-                    <path d="M356 284 H386" stroke="#6b7280" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
-                    <rect x="393" y="246" width="128" height="76" rx="7" fill="#16201d" stroke="rgba(255,255,255,0.15)"/>
-                    <text x="457" y="275" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">LLM 1</text>
-                    <text x="457" y="296" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">schema extraction</text>
-                    <path d="M524 284 H554" stroke="#6b7280" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
-                    <rect x="561" y="246" width="128" height="76" rx="7" fill="#16201d" stroke="rgba(255,255,255,0.15)"/>
-                    <text x="625" y="275" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Knowledge DB</text>
-                    <text x="625" y="296" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">deterministic facts</text>
-                    <path d="M692 284 H722" stroke="#6b7280" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
-                    <rect x="729" y="246" width="74" height="76" rx="7" fill="#16201d" stroke="rgba(255,255,255,0.15)"/>
-                    <text x="766" y="275" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">LLM 2</text>
-                    <text x="766" y="296" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">grounded</text>
-                    <text x="225" y="350" fill="#9ca3af" font-family="sans-serif" font-size="12">Structured intent + entities → verified database facts → response text → UI JSON + synthesized speech</text>
+                    <text x="224" y="220" fill="#60a5fa" font-family="sans-serif" font-size="13" font-weight="700">INSIDE THE CORE ORCHESTRATION</text>
+                    <rect x="225" y="246" width="128" height="76" rx="7" fill="#17211e" stroke="rgba(255,255,255,0.15)"/>
+                    <text x="289" y="275" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="13" font-weight="700">Classifier</text>
+                    <text x="289" y="296" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="11">intent :9000</text>
+                    <path d="M356 284 H386" stroke="#899e97" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
+                    <rect x="393" y="246" width="128" height="76" rx="7" fill="#17211e" stroke="rgba(255,255,255,0.15)"/>
+                    <text x="457" y="275" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="13" font-weight="700">LLM 1</text>
+                    <text x="457" y="296" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="11">schema extraction</text>
+                    <path d="M524 284 H554" stroke="#899e97" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
+                    <rect x="561" y="246" width="128" height="76" rx="7" fill="#17211e" stroke="rgba(255,255,255,0.15)"/>
+                    <text x="625" y="275" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="13" font-weight="700">Knowledge DB</text>
+                    <text x="625" y="296" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="11">deterministic facts</text>
+                    <path d="M692 284 H722" stroke="#899e97" stroke-width="2" marker-end="url(#pipeline-arrow)"/>
+                    <rect x="729" y="246" width="74" height="76" rx="7" fill="#17211e" stroke="rgba(255,255,255,0.15)"/>
+                    <text x="766" y="275" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="13" font-weight="700">LLM 2</text>
+                    <text x="766" y="296" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">grounded</text>
+                    <text x="225" y="350" fill="#a6b7b1" font-family="sans-serif" font-size="12">Structured intent + entities → verified database facts → response text → UI JSON + synthesized speech</text>
                     <path d="M297 150 C297 174 297 174 297 184" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4 4"/>
-                    <path d="M882 150 C882 176 865 180 825 190" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4"/>
+                    <path d="M882 150 C882 176 865 180 825 190" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 4"/>
                 </svg>
                 <figcaption style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.65rem;">STT returns the transcript to the GUI for review; the GUI submits the confirmed text to Core API, then sends the generated speech text to TTS. The diagram summarizes those stages as one testable user journey.</figcaption>
             </figure>
@@ -149,7 +159,7 @@
             <h2 id="from-individual-api-calls-to-one-testable-workfl">From Individual API Calls to One Testable Workflow</h2>
             <p>In the early work, calling an endpoint directly was a practical way to check a container. But direct calls could not preserve the whole interaction: recording state, partial transcript polling, editable text, intent results, JSON, history, and spoken feedback all had to survive across the UI's reruns.</p>
             <p>The page controller became the place where a user action starts a workflow and the result updates the visible state. For example, the review page calls an orchestration service, checks a typed result, renders the returned intent and JSON, and then requests speech feedback:</p>
-            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>result = orc_service.orchestrate_intent(
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.9375rem; line-height: 1.55;"><code>result = orc_service.orchestrate_intent(
     text=actions.edited_text,
     threshold=conf_threshold,
 )
@@ -214,8 +224,16 @@ if result.success and result.payload:
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

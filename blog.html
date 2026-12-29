@@ -21,10 +21,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="how-it-works.html">How it works</a>
-        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="food.html">Food</a>
+        <a href="training.html">Training</a>
+        <a href="family.html">Family</a>
+        <a href="pro.html">Professionals</a>
+        <a href="science.html">Science</a>
         <a href="pricing.html">Prices</a>
-        <a href="blog.html" aria-current="page">Blog</a>
-        <a href="contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -42,8 +44,16 @@
       <nav aria-label="Mobile">
         <a href="index.html">Home</a>
         <a href="how-it-works.html">How it works</a>
-        <a href="pro.html">Coaches &amp; gyms</a>
+        <a href="features.html">Everything VITA does</a>
+        <a href="food.html">Food</a>
+        <a href="training.html">Training</a>
+        <a href="progress.html">Progress</a>
+        <a href="family.html">Family</a>
+        <a href="pro.html">Professionals</a>
+        <a href="science.html">Science</a>
+        <a href="safety.html">Safety &amp; your data</a>
         <a href="pricing.html">Prices</a>
+        <a href="questions.html">Questions</a>
         <a href="blog.html" aria-current="page">Blog</a>
         <a href="contact.html">Contact</a>
         <a href="privacy.html">Privacy</a>
@@ -67,7 +77,7 @@
       <div class="wrap blog-shell">
         <div class="stack">
           <div id="activeFilterBar" style="display:none;align-items:center;gap:12px;flex-wrap:wrap;">
-            <span id="activeFilterText" style="font-size:0.9rem;font-weight:600;color:var(--chalk-text);"></span>
+            <span id="activeFilterText" style="font-size:0.9375rem;font-weight:600;color:var(--chalk-text);"></span>
             <button type="button" id="clearFiltersBtn" class="btn btn-secondary btn-sm">Clear filters</button>
           </div>
 
@@ -79,23 +89,23 @@
           </div>
 
           <div id="pagination" class="pagination" aria-label="Blog pages"></div>
-          <p id="paginationInfo" style="text-align:center;font-size:0.88rem;color:var(--chalk-subtle);"></p>
+          <p id="paginationInfo" style="text-align:center;font-size:0.9375rem;color:var(--chalk-subtle);"></p>
         </div>
 
         <aside class="blog-sidebar" aria-label="Filter articles">
           <div class="sidebar-box">
-            <h2 style="font-size:1.12rem;">Search diary</h2>
+            <h2 style="font-size:1.25rem;">Search diary</h2>
             <label for="blogSearch" class="skip-link">Search articles</label>
             <input id="blogSearch" type="search" class="sidebar-input" placeholder="Search 48 weekly posts">
           </div>
 
           <div class="sidebar-box">
-            <h2 style="font-size:1.12rem;">Archive by month</h2>
+            <h2 style="font-size:1.25rem;">Archive by month</h2>
             <ul id="archiveList" class="filter-links"></ul>
           </div>
 
           <div class="sidebar-box">
-            <h2 style="font-size:1.12rem;">Topics</h2>
+            <h2 style="font-size:1.25rem;">Topics</h2>
             <ul id="categoriesList" class="filter-links"></ul>
           </div>
         </aside>
@@ -113,8 +123,16 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="index.html">Home</a>
           <a href="how-it-works.html">How it works</a>
-          <a href="pro.html">Coaches &amp; gyms</a>
+          <a href="features.html">Everything VITA does</a>
+          <a href="food.html">Food</a>
+          <a href="training.html">Training</a>
+          <a href="progress.html">Progress</a>
+          <a href="family.html">Family</a>
+          <a href="pro.html">Professionals</a>
+          <a href="science.html">Science</a>
+          <a href="safety.html">Safety &amp; your data</a>
           <a href="pricing.html">Prices</a>
+          <a href="questions.html">Questions</a>
           <a href="blog.html">Blog</a>
           <a href="contact.html">Contact</a>
           <a href="privacy.html">Privacy</a>
@@ -239,10 +257,10 @@
               <span class="post-date">${escapeHtml(p.date)}</span>
               <button type="button" class="post-category" data-cat="${escapeHtml(p.category)}">${escapeHtml(p.category)}</button>
             </div>
-            <h2 class="post-title" style="font-size:1.4rem;"><a href="${escapeHtml(p.link)}">${escapeHtml(p.title)}</a></h2>
+            <h2 class="post-title" style="font-size:1.25rem;"><a href="${escapeHtml(p.link)}">${escapeHtml(p.title)}</a></h2>
             <p>${escapeHtml(p.excerpt)}</p>
             <div class="post-footer">
-              <span class="mono" style="color:var(--chalk-subtle);font-size:0.84rem;">${escapeHtml(p.readTime)}</span>
+              <span class="mono" style="color:var(--chalk-subtle);font-size:0.8125rem;">${escapeHtml(p.readTime)}</span>
               <a href="${escapeHtml(p.link)}" style="font-weight:600;">Read article</a>
             </div>
           </article>`

@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -80,30 +90,30 @@
                 <svg viewBox="0 0 920 420" role="img" aria-labelledby="backend-title backend-desc" style="display: block; width: 100%; min-width: 760px; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="backend-title">VITA backend voice and feedback-to-release flows</title>
                     <desc id="backend-desc">The voice request moves from STT through classifier intent routing and orchestration to grounded knowledge and a language model, then TTS. A separate path records corrections, adjudicates them, versions the dataset, retrains and evaluates a candidate, then publishes it through compare-and-swap.</desc>
-                    <defs><marker id="backend-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="28" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Integration is two governed flows, not one monolith</text>
-                    <text x="30" y="76" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">REQUEST PATH · LIVE VOICE TURN</text>
-                    <rect x="30" y="92" width="145" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="102" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Audio → STT</text><text x="102" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">transcript DTO</text>
-                    <path d="M179 122 H205" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
-                    <rect x="212" y="92" width="145" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="284" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Classifier</text><text x="284" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">intent DTO</text>
-                    <path d="M361 122 H387" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
-                    <rect x="394" y="92" width="160" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="474" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Orchestrator</text><text x="474" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">typed execution state</text>
-                    <path d="M558 122 H584" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
-                    <rect x="591" y="92" width="145" height="60" rx="8" fill="#17201d" stroke="#34d399"/><text x="663" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Knowledge + LLM</text><text x="663" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">retrieved facts → response</text>
-                    <path d="M740 122 H766" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
-                    <rect x="773" y="92" width="117" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/><text x="831" y="118" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">TTS → audio</text><text x="831" y="138" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">phone speaker</text>
+                    <defs><marker id="backend-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="28" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Integration is two governed flows, not one monolith</text>
+                    <text x="30" y="76" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="700">REQUEST PATH · LIVE VOICE TURN</text>
+                    <rect x="30" y="92" width="145" height="60" rx="8" fill="#17211e" stroke="#60a5fa"/><text x="102" y="118" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Audio → STT</text><text x="102" y="138" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">transcript DTO</text>
+                    <path d="M179 122 H205" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="212" y="92" width="145" height="60" rx="8" fill="#17211e" stroke="#60a5fa"/><text x="284" y="118" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Classifier</text><text x="284" y="138" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">intent DTO</text>
+                    <path d="M361 122 H387" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="394" y="92" width="160" height="60" rx="8" fill="#17211e" stroke="#60a5fa"/><text x="474" y="118" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Orchestrator</text><text x="474" y="138" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">typed execution state</text>
+                    <path d="M558 122 H584" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="591" y="92" width="145" height="60" rx="8" fill="#17211e" stroke="#34d399"/><text x="663" y="118" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Knowledge + LLM</text><text x="663" y="138" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">retrieved facts → response</text>
+                    <path d="M740 122 H766" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="773" y="92" width="117" height="60" rx="8" fill="#17211e" stroke="#60a5fa"/><text x="831" y="118" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">TTS → audio</text><text x="831" y="138" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">phone speaker</text>
 
-                    <text x="30" y="207" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">LEARNING PATH · CORRECTION TO CONTROLLED PUBLICATION</text>
-                    <rect x="30" y="224" width="145" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="102" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Correction</text><text x="102" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">pending review</text>
-                    <path d="M179 254 H205" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
-                    <rect x="212" y="224" width="145" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="284" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Adjudication</text><text x="284" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">consensus + screening</text>
-                    <path d="M361 254 H387" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
-                    <rect x="394" y="224" width="145" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="466" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Dataset release</text><text x="466" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">version + manifest</text>
-                    <path d="M543 254 H569" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
-                    <rect x="576" y="224" width="145" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/><text x="648" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">MLOps worker</text><text x="648" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">train + evaluate</text>
-                    <path d="M725 254 H751" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
-                    <rect x="758" y="224" width="132" height="60" rx="8" fill="#17201d" stroke="#34d399"/><text x="824" y="250" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">CAS publish</text><text x="824" y="270" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">atomic bundle swap</text>
-                    <rect x="110" y="325" width="700" height="54" rx="8" fill="#101715" stroke="rgba(255,255,255,0.16)"/><text x="460" y="348" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Phase 8 evidence: 6/6 fast-contract tests · 18/18 Docker E2E tests</text><text x="460" y="367" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">A test result belongs to its exact suite and execution environment.</text>
+                    <text x="30" y="207" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="700">LEARNING PATH · CORRECTION TO CONTROLLED PUBLICATION</text>
+                    <rect x="30" y="224" width="145" height="60" rx="8" fill="#17211e" stroke="#fbbf24"/><text x="102" y="250" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Correction</text><text x="102" y="270" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">pending review</text>
+                    <path d="M179 254 H205" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="212" y="224" width="145" height="60" rx="8" fill="#17211e" stroke="#fbbf24"/><text x="284" y="250" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Adjudication</text><text x="284" y="270" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">consensus + screening</text>
+                    <path d="M361 254 H387" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="394" y="224" width="145" height="60" rx="8" fill="#17211e" stroke="#fbbf24"/><text x="466" y="250" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Dataset release</text><text x="466" y="270" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">version + manifest</text>
+                    <path d="M543 254 H569" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="576" y="224" width="145" height="60" rx="8" fill="#17211e" stroke="#fbbf24"/><text x="648" y="250" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">MLOps worker</text><text x="648" y="270" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">train + evaluate</text>
+                    <path d="M725 254 H751" stroke="#a6b7b1" stroke-width="1.5" marker-end="url(#backend-arrow)"/>
+                    <rect x="758" y="224" width="132" height="60" rx="8" fill="#17211e" stroke="#34d399"/><text x="824" y="250" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">CAS publish</text><text x="824" y="270" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">atomic bundle swap</text>
+                    <rect x="110" y="325" width="700" height="54" rx="8" fill="#121917" stroke="rgba(255,255,255,0.16)"/><text x="460" y="348" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Phase 8 evidence: 6/6 fast-contract tests · 18/18 Docker E2E tests</text><text x="460" y="367" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">A test result belongs to its exact suite and execution environment.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The request path serves a turn; the learning path changes future model behavior only after review, evaluation, and guarded publication.</p>
             </figure>
@@ -112,7 +122,7 @@
             <p>The August 10 Phase 8 report records <strong>6/6 fast contract integration tests</strong> and <strong>18/18 full-stack Docker E2E tests</strong>, plus clean Ruff and Mypy results. The scenarios cover a full voice turn, correction logging, contamination screening, asynchronous retraining, five-file bundle validation, compare-and-swap publication under a five-worker race, live serving during model swap, rollback, memory soak, and provenance checks.</p>
             <p>That is stronger evidence than “all modules import”: it checks both the success path and important failure boundaries. For example, a complete candidate bundle is accepted while a bundle missing <code>model.onnx</code> is rejected; a publication race produces one successful generation increment and four stale-generation conflicts; and live requests continue while the active runtime bundle changes.</p>
 
-            <pre style="overflow-x:auto;padding:1rem 1.2rem;background:#080b0a;border:1px solid var(--border);border-radius:8px;color:#d1fae5;font-size:.88rem;line-height:1.55;"><code style="padding:0;background:none;color:inherit;"># Candidate validation happens before registry publication.
+            <pre style="overflow-x:auto;padding:1rem 1.2rem;background:#080b0a;border:1px solid var(--border);border-radius:8px;color:#f3f7f5;font-size:.88rem;line-height:1.55;"><code style="padding:0;background:none;color:inherit;"># Candidate validation happens before registry publication.
 candidate = await asyncio.to_thread(_build_bundle, name, bundle_root)
 await asyncio.to_thread(_registry.publish, candidate)</code></pre>
             <p>The implementation loads a candidate away from the request path, validates its release bundle, and then publishes it through the registry. This keeps model loading and request serving on distinct responsibilities.</p>
@@ -158,8 +168,16 @@ await asyncio.to_thread(_registry.publish, candidate)</code></pre>
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

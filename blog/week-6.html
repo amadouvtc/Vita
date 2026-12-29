@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -111,67 +121,67 @@
                         <!-- SVG DIAGRAM 1: Database Directory Architecture -->
                         <div class="diagram-container">
                             <svg viewBox="0 0 920 330" width="100%" height="auto" style="border-radius: var(--radius-sm); font-family: var(--font-body);">
-                                <rect width="920" height="330" fill="#080e0c" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                                <rect width="920" height="330" fill="#0b100e" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
                                 
-                                <text x="30" y="34" fill="#10b981" font-size="15" font-weight="700" letter-spacing="1">VITADEVICE NUTRITIONAL DATA ARCHITECTURE</text>
-                                <text x="30" y="52" fill="#6b7280" font-size="11">Clean Separation Between Offline Compilation, Artifact Storage, and Runtime Knowledge Queries</text>
+                                <text x="30" y="34" fill="#34d399" font-size="15" font-weight="700" letter-spacing="1">VITADEVICE NUTRITIONAL DATA ARCHITECTURE</text>
+                                <text x="30" y="52" fill="#899e97" font-size="11">Clean Separation Between Offline Compilation, Artifact Storage, and Runtime Knowledge Queries</text>
 
                                 <!-- Tier 1: database_builders -->
                                 <g transform="translate(30, 80)">
-                                    <rect width="265" height="220" rx="10" fill="#141f1b" stroke="#10b981" stroke-width="1.2"/>
+                                    <rect width="265" height="220" rx="10" fill="#17211e" stroke="#34d399" stroke-width="1.2"/>
                                     <text x="20" y="28" fill="#34d399" font-size="13" font-weight="bold">1. database_builders/</text>
-                                    <text x="20" y="46" fill="#9ca3af" font-size="10">Offline ETL Importers & Compilers</text>
+                                    <text x="20" y="46" fill="#a6b7b1" font-size="10">Offline ETL Importers & Compilers</text>
 
-                                    <rect x="15" y="60" width="235" height="95" rx="6" fill="#0c1310"/>
-                                    <text x="25" y="80" fill="#d1d5db" font-size="10">📂 ciqual_builder/</text>
-                                    <text x="35" y="98" fill="#9ca3af" font-size="9">• importer.py (Raw XML Parser)</text>
-                                    <text x="35" y="114" fill="#9ca3af" font-size="9">• schema.sql (FTS5 Schema)</text>
-                                    <text x="25" y="132" fill="#d1d5db" font-size="10">📂 validators/</text>
-                                    <text x="35" y="148" fill="#9ca3af" font-size="9">• Sanity checks & null repairs</text>
+                                    <rect x="15" y="60" width="235" height="95" rx="6" fill="#0b100e"/>
+                                    <text x="25" y="80" fill="#f3f7f5" font-size="10">📂 ciqual_builder/</text>
+                                    <text x="35" y="98" fill="#a6b7b1" font-size="9">• importer.py (Raw XML Parser)</text>
+                                    <text x="35" y="114" fill="#a6b7b1" font-size="9">• schema.sql (FTS5 Schema)</text>
+                                    <text x="25" y="132" fill="#f3f7f5" font-size="10">📂 validators/</text>
+                                    <text x="35" y="148" fill="#a6b7b1" font-size="9">• Sanity checks & null repairs</text>
 
                                     <rect x="15" y="165" width="235" height="40" rx="4" fill="rgba(16, 185, 129, 0.1)"/>
                                     <text x="132" y="182" fill="#34d399" font-size="9" font-weight="bold" text-anchor="middle">ROLE: Ingestion & Verification</text>
-                                    <text x="132" y="196" fill="#9ca3af" font-size="8" text-anchor="middle">Runs offline on developer machine</text>
+                                    <text x="132" y="196" fill="#a6b7b1" font-size="8" text-anchor="middle">Runs offline on developer machine</text>
                                 </g>
 
-                                <path d="M 305 190 L 325 190" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 305 190 L 325 190" fill="none" stroke="#34d399" stroke-width="2"/>
 
                                 <!-- Tier 2: database artifact -->
                                 <g transform="translate(330, 80)">
-                                    <rect width="265" height="220" rx="10" fill="#141f1b" stroke="#06b6d4" stroke-width="1.2"/>
-                                    <text x="20" y="28" fill="#67e8f9" font-size="13" font-weight="bold">2. database/</text>
-                                    <text x="20" y="46" fill="#9ca3af" font-size="10">Compiled On-Device SQLite Artifacts</text>
+                                    <rect width="265" height="220" rx="10" fill="#17211e" stroke="#60a5fa" stroke-width="1.2"/>
+                                    <text x="20" y="28" fill="#60a5fa" font-size="13" font-weight="bold">2. database/</text>
+                                    <text x="20" y="46" fill="#a6b7b1" font-size="10">Compiled On-Device SQLite Artifacts</text>
 
-                                    <rect x="15" y="60" width="235" height="95" rx="6" fill="#0c1310"/>
-                                    <text x="25" y="80" fill="#67e8f9" font-size="10">💾 ciqual.db (18.5 MB)</text>
-                                    <text x="35" y="98" fill="#9ca3af" font-size="9">• foods (3,185 records)</text>
-                                    <text x="35" y="114" fill="#9ca3af" font-size="9">• composition (216,580 rows)</text>
-                                    <text x="35" y="130" fill="#9ca3af" font-size="9">• foods_fts (unicode61 virtual)</text>
-                                    <text x="25" y="148" fill="#d1d5db" font-size="9">📄 ciqual_manifest.json (SHA-256)</text>
+                                    <rect x="15" y="60" width="235" height="95" rx="6" fill="#0b100e"/>
+                                    <text x="25" y="80" fill="#60a5fa" font-size="10">💾 ciqual.db (18.5 MB)</text>
+                                    <text x="35" y="98" fill="#a6b7b1" font-size="9">• foods (3,185 records)</text>
+                                    <text x="35" y="114" fill="#a6b7b1" font-size="9">• composition (216,580 rows)</text>
+                                    <text x="35" y="130" fill="#a6b7b1" font-size="9">• foods_fts (unicode61 virtual)</text>
+                                    <text x="25" y="148" fill="#f3f7f5" font-size="9">📄 ciqual_manifest.json (SHA-256)</text>
 
                                     <rect x="15" y="165" width="235" height="40" rx="4" fill="rgba(6, 182, 212, 0.1)"/>
-                                    <text x="132" y="182" fill="#67e8f9" font-size="9" font-weight="bold" text-anchor="middle">ROLE: Embedded Truth Store</text>
-                                    <text x="132" y="196" fill="#9ca3af" font-size="8" text-anchor="middle">Shipped in read-only device flash</text>
+                                    <text x="132" y="182" fill="#60a5fa" font-size="9" font-weight="bold" text-anchor="middle">ROLE: Embedded Truth Store</text>
+                                    <text x="132" y="196" fill="#a6b7b1" font-size="8" text-anchor="middle">Shipped in read-only device flash</text>
                                 </g>
 
-                                <path d="M 605 190 L 625 190" fill="none" stroke="#06b6d4" stroke-width="2"/>
+                                <path d="M 605 190 L 625 190" fill="none" stroke="#60a5fa" stroke-width="2"/>
 
                                 <!-- Tier 3: core/knowledge -->
                                 <g transform="translate(630, 80)">
-                                    <rect width="260" height="220" rx="10" fill="#141f1b" stroke="#f59e0b" stroke-width="1.2"/>
-                                    <text x="20" y="28" fill="#fcd34d" font-size="13" font-weight="bold">3. core/knowledge/</text>
-                                    <text x="20" y="46" fill="#9ca3af" font-size="10">Auditable Python Query Repositories</text>
+                                    <rect width="260" height="220" rx="10" fill="#17211e" stroke="#fbbf24" stroke-width="1.2"/>
+                                    <text x="20" y="28" fill="#fbbf24" font-size="13" font-weight="bold">3. core/knowledge/</text>
+                                    <text x="20" y="46" fill="#a6b7b1" font-size="10">Auditable Python Query Repositories</text>
 
-                                    <rect x="15" y="60" width="230" height="95" rx="6" fill="#0c1310"/>
-                                    <text x="25" y="80" fill="#fcd34d" font-size="10">📂 repositories/</text>
-                                    <text x="35" y="98" fill="#9ca3af" font-size="9">• ciqual.py (Safe prepared SQL)</text>
-                                    <text x="35" y="114" fill="#9ca3af" font-size="9">• base.py (Thread-safe pool)</text>
-                                    <text x="25" y="132" fill="#d1d5db" font-size="10">📄 service.py</text>
-                                    <text x="35" y="148" fill="#9ca3af" font-size="9">• KnowledgeFacade (Typed API)</text>
+                                    <rect x="15" y="60" width="230" height="95" rx="6" fill="#0b100e"/>
+                                    <text x="25" y="80" fill="#fbbf24" font-size="10">📂 repositories/</text>
+                                    <text x="35" y="98" fill="#a6b7b1" font-size="9">• ciqual.py (Safe prepared SQL)</text>
+                                    <text x="35" y="114" fill="#a6b7b1" font-size="9">• base.py (Thread-safe pool)</text>
+                                    <text x="25" y="132" fill="#f3f7f5" font-size="10">📄 service.py</text>
+                                    <text x="35" y="148" fill="#a6b7b1" font-size="9">• KnowledgeFacade (Typed API)</text>
 
                                     <rect x="15" y="165" width="230" height="40" rx="4" fill="rgba(245, 158, 11, 0.1)"/>
-                                    <text x="130" y="182" fill="#fcd34d" font-size="9" font-weight="bold" text-anchor="middle">ROLE: Defensive Query Gate</text>
-                                    <text x="130" y="196" fill="#9ca3af" font-size="8" text-anchor="middle">Executes parameterized SQL only</text>
+                                    <text x="130" y="182" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">ROLE: Defensive Query Gate</text>
+                                    <text x="130" y="196" fill="#a6b7b1" font-size="8" text-anchor="middle">Executes parameterized SQL only</text>
                                 </g>
                             </svg>
                             <p class="diagram-caption">Figure 1: The tripartite database architecture in VITADEVICE isolating offline compilation, compiled artifacts, and runtime query execution.</p>
@@ -226,18 +236,18 @@ CREATE TABLE composition (
                         <!-- SVG DIAGRAM 2: Safe API vs LLM SQL -->
                         <div class="diagram-container">
                             <svg viewBox="0 0 900 290" width="100%" height="auto" style="border-radius: var(--radius-sm); font-family: var(--font-body);">
-                                <rect width="900" height="290" fill="#080e0c" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                                <rect width="900" height="290" fill="#0b100e" rx="12" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
                                 
-                                <text x="25" y="32" fill="#10b981" font-size="14" font-weight="700">DATABASE QUERY CONTROL: DANGEROUS VS DEFENSIVE ARCHITECTURE</text>
-                                <text x="25" y="48" fill="#6b7280" font-size="11">Why VITA strictly isolates the Language Model behind an Auditable Parameterized API</text>
+                                <text x="25" y="32" fill="#34d399" font-size="14" font-weight="700">DATABASE QUERY CONTROL: DANGEROUS VS DEFENSIVE ARCHITECTURE</text>
+                                <text x="25" y="48" fill="#899e97" font-size="11">Why VITA strictly isolates the Language Model behind an Auditable Parameterized API</text>
 
                                 <!-- Bad Pattern -->
                                 <g transform="translate(25, 75)">
-                                    <rect width="400" height="190" rx="8" fill="#1a1414" stroke="#ef4444" stroke-width="1.2"/>
+                                    <rect width="400" height="190" rx="8" fill="#1a1414" stroke="#f87171" stroke-width="1.2"/>
                                     <text x="20" y="28" fill="#f87171" font-size="12" font-weight="bold">❌ DANGEROUS PATTERN: LLM Writes Raw SQL</text>
                                     
                                     <rect x="15" y="45" width="370" height="40" rx="4" fill="#0d0909"/>
-                                    <text x="25" y="65" fill="#d1d5db" font-size="10">User Speech: "How much protein is in 200g of salmon?"</text>
+                                    <text x="25" y="65" fill="#f3f7f5" font-size="10">User Speech: "How much protein is in 200g of salmon?"</text>
                                     <text x="25" y="78" fill="#f87171" font-size="9">LLM Generates: "SELECT protein_val FROM food_table WHERE..."</text>
 
                                     <rect x="15" y="95" width="370" height="80" rx="4" fill="rgba(239,68,68,0.08)"/>
@@ -249,12 +259,12 @@ CREATE TABLE composition (
 
                                 <!-- Good Pattern -->
                                 <g transform="translate(475, 75)">
-                                    <rect width="400" height="190" rx="8" fill="#14241d" stroke="#10b981" stroke-width="1.5"/>
+                                    <rect width="400" height="190" rx="8" fill="#14241d" stroke="#34d399" stroke-width="1.5"/>
                                     <text x="20" y="28" fill="#34d399" font-size="12" font-weight="bold">✅ VITA ARCHITECTURE: Strict Auditable API Gateway</text>
 
                                     <rect x="15" y="45" width="370" height="40" rx="4" fill="#0d1612"/>
                                     <text x="25" y="65" fill="#34d399" font-size="10">LLM Extracts Slots ONLY: {"food": "salmon", "grams": 200}</text>
-                                    <text x="25" y="78" fill="#67e8f9" font-size="9">Orchestrator calls: KnowledgeAPI.get_food_profile(20005, 200)</text>
+                                    <text x="25" y="78" fill="#60a5fa" font-size="9">Orchestrator calls: KnowledgeAPI.get_food_profile(20005, 200)</text>
 
                                     <rect x="15" y="95" width="370" height="80" rx="4" fill="rgba(16,185,129,0.08)"/>
                                     <text x="25" y="112" fill="#34d399" font-size="10" font-weight="bold">• 100% Prepared Parameterized Statements (Zero Injection)</text>
@@ -333,10 +343,10 @@ class CiqualRepository(BaseReadOnlyRepository):
                         <h2 id="week-6-wrap-up-looking-ahead-to-week-7">Week 6 Wrap-Up & Looking Ahead to Week 7</h2>
                         <p>Week 6 marked the transition of VITA from a clever tech demo into a scientifically defensive nutrition platform:</p>
                         <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
-                            <li><strong style="color:#fff;">Anchored our intelligence in ANSES CIQUAL</strong>, providing over 3,100 laboratory-verified food records tailored to the European market.</li>
-                            <li><strong style="color:#fff;">Engineered our SQLite FTS5 importer</strong>, achieving sub-millisecond keyword lookup times on our local hardware.</li>
-                            <li><strong style="color:#fff;">Enforced strict architectural separation</strong>: the LLM extracts semantic slots, while an auditable, parameterized Database API executes queries.</li>
-                            <li><strong style="color:#fff;">Completely eliminated nutritional hallucinations</strong>: every single calorie and macronutrient is backed by a verifiable government paper trail.</li>
+                            <li><strong style="color:inherit;">Anchored our intelligence in ANSES CIQUAL</strong>, providing over 3,100 laboratory-verified food records tailored to the European market.</li>
+                            <li><strong style="color:inherit;">Engineered our SQLite FTS5 importer</strong>, achieving sub-millisecond keyword lookup times on our local hardware.</li>
+                            <li><strong style="color:inherit;">Enforced strict architectural separation</strong>: the LLM extracts semantic slots, while an auditable, parameterized Database API executes queries.</li>
+                            <li><strong style="color:inherit;">Completely eliminated nutritional hallucinations</strong>: every single calorie and macronutrient is backed by a verifiable government paper trail.</li>
                         </ul>
 
                         <p>Yet whole food intelligence does not stop at calories and macronutrients. Food has an ecological footprint, complex culinary preparations, and critical allergen dangers that can trigger anaphylaxis. Next week in <strong>Week 7</strong>, we expand our data universe beyond CIQUAL—integrating France's <strong>Agribalyse</strong> environmental lifecycle database, establishing our statutory 14-allergen safety registry, and compiling dedicated databases for hypersensitivities!</p>
@@ -382,8 +392,16 @@ class CiqualRepository(BaseReadOnlyRepository):
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

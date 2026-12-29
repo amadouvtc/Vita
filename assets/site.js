@@ -153,17 +153,17 @@
       nut: {
         status: "SWAPPED · Pine nuts replaced",
         excluded: false,
-        text: "Tree-nut allergy active: VITA swaps pine nuts for roasted pumpkin seeds and recalculates fat, zinc, and magnesium from CIQUAL before sizing portions."
+        text: "Tree-nut allergy active: VITA swaps pine nuts for roasted pumpkin seeds and works out the nutrition again before sizing portions."
       },
       halal: {
         status: "CHECKED · Non-halal ingredients filtered",
         excluded: false,
-        text: "Halal rule active: pork, gelatine, and wine sauces are blocked at ingredient level; chicken and pasta dishes stay eligible with verified halal cuts."
+        text: "Halal rule active: pork, gelatine, and wine sauces are blocked at ingredient level; chicken and pasta dishes stay. You buy the halal meat yourself."
       },
       coeliac: {
         status: "SWAPPED · Gluten-free pasta used",
         excluded: false,
-        text: "Coeliac rule active: wheat pasta is replaced with certified gluten-free brown-rice pasta. If a dish cannot be swapped cleanly, it is dropped."
+        text: "Coeliac rule active: wheat pasta is replaced with gluten-free pasta. You still check the packet. If a dish cannot be swapped cleanly, it is dropped."
       },
       airfryer: {
         status: "ADAPTED · Oven step routed to air fryer",
@@ -203,7 +203,11 @@
       "0043": { name: "Barbell back squat", equip: "Barbell", muscle: "Quads & glutes" },
       "0025": { name: "Bench press", equip: "Barbell", muscle: "Pectorals & triceps" },
       "0032": { name: "Deadlift", equip: "Barbell", muscle: "Glutes & posterior chain" },
-      "2330": { name: "Lat pulldown", equip: "Cable machine", muscle: "Latissimus dorsi" }
+      "2330": { name: "Lat pulldown", equip: "Cable machine", muscle: "Latissimus dorsi" },
+      "0085": { name: "Romanian deadlift", equip: "Barbell", muscle: "Hamstrings & glutes" },
+      "0294": { name: "Biceps curl", equip: "Dumbbells", muscle: "Biceps" },
+      "0334": { name: "Lateral raise", equip: "Dumbbells", muscle: "Side shoulders" },
+      "0251": { name: "Chest dip", equip: "Body weight", muscle: "Chest & triceps" }
     };
 
     const tabs = studio.querySelectorAll(".ex-tab");
@@ -268,39 +272,39 @@
   if (roleInspector) {
     const roles = {
       coach: {
-        title: "Coach view",
-        desc: "See workouts logged, the active training plan, weight trend, body measurements, daily meals, and nutrition targets — without chasing screenshots.",
+        title: "Coach",
+        desc: "Sees how the client trains and changes the training plan.",
         perms: [
-          ["Workouts & lifts logged", true],
-          ["Active training plan", true],
-          ["Weight & 14 measurements", true],
-          ["Meals & calorie targets", true],
-          ["Supplements & micros", false],
-          ["Edit client plan (coming later)", false]
+          ["Training plan", "change"],
+          ["How recovery is counted", "change"],
+          ["Workouts", "see"],
+          ["Weight & measurements", "see"],
+          ["Meals & food targets", "see"],
+          ["Medicines, pregnancy, photos", "never"]
         ]
       },
       nutritionist: {
-        title: "Nutritionist view",
-        desc: "Inspect meals eaten, macro targets, 17 vitamins and minerals, supplements, allergies, dislikes, and the training and body context behind them.",
+        title: "Nutritionist",
+        desc: "Sets the food targets and vitamins, takes foods off the list, changes meals and gives own recipes.",
         perms: [
-          ["Meals & macro targets", true],
-          ["17 vitamins & minerals", true],
-          ["Supplements & food rules", true],
-          ["Allergies & taste dislikes", true],
-          ["Training & body data", true],
-          ["Edit client plan (coming later)", false]
+          ["Calories, protein and fat", "change"],
+          ["Vitamin & mineral amounts", "change"],
+          ["Foods to avoid", "change"],
+          ["Meals & own recipes", "change"],
+          ["Training, weight & supplements", "see"],
+          ["Medicines, pregnancy, photos", "never"]
         ]
       },
       cook: {
-        title: "Cook view",
-        desc: "Everything needed to shop and cook accurately for a client — meals, portions, allergies, tastes, and kitchen tools — and nothing about their body weight.",
+        title: "Cook",
+        desc: "Sees what to cook and what must not be in it, picks other dishes and gives own recipes.",
         perms: [
-          ["Planned meals & portions", true],
-          ["Allergies & dietary rules", true],
-          ["Taste preferences & dislikes", true],
-          ["Kitchen appliances & pantry", true],
-          ["Body weight & body fat", false],
-          ["Workout logs", false]
+          ["Meals", "change"],
+          ["Own recipes for the client", "change"],
+          ["Allergies, diet & tastes", "see"],
+          ["Kitchen appliances", "see"],
+          ["Weight, workouts, supplements", "never"],
+          ["Medicines, pregnancy, photos", "never"]
         ]
       }
     };
@@ -319,8 +323,8 @@
       if (gridEl) {
         gridEl.innerHTML = r.perms
           .map(
-            ([label, allowed]) =>
-              `<div class="perm-item ${allowed ? "is-allowed" : "is-hidden"}"><span>${label}</span><span class="perm-state">${allowed ? "Shared" : "Hidden"}</span></div>`
+            ([label, can]) =>
+              `<div class="perm-item ${can === "never" ? "is-hidden" : "is-allowed"}"><span>${label}</span><span class="perm-state">${{ change: "Can change", see: "Can see", never: "Never" }[can]}</span></div>`
           )
           .join("");
       }

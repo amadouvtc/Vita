@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -82,40 +92,40 @@
                 <svg viewBox="0 0 840 390" role="img" aria-labelledby="root-title root-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="root-title">Week 19 WebGUI composition-root lifecycle</title>
                     <desc id="root-desc">The app configures Streamlit, constructs API clients and injects them into services, initializes session state, checks health and model guards, creates tabs, then dispatches rendering to page controllers.</desc>
-                    <defs><marker id="root-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">The entry point becomes a short, predictable startup sequence</text>
-                    <rect x="30" y="77" width="178" height="70" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="119" y="105" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13" font-weight="700">1 · load_config()</text>
-                    <text x="119" y="127" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11">page layout + CSS</text>
-                    <path d="M211 112 H242" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#root-arrow)"/>
-                    <rect x="250" y="77" width="178" height="70" rx="8" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="339" y="105" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">2 · Construct</text>
-                    <text x="339" y="127" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11">clients + injected services</text>
-                    <path d="M431 112 H462" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#root-arrow)"/>
-                    <rect x="470" y="77" width="160" height="70" rx="8" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="550" y="105" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="13" font-weight="700">3 · init_state()</text>
-                    <text x="550" y="127" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11">session defaults</text>
-                    <path d="M633 112 H664" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#root-arrow)"/>
-                    <rect x="672" y="77" width="138" height="70" rx="8" fill="#17201d" stroke="#fbbf24"/>
-                    <text x="741" y="105" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="12" font-weight="700">4 · create_tabs()</text>
-                    <text x="741" y="127" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="10">health + guards</text>
-                    <path d="M741 151 V196" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#root-arrow)"/>
-                    <rect x="250" y="204" width="560" height="72" rx="8" fill="#111816" stroke="#06b6d4"/>
-                    <text x="530" y="232" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="13" font-weight="700">render_pages()</text>
-                    <text x="530" y="255" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11">dispatch tabs → assistant · review · explorer · training · models · debug</text>
-                    <rect x="30" y="204" width="190" height="72" rx="8" fill="#101715" stroke="rgba(255,255,255,0.18)"/>
-                    <text x="125" y="231" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="12" font-weight="700">Connection guard</text>
-                    <text x="125" y="253" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">retry if services are starting</text>
-                    <path d="M220 240 H242" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="4 4"/>
-                    <rect x="30" y="309" width="780" height="48" rx="8" fill="#101715" stroke="rgba(255,255,255,0.14)"/>
-                    <text x="420" y="339" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11">Feature workflows stay in services and page controllers; no runtime API-client calls are made directly from app.py.</text>
+                    <defs><marker id="root-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">The entry point becomes a short, predictable startup sequence</text>
+                    <rect x="30" y="77" width="178" height="70" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="119" y="105" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="13" font-weight="700">1 · load_config()</text>
+                    <text x="119" y="127" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">page layout + CSS</text>
+                    <path d="M211 112 H242" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#root-arrow)"/>
+                    <rect x="250" y="77" width="178" height="70" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="339" y="105" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="700">2 · Construct</text>
+                    <text x="339" y="127" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">clients + injected services</text>
+                    <path d="M431 112 H462" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#root-arrow)"/>
+                    <rect x="470" y="77" width="160" height="70" rx="8" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="550" y="105" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="13" font-weight="700">3 · init_state()</text>
+                    <text x="550" y="127" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">session defaults</text>
+                    <path d="M633 112 H664" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#root-arrow)"/>
+                    <rect x="672" y="77" width="138" height="70" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="741" y="105" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="700">4 · create_tabs()</text>
+                    <text x="741" y="127" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="10">health + guards</text>
+                    <path d="M741 151 V196" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#root-arrow)"/>
+                    <rect x="250" y="204" width="560" height="72" rx="8" fill="#121917" stroke="#60a5fa"/>
+                    <text x="530" y="232" text-anchor="middle" fill="#60a5fa" font-family="sans-serif" font-size="13" font-weight="700">render_pages()</text>
+                    <text x="530" y="255" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">dispatch tabs → assistant · review · explorer · training · models · debug</text>
+                    <rect x="30" y="204" width="190" height="72" rx="8" fill="#121917" stroke="rgba(255,255,255,0.18)"/>
+                    <text x="125" y="231" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Connection guard</text>
+                    <text x="125" y="253" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">retry if services are starting</text>
+                    <path d="M220 240 H242" stroke="#a6b7b1" stroke-width="1.3" stroke-dasharray="4 4"/>
+                    <rect x="30" y="309" width="780" height="48" rx="8" fill="#121917" stroke="rgba(255,255,255,0.14)"/>
+                    <text x="420" y="339" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">Feature workflows stay in services and page controllers; no runtime API-client calls are made directly from app.py.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The composition root constructs the graph; it does not implement the workflows inside it.</p>
             </figure>
 
             <h2 id="wire-once-inject-by-capability">Wire Once, Inject by Capability</h2>
             <p>At startup, the app created the HTTP clients, built the services that depended on them, and passed those services to the page controllers. A recording page received a <code>RecordingService</code>; the review page received orchestration and review services; the model page received configuration capabilities. Pages did not instantiate their own clients, and they did not need to know service URLs.</p>
-            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code># Build transport clients once
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.9375rem; line-height: 1.55;"><code># Build transport clients once
 stt_client = STTClient(STT_URL)
 classifier_client = ClassifierClient(CLASSIFIER_URL)
 tts_client = TTSClient(TTS_URL)
@@ -154,22 +164,22 @@ render_pages(tabs, rec_service, orc_service, ...)</code></pre>
                 <svg viewBox="0 0 900 260" role="img" aria-labelledby="acceptance-title acceptance-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="acceptance-title">Five groups in the 25-step WebGUI acceptance journey</title>
                     <desc id="acceptance-desc">The acceptance run covered startup, recording and transcript review, classification and TTS, correction/training/model management, and diagnostics with backend outage recovery. The report records 25 steps across these groups as passing.</desc>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">25 acceptance steps, grouped by the user's journey</text>
-                    <line x1="72" y1="112" x2="828" y2="112" stroke="#6b7280" stroke-width="2"/>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">25 acceptance steps, grouped by the user's journey</text>
+                    <line x1="72" y1="112" x2="828" y2="112" stroke="#899e97" stroke-width="2"/>
                     <g font-family="sans-serif" text-anchor="middle">
-                        <circle cx="110" cy="112" r="18" fill="#10b981"/><text x="110" y="117" fill="#06110d" font-size="13" font-weight="700">1</text>
-                        <text x="110" y="153" fill="#f3f4f6" font-size="11" font-weight="700">Startup</text><text x="110" y="172" fill="#9ca3af" font-size="10">config · health</text>
-                        <circle cx="280" cy="112" r="18" fill="#06b6d4"/><text x="280" y="117" fill="#06110d" font-size="13" font-weight="700">2–7</text>
-                        <text x="280" y="153" fill="#f3f4f6" font-size="11" font-weight="700">Record + review</text><text x="280" y="172" fill="#9ca3af" font-size="10">audio · transcript</text>
-                        <circle cx="450" cy="112" r="18" fill="#3b82f6"/><text x="450" y="117" fill="#06110d" font-size="13" font-weight="700">8–12</text>
-                        <text x="450" y="153" fill="#f3f4f6" font-size="11" font-weight="700">Classify + answer</text><text x="450" y="172" fill="#9ca3af" font-size="10">intents · JSON · TTS</text>
-                        <circle cx="620" cy="112" r="18" fill="#f59e0b"/><text x="620" y="117" fill="#06110d" font-size="13" font-weight="700">13–20</text>
-                        <text x="620" y="153" fill="#f3f4f6" font-size="11" font-weight="700">Improve + configure</text><text x="620" y="172" fill="#9ca3af" font-size="10">correction · training · models</text>
-                        <circle cx="790" cy="112" r="18" fill="#34d399"/><text x="790" y="117" fill="#06110d" font-size="13" font-weight="700">21–25</text>
-                        <text x="790" y="153" fill="#f3f4f6" font-size="11" font-weight="700">Inspect + recover</text><text x="790" y="172" fill="#9ca3af" font-size="10">debug · history · outage</text>
+                        <circle cx="110" cy="112" r="18" fill="#34d399"/><text x="110" y="117" fill="#06140e" font-size="13" font-weight="700">1</text>
+                        <text x="110" y="153" fill="#f3f7f5" font-size="11" font-weight="700">Startup</text><text x="110" y="172" fill="#a6b7b1" font-size="10">config · health</text>
+                        <circle cx="280" cy="112" r="18" fill="#60a5fa"/><text x="280" y="117" fill="#06140e" font-size="13" font-weight="700">2–7</text>
+                        <text x="280" y="153" fill="#f3f7f5" font-size="11" font-weight="700">Record + review</text><text x="280" y="172" fill="#a6b7b1" font-size="10">audio · transcript</text>
+                        <circle cx="450" cy="112" r="18" fill="#60a5fa"/><text x="450" y="117" fill="#06140e" font-size="13" font-weight="700">8–12</text>
+                        <text x="450" y="153" fill="#f3f7f5" font-size="11" font-weight="700">Classify + answer</text><text x="450" y="172" fill="#a6b7b1" font-size="10">intents · JSON · TTS</text>
+                        <circle cx="620" cy="112" r="18" fill="#fbbf24"/><text x="620" y="117" fill="#06140e" font-size="13" font-weight="700">13–20</text>
+                        <text x="620" y="153" fill="#f3f7f5" font-size="11" font-weight="700">Improve + configure</text><text x="620" y="172" fill="#a6b7b1" font-size="10">correction · training · models</text>
+                        <circle cx="790" cy="112" r="18" fill="#34d399"/><text x="790" y="117" fill="#06140e" font-size="13" font-weight="700">21–25</text>
+                        <text x="790" y="153" fill="#f3f7f5" font-size="11" font-weight="700">Inspect + recover</text><text x="790" y="172" fill="#a6b7b1" font-size="10">debug · history · outage</text>
                     </g>
-                    <rect x="30" y="208" width="840" height="32" rx="6" fill="#101715" stroke="rgba(255,255,255,0.14)"/>
-                    <text x="450" y="229" text-anchor="middle" fill="#d1d5db" font-family="sans-serif" font-size="11">The Phase 7 acceptance report records all 25 steps passing against the live container stack.</text>
+                    <rect x="30" y="208" width="840" height="32" rx="6" fill="#121917" stroke="rgba(255,255,255,0.14)"/>
+                    <text x="450" y="229" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">The Phase 7 acceptance report records all 25 steps passing against the live container stack.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">A summary of the acceptance matrix, not a performance benchmark.</p>
             </figure>
@@ -223,8 +233,16 @@ render_pages(tabs, rec_service, orc_service, ...)</code></pre>
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

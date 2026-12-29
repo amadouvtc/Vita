@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -82,34 +92,34 @@
                 <svg viewBox="0 0 820 330" role="img" aria-labelledby="api-title api-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="api-title">Week 15 WebGUI API client boundaries</title>
                     <desc id="api-desc">The Streamlit app calls named methods on STT, classifier, and TTS API clients. A shared HTTP base client handles URL joining, timeouts, request errors, and safe GET retries. Each client communicates with its corresponding backend container and returns normalized response data to the app.</desc>
-                    <defs><marker id="api-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">The UI asks for an operation; the client owns the HTTP mechanics</text>
-                    <rect x="28" y="115" width="145" height="74" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="100" y="144" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="14" font-weight="700">Streamlit app</text>
-                    <text x="100" y="166" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">user flow + widgets</text>
-                    <path d="M176 152 H204" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#api-arrow)"/>
-                    <rect x="210" y="74" width="185" height="182" rx="8" fill="#111816" stroke="#fbbf24" stroke-width="1.5"/>
-                    <text x="302" y="99" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">webgui/api/</text>
-                    <rect x="228" y="112" width="149" height="32" rx="5" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="302" y="133" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">STTClient</text>
-                    <rect x="228" y="151" width="149" height="32" rx="5" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="302" y="172" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">ClassifierClient</text>
-                    <rect x="228" y="190" width="149" height="32" rx="5" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="302" y="211" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">TTSClient</text>
-                    <text x="302" y="243" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">shared APIClient base</text>
-                    <path d="M398 165 H432" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#api-arrow)"/>
-                    <rect x="439" y="91" width="174" height="145" rx="8" fill="#101715" stroke="rgba(255,255,255,0.2)"/>
-                    <text x="526" y="117" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Transport policy</text>
-                    <text x="456" y="145" fill="#d1d5db" font-family="sans-serif" font-size="11">URL joining</text>
-                    <text x="456" y="166" fill="#d1d5db" font-family="sans-serif" font-size="11">timeouts + status checks</text>
-                    <text x="456" y="187" fill="#d1d5db" font-family="sans-serif" font-size="11">errors → None / False</text>
-                    <text x="456" y="208" fill="#d1d5db" font-family="sans-serif" font-size="11">GET retry; no POST retry</text>
-                    <path d="M616 165 H650" stroke="#9ca3af" stroke-width="1.7" marker-end="url(#api-arrow)"/>
-                    <rect x="657" y="115" width="135" height="74" rx="8" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="724" y="144" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="13" font-weight="700">Containers</text>
-                    <text x="724" y="166" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">STT · classifier · TTS</text>
-                    <path d="M724 193 V266 H100 V194" fill="none" stroke="#6b7280" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#api-arrow)"/>
-                    <text x="413" y="288" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="11">Normalized response data returns to the same user workflow</text>
+                    <defs><marker id="api-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">The UI asks for an operation; the client owns the HTTP mechanics</text>
+                    <rect x="28" y="115" width="145" height="74" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="100" y="144" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="14" font-weight="700">Streamlit app</text>
+                    <text x="100" y="166" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="11">user flow + widgets</text>
+                    <path d="M176 152 H204" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#api-arrow)"/>
+                    <rect x="210" y="74" width="185" height="182" rx="8" fill="#121917" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="302" y="99" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="700">webgui/api/</text>
+                    <rect x="228" y="112" width="149" height="32" rx="5" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="302" y="133" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">STTClient</text>
+                    <rect x="228" y="151" width="149" height="32" rx="5" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="302" y="172" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">ClassifierClient</text>
+                    <rect x="228" y="190" width="149" height="32" rx="5" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="302" y="211" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">TTSClient</text>
+                    <text x="302" y="243" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">shared APIClient base</text>
+                    <path d="M398 165 H432" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#api-arrow)"/>
+                    <rect x="439" y="91" width="174" height="145" rx="8" fill="#121917" stroke="rgba(255,255,255,0.2)"/>
+                    <text x="526" y="117" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Transport policy</text>
+                    <text x="456" y="145" fill="#f3f7f5" font-family="sans-serif" font-size="11">URL joining</text>
+                    <text x="456" y="166" fill="#f3f7f5" font-family="sans-serif" font-size="11">timeouts + status checks</text>
+                    <text x="456" y="187" fill="#f3f7f5" font-family="sans-serif" font-size="11">errors → None / False</text>
+                    <text x="456" y="208" fill="#f3f7f5" font-family="sans-serif" font-size="11">GET retry; no POST retry</text>
+                    <path d="M616 165 H650" stroke="#a6b7b1" stroke-width="1.7" marker-end="url(#api-arrow)"/>
+                    <rect x="657" y="115" width="135" height="74" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="724" y="144" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="13" font-weight="700">Containers</text>
+                    <text x="724" y="166" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="11">STT · classifier · TTS</text>
+                    <path d="M724 193 V266 H100 V194" fill="none" stroke="#899e97" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#api-arrow)"/>
+                    <text x="413" y="288" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="11">Normalized response data returns to the same user workflow</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">A transport boundary inside the GUI; the backend microservices and the visible workflow stayed in place.</p>
             </figure>
@@ -120,7 +130,7 @@
 
             <h2 id="a-small-example">A Small Example</h2>
             <p>The UI could ask the STT client to start recording without constructing a URL or importing <code>requests</code>:</p>
-            <pre style="overflow-x: auto; padding: 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.9rem; line-height: 1.55;"><code>class STTClient(APIClient):
+            <pre style="overflow-x: auto; padding: 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.9375rem; line-height: 1.55;"><code>class STTClient(APIClient):
     def start_recording(self, max_secs: int = 60) -> bool:
         response = self.post(
             "record/start",
@@ -176,8 +186,16 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

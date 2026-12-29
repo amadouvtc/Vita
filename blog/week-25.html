@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -82,28 +92,28 @@
                 <svg viewBox="0 0 900 390" role="img" aria-labelledby="split-title split-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="split-title">Detector and span-segmenter training manifests</title>
                     <desc id="split-desc">The detector manifest contains 18,000 training examples, 3,000 validation examples, and 3,000 threshold-calibration examples, balanced equally between single and multi-intent samples. The segmenter manifest contains 15,000 training, 2,500 validation, and 2,500 boundary-calibration examples, balanced between single-span and multi-span samples.</desc>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Two tasks need two independent, balanced split manifests</text>
-                    <text x="34" y="78" fill="#67e8f9" font-family="sans-serif" font-size="12" font-weight="700">MULTI-INTENT DETECTOR</text>
-                    <text x="34" y="100" fill="#9ca3af" font-family="sans-serif" font-size="10">Single vs multi · balanced 50/50 within each split</text>
-                    <rect x="250" y="64" width="360" height="40" rx="6" fill="#06b6d4"/>
-                    <rect x="610" y="64" width="60" height="40" fill="#3b82f6"/>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Two tasks need two independent, balanced split manifests</text>
+                    <text x="34" y="78" fill="#60a5fa" font-family="sans-serif" font-size="12" font-weight="700">MULTI-INTENT DETECTOR</text>
+                    <text x="34" y="100" fill="#a6b7b1" font-family="sans-serif" font-size="10">Single vs multi · balanced 50/50 within each split</text>
+                    <rect x="250" y="64" width="360" height="40" rx="6" fill="#60a5fa"/>
+                    <rect x="610" y="64" width="60" height="40" fill="#60a5fa"/>
                     <rect x="670" y="64" width="60" height="40" rx="0 6 6 0" fill="#8b5cf6"/>
                     <text x="430" y="89" text-anchor="middle" fill="#082f49" font-family="sans-serif" font-size="11" font-weight="700">Train 18,000 (9k + 9k)</text>
                     <text x="640" y="89" text-anchor="middle" fill="#eff6ff" font-family="sans-serif" font-size="9" font-weight="700">Val 3k</text>
                     <text x="700" y="89" text-anchor="middle" fill="#f5f3ff" font-family="sans-serif" font-size="9" font-weight="700">Cal 3k</text>
-                    <text x="34" y="160" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="700">COMMUNICATIVE-SPAN SEGMENTER</text>
-                    <text x="34" y="182" fill="#9ca3af" font-family="sans-serif" font-size="10">One span vs multiple spans · disjoint IDs</text>
-                    <rect x="250" y="146" width="360" height="40" rx="6" fill="#10b981"/>
-                    <rect x="610" y="146" width="60" height="40" fill="#3b82f6"/>
+                    <text x="34" y="160" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">COMMUNICATIVE-SPAN SEGMENTER</text>
+                    <text x="34" y="182" fill="#a6b7b1" font-family="sans-serif" font-size="10">One span vs multiple spans · disjoint IDs</text>
+                    <rect x="250" y="146" width="360" height="40" rx="6" fill="#34d399"/>
+                    <rect x="610" y="146" width="60" height="40" fill="#60a5fa"/>
                     <rect x="670" y="146" width="60" height="40" rx="0 6 6 0" fill="#8b5cf6"/>
                     <text x="430" y="171" text-anchor="middle" fill="#052e22" font-family="sans-serif" font-size="11" font-weight="700">Train 15,000 (7.5k + 7.5k)</text>
                     <text x="640" y="171" text-anchor="middle" fill="#eff6ff" font-family="sans-serif" font-size="9" font-weight="700">Val 2.5k</text>
                     <text x="700" y="171" text-anchor="middle" fill="#f5f3ff" font-family="sans-serif" font-size="9" font-weight="700">Cal 2.5k</text>
-                    <rect x="30" y="228" width="840" height="122" rx="8" fill="#101715" stroke="rgba(255,255,255,0.16)"/>
-                    <text x="54" y="257" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Why split by task?</text>
-                    <text x="54" y="282" fill="#d1d5db" font-family="sans-serif" font-size="11">The detector chooses a route. The segmenter predicts where each request begins and ends.</text>
-                    <text x="54" y="304" fill="#d1d5db" font-family="sans-serif" font-size="11">Separate calibration sets tune the detector threshold and assess boundary quality without training leakage.</text>
-                    <text x="54" y="330" fill="#9ca3af" font-family="sans-serif" font-size="10">Split manifests are deterministic and cryptographically checked for overlap.</text>
+                    <rect x="30" y="228" width="840" height="122" rx="8" fill="#121917" stroke="rgba(255,255,255,0.16)"/>
+                    <text x="54" y="257" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Why split by task?</text>
+                    <text x="54" y="282" fill="#f3f7f5" font-family="sans-serif" font-size="11">The detector chooses a route. The segmenter predicts where each request begins and ends.</text>
+                    <text x="54" y="304" fill="#f3f7f5" font-family="sans-serif" font-size="11">Separate calibration sets tune the detector threshold and assess boundary quality without training leakage.</text>
+                    <text x="54" y="330" fill="#a6b7b1" font-family="sans-serif" font-size="10">Split manifests are deterministic and cryptographically checked for overlap.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">Manifest sizes and balancing rules from the Phase 3 split builder.</p>
             </figure>
@@ -162,8 +172,16 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -81,37 +91,37 @@
             <p>That is the right shape when exactly one category must win. It is the wrong shape when nutrition and environmental impact can both be active. One direction we evaluated was an independent sigmoid output for each intent:</p>
             <p style="font-family: monospace; color: var(--primary-light); font-size: 1.05rem;">p<sub>k</sub> = &sigma;(z<sub>k</sub>) = 1 / (1 + exp(-z<sub>k</sub>))</p>
             <p>Each output can then be above or below its own threshold. The target becomes a multi-hot vector; for example, if the active labels are composition and environmental impact:</p>
-            <pre style="overflow-x: auto; padding: 1rem 1.25rem; background: #070b0a; border: 1px solid var(--border); border-radius: var(--radius-md); color: #e5e7eb; font-size: 0.95rem;"><code>labels: [composition, allergen, trust, environmental, profile, meta, none]
+            <pre style="overflow-x: auto; padding: 1rem 1.25rem; background: #0b100e; border: 1px solid var(--border); border-radius: var(--radius-md); color: #f3f7f5; font-size: 0.95rem;"><code>labels: [composition, allergen, trust, environmental, profile, meta, none]
 target: [1,           0,        0,     1,             0,       0,    0]</code></pre>
 
             <figure style="margin: 2rem 0; text-align: center;">
                 <svg viewBox="0 0 900 390" role="img" aria-labelledby="candidate-title candidate-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="candidate-title">Candidate ways to represent a compound request</title>
                     <desc id="candidate-desc">A single-label softmax chooses one winning intent and drops other requests. A flat multi-label sigmoid can return multiple distinct labels but loses clause spans and repeated instances. A compositional design detects a compound utterance, extracts exact clause spans, and classifies each span using the existing single-intent model.</desc>
-                    <defs><marker id="candidate-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Three output shapes, different information retained</text>
-                    <rect x="25" y="75" width="250" height="255" rx="10" fill="#111816" stroke="#ef4444"/>
-                    <text x="150" y="104" text-anchor="middle" fill="#fca5a5" font-family="sans-serif" font-size="13" font-weight="700">1 · SINGLE-LABEL SOFTMAX</text>
-                    <text x="150" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">protein + carbon question</text>
-                    <rect x="60" y="158" width="180" height="40" rx="6" fill="#17201d" stroke="#ef4444"/>
-                    <text x="150" y="183" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">winner: composition</text>
-                    <text x="150" y="224" text-anchor="middle" fill="#fca5a5" font-family="sans-serif" font-size="11">environmental request lost</text>
-                    <text x="150" y="275" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">exactly one class can win</text>
-                    <rect x="325" y="75" width="250" height="255" rx="10" fill="#111816" stroke="#f59e0b"/>
-                    <text x="450" y="104" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="13" font-weight="700">2 · FLAT MULTI-LABEL</text>
-                    <text x="450" y="137" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">[composition, environmental]</text>
-                    <rect x="360" y="158" width="180" height="40" rx="6" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="450" y="183" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12">both labels present</text>
-                    <text x="450" y="224" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="11">but no clause or entity binding</text>
-                    <text x="450" y="275" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">a set cannot count duplicates</text>
-                    <rect x="625" y="75" width="250" height="255" rx="10" fill="#111816" stroke="#34d399"/>
-                    <text x="750" y="104" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="13" font-weight="700">3 · COMPOSITIONAL ROUTE</text>
-                    <rect x="655" y="137" width="190" height="38" rx="6" fill="#17201d" stroke="#34d399"/>
-                    <text x="750" y="161" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">span 1 → atomic classifier</text>
-                    <rect x="655" y="190" width="190" height="38" rx="6" fill="#17201d" stroke="#34d399"/>
-                    <text x="750" y="214" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11">span 2 → atomic classifier</text>
-                    <text x="750" y="260" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="11">clause boundaries retained</text>
-                    <text x="750" y="280" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">entities stay with their request</text>
+                    <defs><marker id="candidate-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Three output shapes, different information retained</text>
+                    <rect x="25" y="75" width="250" height="255" rx="10" fill="#121917" stroke="#f87171"/>
+                    <text x="150" y="104" text-anchor="middle" fill="#f87171" font-family="sans-serif" font-size="13" font-weight="700">1 · SINGLE-LABEL SOFTMAX</text>
+                    <text x="150" y="137" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12">protein + carbon question</text>
+                    <rect x="60" y="158" width="180" height="40" rx="6" fill="#17211e" stroke="#f87171"/>
+                    <text x="150" y="183" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12">winner: composition</text>
+                    <text x="150" y="224" text-anchor="middle" fill="#f87171" font-family="sans-serif" font-size="11">environmental request lost</text>
+                    <text x="150" y="275" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">exactly one class can win</text>
+                    <rect x="325" y="75" width="250" height="255" rx="10" fill="#121917" stroke="#fbbf24"/>
+                    <text x="450" y="104" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="700">2 · FLAT MULTI-LABEL</text>
+                    <text x="450" y="137" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12">[composition, environmental]</text>
+                    <rect x="360" y="158" width="180" height="40" rx="6" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="450" y="183" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12">both labels present</text>
+                    <text x="450" y="224" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="11">but no clause or entity binding</text>
+                    <text x="450" y="275" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">a set cannot count duplicates</text>
+                    <rect x="625" y="75" width="250" height="255" rx="10" fill="#121917" stroke="#34d399"/>
+                    <text x="750" y="104" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="13" font-weight="700">3 · COMPOSITIONAL ROUTE</text>
+                    <rect x="655" y="137" width="190" height="38" rx="6" fill="#17211e" stroke="#34d399"/>
+                    <text x="750" y="161" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">span 1 → atomic classifier</text>
+                    <rect x="655" y="190" width="190" height="38" rx="6" fill="#17211e" stroke="#34d399"/>
+                    <text x="750" y="214" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11">span 2 → atomic classifier</text>
+                    <text x="750" y="260" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="11">clause boundaries retained</text>
+                    <text x="750" y="280" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">entities stay with their request</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">This week was architecture and training-strategy work. We had not built the compound dataset or trained the new path yet.</p>
             </figure>
@@ -166,8 +176,16 @@ target: [1,           0,        0,     1,             0,       0,    0]</code></
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

@@ -22,10 +22,12 @@
       </a>
       <nav class="site-nav" aria-label="Main">
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
         <a href="../pricing.html">Prices</a>
-        <a href="../blog.html" aria-current="page">Blog</a>
-        <a href="../contact.html">Contact</a>
       </nav>
       <div class="header-actions">
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
@@ -43,8 +45,16 @@
       <nav aria-label="Mobile">
         <a href="../index.html">Home</a>
         <a href="../how-it-works.html">How it works</a>
-        <a href="../pro.html">Coaches &amp; gyms</a>
+        <a href="../features.html">Everything VITA does</a>
+        <a href="../food.html">Food</a>
+        <a href="../training.html">Training</a>
+        <a href="../progress.html">Progress</a>
+        <a href="../family.html">Family</a>
+        <a href="../pro.html">Professionals</a>
+        <a href="../science.html">Science</a>
+        <a href="../safety.html">Safety &amp; your data</a>
         <a href="../pricing.html">Prices</a>
+        <a href="../questions.html">Questions</a>
         <a href="../blog.html" aria-current="page">Blog</a>
         <a href="../contact.html">Contact</a>
         <a href="../privacy.html">Privacy</a>
@@ -82,44 +92,44 @@
                 <svg viewBox="0 0 940 465" role="img" aria-labelledby="pipeline-title pipeline-desc" style="display: block; width: 100%; height: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);">
                     <title id="pipeline-title">Integrated Phase 3 multi-intent routing pipeline</title>
                     <desc id="pipeline-desc">A detector keeps single requests on the frozen atomic fast path. Multi-intent queries are segmented into exact spans, resolved for coreference and entities, classified independently, merged by canonical entity IDs, then partitioned into dispatched, unsupported, and blocked clauses.</desc>
-                    <defs><marker id="phase3-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#9ca3af"/></marker></defs>
-                    <text x="30" y="36" fill="#f3f4f6" font-family="sans-serif" font-size="18" font-weight="700">Integrate without replacing the trusted single-intent model</text>
-                    <rect x="30" y="86" width="150" height="62" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="105" y="111" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Utterance</text>
-                    <text x="105" y="130" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="10">repaired text</text>
-                    <path d="M183 117 H220" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
-                    <polygon points="265,75 310,117 265,159 220,117" fill="#111816" stroke="#fbbf24" stroke-width="1.5"/>
-                    <text x="265" y="113" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Detector</text>
-                    <text x="265" y="130" text-anchor="middle" fill="#fcd34d" font-family="sans-serif" font-size="9">multi?</text>
+                    <defs><marker id="phase3-arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#a6b7b1"/></marker></defs>
+                    <text x="30" y="36" fill="#f3f7f5" font-family="sans-serif" font-size="18" font-weight="700">Integrate without replacing the trusted single-intent model</text>
+                    <rect x="30" y="86" width="150" height="62" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="105" y="111" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Utterance</text>
+                    <text x="105" y="130" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="10">repaired text</text>
+                    <path d="M183 117 H220" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <polygon points="265,75 310,117 265,159 220,117" fill="#121917" stroke="#fbbf24" stroke-width="1.5"/>
+                    <text x="265" y="113" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Detector</text>
+                    <text x="265" y="130" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="9">multi?</text>
                     <path d="M310 96 H356" stroke="#34d399" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
-                    <text x="332" y="85" text-anchor="middle" fill="#6ee7b7" font-family="sans-serif" font-size="9">no</text>
-                    <rect x="363" y="65" width="205" height="62" rx="8" fill="#17201d" stroke="#34d399"/>
-                    <text x="465" y="90" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Frozen v2.1.0 atomic path</text>
-                    <text x="465" y="109" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">single-intent non-regression</text>
-                    <path d="M310 139 V218 H356" fill="none" stroke="#06b6d4" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
-                    <text x="332" y="173" fill="#67e8f9" font-family="sans-serif" font-size="9">yes</text>
-                    <rect x="363" y="188" width="170" height="60" rx="8" fill="#17201d" stroke="#06b6d4"/>
-                    <text x="448" y="213" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Span segmentation</text>
-                    <text x="448" y="232" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">exact char offsets</text>
-                    <path d="M538 218 H574" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
-                    <rect x="581" y="188" width="160" height="60" rx="8" fill="#17201d" stroke="#f59e0b"/>
-                    <text x="661" y="213" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Resolve + classify</text>
-                    <text x="661" y="232" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">coref · entity · intent</text>
-                    <path d="M746 218 H780" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
-                    <rect x="787" y="188" width="125" height="60" rx="8" fill="#17201d" stroke="#fbbf24"/>
-                    <text x="849" y="213" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="11" font-weight="700">Canonical merge</text>
-                    <text x="849" y="232" text-anchor="middle" fill="#9ca3af" font-family="sans-serif" font-size="9">intent + entity IDs</text>
-                    <path d="M849 251 V293" stroke="#9ca3af" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
-                    <rect x="522" y="301" width="390" height="83" rx="8" fill="#101715" stroke="rgba(255,255,255,0.2)"/>
-                    <text x="717" y="325" text-anchor="middle" fill="#f3f4f6" font-family="sans-serif" font-size="12" font-weight="700">Every communicative act gets one disposition</text>
-                    <rect x="544" y="342" width="105" height="25" rx="5" fill="#064e3b"/><text x="596" y="359" text-anchor="middle" fill="#d1fae5" font-family="sans-serif" font-size="10">DISPATCHED</text>
+                    <text x="332" y="85" text-anchor="middle" fill="#34d399" font-family="sans-serif" font-size="9">no</text>
+                    <rect x="363" y="65" width="205" height="62" rx="8" fill="#17211e" stroke="#34d399"/>
+                    <text x="465" y="90" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Frozen v2.1.0 atomic path</text>
+                    <text x="465" y="109" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="9">single-intent non-regression</text>
+                    <path d="M310 139 V218 H356" fill="none" stroke="#60a5fa" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <text x="332" y="173" fill="#60a5fa" font-family="sans-serif" font-size="9">yes</text>
+                    <rect x="363" y="188" width="170" height="60" rx="8" fill="#17211e" stroke="#60a5fa"/>
+                    <text x="448" y="213" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Span segmentation</text>
+                    <text x="448" y="232" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="9">exact char offsets</text>
+                    <path d="M538 218 H574" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <rect x="581" y="188" width="160" height="60" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="661" y="213" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Resolve + classify</text>
+                    <text x="661" y="232" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="9">coref · entity · intent</text>
+                    <path d="M746 218 H780" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <rect x="787" y="188" width="125" height="60" rx="8" fill="#17211e" stroke="#fbbf24"/>
+                    <text x="849" y="213" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Canonical merge</text>
+                    <text x="849" y="232" text-anchor="middle" fill="#a6b7b1" font-family="sans-serif" font-size="9">intent + entity IDs</text>
+                    <path d="M849 251 V293" stroke="#a6b7b1" stroke-width="1.6" marker-end="url(#phase3-arrow)"/>
+                    <rect x="522" y="301" width="390" height="83" rx="8" fill="#121917" stroke="rgba(255,255,255,0.2)"/>
+                    <text x="717" y="325" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="12" font-weight="700">Every communicative act gets one disposition</text>
+                    <rect x="544" y="342" width="105" height="25" rx="5" fill="#064e3b"/><text x="596" y="359" text-anchor="middle" fill="#f3f7f5" font-family="sans-serif" font-size="10">DISPATCHED</text>
                     <rect x="665" y="342" width="105" height="25" rx="5" fill="#78350f"/><text x="717" y="359" text-anchor="middle" fill="#fef3c7" font-family="sans-serif" font-size="10">UNSUPPORTED</text>
                     <rect x="786" y="342" width="105" height="25" rx="5" fill="#7f1d1d"/><text x="838" y="359" text-anchor="middle" fill="#fee2e2" font-family="sans-serif" font-size="10">BLOCKED</text>
-                    <rect x="30" y="301" width="445" height="83" rx="8" fill="#101715" stroke="rgba(255,255,255,0.2)"/>
-                    <text x="52" y="326" fill="#d1d5db" font-family="sans-serif" font-size="11" font-weight="700">Core safety rules</text>
-                    <text x="52" y="347" fill="#9ca3af" font-family="sans-serif" font-size="10">K &gt; 3 → fail closed · unresolved pronoun → block</text>
-                    <text x="52" y="366" fill="#9ca3af" font-family="sans-serif" font-size="10">unsupported spans preserved · no silent drops or invented clauses</text>
-                    <text x="30" y="426" fill="#9ca3af" font-family="sans-serif" font-size="10">An entity comparison can remain one request; independent clauses become separate ranked IntentInstances.</text>
+                    <rect x="30" y="301" width="445" height="83" rx="8" fill="#121917" stroke="rgba(255,255,255,0.2)"/>
+                    <text x="52" y="326" fill="#f3f7f5" font-family="sans-serif" font-size="11" font-weight="700">Core safety rules</text>
+                    <text x="52" y="347" fill="#a6b7b1" font-family="sans-serif" font-size="10">K &gt; 3 → fail closed · unresolved pronoun → block</text>
+                    <text x="52" y="366" fill="#a6b7b1" font-family="sans-serif" font-size="10">unsupported spans preserved · no silent drops or invented clauses</text>
+                    <text x="30" y="426" fill="#a6b7b1" font-family="sans-serif" font-size="10">An entity comparison can remain one request; independent clauses become separate ranked IntentInstances.</text>
                 </svg>
                 <p style="font-size: 0.875rem; color: var(--text-light); margin-top: 0.5rem; font-style: italic;">The integration preserves the old fast path and adds explicit safety dispositions to the compound path.</p>
             </figure>
@@ -132,8 +142,8 @@
 
             <h2 id="phase-3-quality-gates">Phase 3 Quality Gates</h2>
             <p>The Phase 3.6 closeout report, dated September 2, 2026, records all twelve factorized gates passing. These numbers are later certification evidence for the June Week 26 journal entry, not measurements we had on June 29.</p>
-            <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9rem;">
-                <thead><tr style="border-bottom: 1px solid var(--border); text-align: left;"><th style="padding: 0.55rem; color: #fff;">Gate</th><th style="padding: 0.55rem; color: #fff;">What it protects</th><th style="padding: 0.55rem; color: #fff;">Reported result</th></tr></thead>
+            <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.9375rem;">
+                <thead><tr style="border-bottom: 1px solid var(--border); text-align: left;"><th style="padding: 0.55rem; color: inherit;">Gate</th><th style="padding: 0.55rem; color: inherit;">What it protects</th><th style="padding: 0.55rem; color: inherit;">Reported result</th></tr></thead>
                 <tbody>
                     <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.55rem; color: var(--primary-light);">A–C</td><td style="padding: 0.55rem; color: var(--text-secondary);">Single-intent preservation, multi-intent recall, conjunction rejection</td><td style="padding: 0.55rem; color: var(--text-secondary);">0/303 FP · 300/300 recall · 0/100 FP</td></tr>
                     <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.55rem; color: var(--primary-light);">D–E</td><td style="padding: 0.55rem; color: var(--text-secondary);">Intent-instance and span-boundary quality</td><td style="padding: 0.55rem; color: var(--text-secondary);">100% instance F1 · 100% P/R/F1 · IoU 1.000</td></tr>
@@ -190,8 +200,16 @@
         <nav class="footer-nav" aria-label="Footer">
           <a href="../index.html">Home</a>
           <a href="../how-it-works.html">How it works</a>
-          <a href="../pro.html">Coaches &amp; gyms</a>
+          <a href="../features.html">Everything VITA does</a>
+          <a href="../food.html">Food</a>
+          <a href="../training.html">Training</a>
+          <a href="../progress.html">Progress</a>
+          <a href="../family.html">Family</a>
+          <a href="../pro.html">Professionals</a>
+          <a href="../science.html">Science</a>
+          <a href="../safety.html">Safety &amp; your data</a>
           <a href="../pricing.html">Prices</a>
+          <a href="../questions.html">Questions</a>
           <a href="../blog.html">Blog</a>
           <a href="../contact.html">Contact</a>
           <a href="../privacy.html">Privacy</a>

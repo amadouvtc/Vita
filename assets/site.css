@@ -52,24 +52,24 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* 2. Design Tokens */
+/* 2. Design Tokens: the values of the design rule book, the same as in the app and on the dashboards */
 :root {
   /* Obsidian-pine dark stage */
-  --ink-ground: #080c0b;
-  --ink-surface: #0f1614;
-  --ink-elevated: #151f1c;
-  --ink-border: rgba(235, 241, 238, 0.11);
-  --ink-border-strong: rgba(235, 241, 238, 0.22);
+  --ink-ground: #0b100e;
+  --ink-surface: #121917;
+  --ink-elevated: #17211e;
+  --ink-border: rgba(235, 243, 239, 0.12);
+  --ink-border-strong: rgba(235, 243, 239, 0.24);
   --ink-text: #f3f7f5;
   --ink-muted: #a6b7b1;
-  --ink-subtle: #7e928b;
+  --ink-subtle: #899e97;
 
   /* Honed mineral-chalk specification bands */
   --chalk-ground: #edf2ef;
   --chalk-surface: #ffffff;
   --chalk-recess: #e1eae5;
-  --chalk-border: rgba(10, 20, 17, 0.12);
-  --chalk-border-strong: rgba(10, 20, 17, 0.24);
+  --chalk-border: rgba(10, 20, 17, 0.13);
+  --chalk-border-strong: rgba(10, 20, 17, 0.26);
   --chalk-text: #0a1411;
   --chalk-muted: #394d46;
   --chalk-subtle: #556a62;
@@ -79,14 +79,18 @@
   --emerald-mint: #34d399;
   --emerald-hover: #6ee7b7;
   --emerald-on-chalk: #047857;
-  --emerald-tint-dark: rgba(52, 211, 153, 0.12);
-  --emerald-tint-chalk: rgba(16, 185, 129, 0.11);
-  --amber: #f59e0b;
+  --emerald-tint-dark: rgba(52, 211, 153, 0.13);
+  --emerald-tint-chalk: rgba(4, 120, 87, 0.08);
+  --amber: #fbbf24;
   --amber-on-chalk: #92400e;
-  --amber-tint-dark: rgba(245, 158, 11, 0.12);
-  --amber-tint-chalk: rgba(245, 158, 11, 0.14);
+  --amber-tint-dark: rgba(251, 191, 36, 0.13);
+  --amber-tint-chalk: rgba(146, 64, 14, 0.1);
   --danger: #f87171;
   --danger-on-chalk: #b91c1c;
+  --blue: #60a5fa;
+  --blue-on-chalk: #1d4ed8;
+  /* Text on full green */
+  --on-emerald: #06140e;
 
   /* Typography */
   --font-display: "Bricolage Grotesque", "Public Sans", system-ui, sans-serif;
@@ -138,7 +142,7 @@ body {
 
 ::selection {
   background: var(--emerald-mint);
-  color: #06140e;
+  color: var(--on-emerald);
 }
 
 ::-webkit-scrollbar {
@@ -207,14 +211,14 @@ input:focus-visible {
   padding: 10px 18px;
   border-radius: var(--radius-sm);
   background: var(--emerald-mint);
-  color: #06140e;
+  color: var(--on-emerald);
   font-weight: 700;
   text-decoration: none;
 }
 .skip-link:hover,
 .skip-link:focus {
   left: 16px;
-  color: #06140e;
+  color: var(--on-emerald);
 }
 
 /* 4. Typography */
@@ -354,7 +358,7 @@ strong {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(8, 12, 11, 0.92);
+  background: rgba(11, 16, 14, 0.92);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--ink-border);
 }
@@ -377,7 +381,7 @@ strong {
   color: var(--ink-text);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   letter-spacing: 0.06em;
   flex-shrink: 0;
 }
@@ -400,7 +404,7 @@ strong {
 .site-nav a {
   color: var(--ink-muted);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   padding: 6px 0;
   position: relative;
@@ -464,7 +468,7 @@ strong {
   color: var(--ink-text);
   text-decoration: none;
   font-weight: 500;
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
 }
 
 .mobile-drawer a[aria-current="page"] {
@@ -475,10 +479,10 @@ strong {
 .mobile-drawer a.btn-primary {
   margin-top: 10px;
   text-align: center;
-  color: #06140e;
+  color: var(--on-emerald);
 }
 .mobile-drawer a.btn-primary:hover {
-  color: #06140e;
+  color: var(--on-emerald);
 }
 
 /* 7. Buttons */
@@ -498,7 +502,7 @@ strong {
   padding: 11px 22px;
   border-radius: var(--radius-sm);
   font-weight: 600;
-  font-size: 0.96rem;
+  font-size: 0.9375rem;
   text-decoration: none;
   border: 1px solid transparent;
   cursor: pointer;
@@ -512,29 +516,29 @@ strong {
 .btn-sm {
   min-height: 40px;
   padding: 8px 16px;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
 }
 
 .btn-primary {
   background: var(--emerald-mint);
-  color: #06140e;
+  color: var(--on-emerald);
   border-color: var(--emerald-mint);
 }
 
 .btn-primary:hover {
   background: var(--emerald-hover);
   border-color: var(--emerald-hover);
-  color: #06140e;
+  color: var(--on-emerald);
 }
 
 .band-chalk .btn-primary {
-  background: var(--chalk-text);
-  border-color: var(--chalk-text);
+  background: var(--emerald-on-chalk);
+  border-color: var(--emerald-on-chalk);
   color: var(--chalk-surface);
 }
 .band-chalk .btn-primary:hover {
-  background: #132c24;
-  border-color: #132c24;
+  background: #065f46;
+  border-color: #065f46;
   color: var(--chalk-surface);
 }
 
@@ -573,7 +577,7 @@ strong {
 }
 
 .hero-terms {
-  font-size: 0.94rem;
+  font-size: 0.9375rem;
   color: var(--ink-subtle);
 }
 
@@ -603,7 +607,7 @@ strong {
 }
 
 .loop-bar-title {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink-text);
   display: inline-flex;
@@ -612,7 +616,7 @@ strong {
 }
 
 .loop-sample-note {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--ink-subtle);
 }
 
@@ -632,7 +636,7 @@ strong {
   border: 1px solid transparent;
   background: transparent;
   color: var(--ink-muted);
-  font-size: 0.84rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
@@ -685,7 +689,7 @@ strong {
 }
 
 .loop-kcal-unit {
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   color: var(--ink-muted);
   margin-left: 4px;
@@ -693,7 +697,7 @@ strong {
 
 .loop-delta {
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--emerald-mint);
   padding: 4px 9px;
@@ -708,7 +712,7 @@ strong {
 }
 
 .loop-workout-line {
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
   color: var(--ink-muted);
 }
 
@@ -725,7 +729,7 @@ strong {
 .macro-meta {
   display: flex;
   justify-content: space-between;
-  font-size: 0.84rem;
+  font-size: 0.9375rem;
 }
 
 .macro-name {
@@ -766,7 +770,7 @@ strong {
 .loop-meal-row {
   display: grid;
   gap: 2px;
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
 }
 
 .loop-meal-name {
@@ -778,7 +782,7 @@ strong {
 .loop-meal-portion {
   font-family: var(--font-mono);
   color: var(--emerald-mint);
-  font-size: 0.79rem;
+  font-size: 0.8125rem;
 }
 
 .loop-screen-col {
@@ -786,7 +790,7 @@ strong {
   display: grid;
   align-content: center;
   justify-items: center;
-  background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, rgba(8, 12, 11, 0.35) 100%);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, rgba(11, 16, 14, 0.35) 100%);
 }
 
 .loop-screen-col img {
@@ -824,7 +828,7 @@ strong {
   padding: 14px 20px;
   border-top: 1px solid var(--ink-border);
   background: var(--ink-surface);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   color: var(--ink-muted);
 }
 
@@ -862,12 +866,12 @@ strong {
 
 .rule-tester-title {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   color: var(--chalk-text);
 }
 
 .rule-tester-tag {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--chalk-subtle);
 }
 
@@ -884,7 +888,7 @@ strong {
   border: 1px solid var(--chalk-border-strong);
   background: var(--chalk-ground);
   color: var(--chalk-text);
-  font-size: 0.84rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
@@ -909,7 +913,7 @@ strong {
 
 .rule-status {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: var(--emerald-on-chalk);
 }
@@ -919,7 +923,7 @@ strong {
 }
 
 .rule-result p {
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 
@@ -954,7 +958,40 @@ strong {
 }
 
 .ledger-item p {
-  font-size: 0.97rem;
+  font-size: 1.0625rem;
+}
+
+.band-ink .ledger-list,
+.band-ink-soft .ledger-list {
+  border-top-color: var(--ink-border-strong);
+}
+
+.band-ink .ledger-item,
+.band-ink-soft .ledger-item {
+  border-bottom-color: var(--ink-border);
+}
+
+.band-ink .ledger-icon,
+.band-ink-soft .ledger-icon {
+  background: var(--ink-surface);
+  border-color: var(--ink-border-strong);
+  color: var(--emerald-mint);
+}
+
+.band-ink .guardrail-strip,
+.band-ink-soft .guardrail-strip {
+  background: var(--ink-border-strong);
+  border-color: var(--ink-border-strong);
+}
+
+.band-ink .guardrail-cell,
+.band-ink-soft .guardrail-cell {
+  background: var(--ink-surface);
+}
+
+.band-ink .guardrail-figure,
+.band-ink-soft .guardrail-figure {
+  color: var(--emerald-mint);
 }
 
 /* 11. App Device Showcase (Vitamins & Training Split) */
@@ -1016,13 +1053,13 @@ strong {
 }
 
 .micro-label {
-  font-size: 0.84rem;
+  font-size: 0.9375rem;
   color: var(--ink-muted);
 }
 
 .micro-value {
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--emerald-mint);
 }
@@ -1058,7 +1095,7 @@ strong {
   border: 1px solid var(--ink-border-strong);
   background: var(--ink-surface);
   color: var(--ink-muted);
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
@@ -1072,7 +1109,7 @@ strong {
 .ex-tab[aria-selected="true"] {
   background: var(--emerald-mint);
   border-color: var(--emerald-mint);
-  color: #06140e;
+  color: var(--on-emerald);
 }
 
 .studio-pair {
@@ -1105,7 +1142,7 @@ strong {
   padding: 13px 18px;
   background: var(--ink-surface);
   border-top: 1px solid var(--ink-border);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
 }
 
 .studio-meta strong {
@@ -1114,7 +1151,7 @@ strong {
 
 .studio-meta span {
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   color: var(--emerald-mint);
 }
 
@@ -1125,7 +1162,7 @@ strong {
   border: 1px solid var(--ink-border-strong);
   background: var(--ink-surface);
   color: var(--ink-text);
-  font-size: 0.86rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1178,11 +1215,11 @@ strong {
 }
 
 .goal-tile h3 {
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
 }
 
 .goal-tile p {
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
 }
 
 /* 14. Two-Column Manifesto (Coaches + Privacy) */
@@ -1232,7 +1269,7 @@ strong {
   cursor: pointer;
   padding: 20px 0;
   font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: var(--chalk-text);
   display: flex;
@@ -1272,7 +1309,7 @@ strong {
 }
 
 .faq-body p {
-  font-size: 0.98rem;
+  font-size: 1.0625rem;
 }
 
 /* 16. Ordered Process Timelines (How It Works & Pro) */
@@ -1304,7 +1341,7 @@ strong {
 
 .process-num {
   font-family: var(--font-mono);
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   color: var(--emerald-mint);
 }
@@ -1315,7 +1352,7 @@ strong {
 
 .process-title {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--ink-text);
 }
@@ -1364,7 +1401,7 @@ strong {
 .spec-table th {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
   color: var(--ink-text);
   background: rgba(255, 255, 255, 0.03);
 }
@@ -1386,7 +1423,7 @@ strong {
 
 .spec-table td {
   color: var(--ink-muted);
-  font-size: 0.96rem;
+  font-size: 0.9375rem;
 }
 
 .band-chalk .spec-table td {
@@ -1436,7 +1473,7 @@ strong {
 .tier-card.is-featured .btn-primary {
   background: var(--emerald-mint);
   border-color: var(--emerald-mint);
-  color: #06140e;
+  color: var(--on-emerald);
 }
 
 .tier-card.is-featured .btn-primary:hover {
@@ -1459,7 +1496,7 @@ strong {
 
 .tier-price small {
   font-family: var(--font-body);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--chalk-subtle);
@@ -1483,7 +1520,7 @@ strong {
   grid-template-columns: 18px minmax(0, 1fr);
   gap: 10px;
   align-items: start;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
 .tier-check {
@@ -1518,7 +1555,7 @@ strong {
   color: var(--ink-muted);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   cursor: pointer;
   transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
@@ -1559,12 +1596,12 @@ strong {
   border-radius: var(--radius-sm);
   border: 1px solid var(--ink-border);
   background: var(--ink-ground);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
 }
 
 .perm-state {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
 }
 
@@ -1597,7 +1634,7 @@ strong {
 }
 
 .callout-warn {
-  border-color: rgba(245, 158, 11, 0.5);
+  border-color: rgba(251, 191, 36, 0.36);
   background: var(--amber-tint-dark);
 }
 
@@ -1639,7 +1676,7 @@ strong {
   padding: 7px 10px;
   border-radius: 6px;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   color: var(--chalk-muted);
 }
 
@@ -1703,12 +1740,12 @@ strong {
 .band-chalk .contact-card.is-primary .btn-primary {
   background: var(--emerald-mint);
   border-color: var(--emerald-mint);
-  color: #06140e;
+  color: var(--on-emerald);
 }
 .band-chalk .contact-card.is-primary .btn-primary:hover {
   background: var(--emerald-hover);
   border-color: var(--emerald-hover);
-  color: #06140e;
+  color: var(--on-emerald);
 }
 
 .contact-actions {
@@ -1725,7 +1762,7 @@ strong {
   border: 1px solid var(--chalk-border-strong);
   background: transparent;
   color: var(--chalk-text);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1777,7 +1814,7 @@ strong {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
 }
 
 .post-date {
@@ -1791,7 +1828,7 @@ strong {
   border: 1px solid var(--chalk-border-strong);
   background: var(--chalk-ground);
   color: var(--chalk-text);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
 }
@@ -1811,7 +1848,7 @@ strong {
   align-items: center;
   padding-top: 12px;
   border-top: 1px solid var(--chalk-border);
-  font-size: 0.88rem;
+  font-size: 0.9375rem;
 }
 
 .blog-sidebar {
@@ -1858,7 +1895,7 @@ strong {
   border-radius: 6px;
   background: transparent;
   color: var(--chalk-muted);
-  font-size: 0.9rem;
+  font-size: 0.9375rem;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
@@ -1936,7 +1973,7 @@ strong {
 .footer-nav a {
   color: var(--ink-muted);
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.9375rem;
 }
 
 .footer-nav a:hover {
@@ -1952,7 +1989,7 @@ strong {
 }
 
 .footer-bottom p {
-  font-size: 0.86rem;
+  font-size: 0.9375rem;
   color: var(--ink-subtle);
   max-width: 72ch;
 }
@@ -2083,3 +2120,56 @@ strong {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================================
+   Content pages: places for media that is still to be made, clips, plain lists
+   ========================================================================== */
+.media-plan {
+  margin: 0;
+  padding: clamp(20px, 4vw, 36px);
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  min-height: 240px;
+  border: 2px dashed currentColor;
+  border-radius: var(--radius-lg);
+  color: var(--ink-muted);
+}
+.media-plan strong { font-size: 1.25rem; color: var(--ink-text); }
+.media-plan p { max-width: 68ch; }
+.media-plan figcaption { font-size: 0.9375rem; }
+.media-tag { font-family: "JetBrains Mono", monospace; font-size: 0.8125rem; color: var(--emerald-mint); }
+.band-chalk .media-plan { color: var(--chalk-muted); }
+.band-chalk .media-plan strong { color: var(--chalk-text); }
+.band-chalk .media-tag { color: var(--emerald-on-chalk); }
+
+.clip-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.clip-row video { width: 100%; height: auto; display: block; border-radius: var(--radius-md); }
+.media-note { font-size: 0.9375rem; }
+.shot img { display: block; width: min(100%, 340px); height: auto; border-radius: var(--radius-lg); }
+
+.plain-list { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; max-width: 72ch; }
+.jump { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; }
+main section[id] { scroll-margin-top: 80px; }
+main td a, main p a:not(.btn), .plain-list a, .jump a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-nav { flex-wrap: wrap; }
+
+@media (max-width: 1080px) {
+  .site-nav { display: none; }
+  .menu-toggle { display: inline-flex; }
+}
+@media (max-width: 600px) {
+  .clip-row { grid-template-columns: 1fr; }
+}
+
+/* The menu on a phone is longer than the screen, so it scrolls by itself */
+.mobile-drawer {
+  max-height: calc(100vh - 72px);
+  max-height: calc(100dvh - 72px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* The price itself in full text color; only the words behind it are softer */
+.tier-card p.tier-price { color: var(--chalk-text); }
+.band-chalk .tier-card.is-featured p.tier-price { color: var(--ink-text); }
