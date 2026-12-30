@@ -47,51 +47,51 @@
         carbs: { g: "215 g", pct: 54 },
         fat: { g: "78 g", pct: 74 },
         meals: [
-          ["Breakfast · Skyr & berry oats", "65 g oats · 250 g skyr"],
-          ["Lunch · Lemon herb chicken & quinoa", "160 g chicken · 70 g quinoa"],
-          ["Dinner · Baked salmon & green beans", "165 g salmon · 220 g veg"]
+          ["Breakfast, Skyr & berry oats", "65 g oats, 250 g skyr"],
+          ["Lunch, Lemon herb chicken & quinoa", "160 g chicken, 70 g quinoa"],
+          ["Dinner, Baked salmon & green beans", "165 g salmon, 220 g veg"]
         ]
       },
       upper: {
         kcal: "2,440",
         delta: "+260 kcal",
         isBase: false,
-        workout: "Upper Body · 18 sets logged (52 min)",
+        workout: "Upper Body, 18 sets logged (52 min)",
         protein: { g: "162 g", pct: 74 },
         carbs: { g: "272 g", pct: 71 },
         fat: { g: "78 g", pct: 74 },
         meals: [
-          ["Breakfast · Skyr & berry oats", "80 g oats · 260 g skyr"],
-          ["Lunch · Lemon herb chicken & quinoa", "175 g chicken · 95 g quinoa"],
-          ["Dinner · Baked salmon & green beans", "170 g salmon · 240 g veg"]
+          ["Breakfast, Skyr & berry oats", "80 g oats, 260 g skyr"],
+          ["Lunch, Lemon herb chicken & quinoa", "175 g chicken, 95 g quinoa"],
+          ["Dinner, Baked salmon & green beans", "170 g salmon, 240 g veg"]
         ]
       },
       legs: {
         kcal: "2,600",
         delta: "+420 kcal",
         isBase: false,
-        workout: "Heavy Leg Day · Squats, RDL & leg press",
+        workout: "Heavy Leg Day, Squats, RDL & leg press",
         protein: { g: "168 g", pct: 79 },
         carbs: { g: "306 g", pct: 84 },
         fat: { g: "78 g", pct: 74 },
         meals: [
-          ["Breakfast · Skyr & berry oats", "95 g oats · 280 g skyr"],
-          ["Lunch · Lemon herb chicken & quinoa", "185 g chicken · 115 g quinoa"],
-          ["Dinner · Baked salmon & roasted potatoes", "175 g salmon · 290 g potato"]
+          ["Breakfast, Skyr & berry oats", "95 g oats, 280 g skyr"],
+          ["Lunch, Lemon herb chicken & quinoa", "185 g chicken, 115 g quinoa"],
+          ["Dinner, Baked salmon & roasted potatoes", "175 g salmon, 290 g potato"]
         ]
       },
       run: {
         kcal: "2,720",
         delta: "+540 kcal",
         isBase: false,
-        workout: "Endurance · 60 min steady run logged",
+        workout: "Endurance, 60 min steady run logged",
         protein: { g: "160 g", pct: 72 },
         carbs: { g: "340 g", pct: 94 },
         fat: { g: "79 g", pct: 76 },
         meals: [
-          ["Breakfast · Skyr, oats & banana", "105 g oats · 1 banana"],
-          ["Lunch · Lemon herb chicken & rice", "175 g chicken · 130 g rice"],
-          ["Dinner · Baked salmon & roasted potatoes", "170 g salmon · 320 g potato"]
+          ["Breakfast, Skyr, oats & banana", "105 g oats, 1 banana"],
+          ["Lunch, Lemon herb chicken & rice", "175 g chicken, 130 g rice"],
+          ["Dinner, Baked salmon & roasted potatoes", "170 g salmon, 320 g potato"]
         ]
       }
     };
@@ -146,32 +146,32 @@
   if (ruleTester) {
     const rules = {
       default: {
-        status: "PASS · Original recipe kept",
+        status: "PASS: Original recipe kept",
         excluded: false,
         text: "Chicken pesto pasta with parmesan and pine nuts passes every active rule and scales directly to your daily protein and calorie target."
       },
       nut: {
-        status: "SWAPPED · Pine nuts replaced",
+        status: "SWAPPED: Pine nuts replaced",
         excluded: false,
         text: "Tree-nut allergy active: VITA swaps pine nuts for roasted pumpkin seeds and works out the nutrition again before sizing portions."
       },
       halal: {
-        status: "CHECKED · Non-halal ingredients filtered",
+        status: "CHECKED: Non-halal ingredients filtered",
         excluded: false,
         text: "Halal rule active: pork, gelatine, and wine sauces are blocked at ingredient level; chicken and pasta dishes stay. You buy the halal meat yourself."
       },
       coeliac: {
-        status: "SWAPPED · Gluten-free pasta used",
+        status: "SWAPPED: Gluten-free pasta used",
         excluded: false,
         text: "Coeliac rule active: wheat pasta is replaced with gluten-free pasta. You still check the packet. If a dish cannot be swapped cleanly, it is dropped."
       },
       airfryer: {
-        status: "ADAPTED · Oven step routed to air fryer",
+        status: "ADAPTED: Oven step routed to air fryer",
         excluded: false,
         text: "Only hob and air fryer selected in your kitchen profile: recipes that require a full oven are adapted or left out before your week is planned."
       },
       dairy: {
-        status: "EXCLUDED · Dish replaced in plan",
+        status: "EXCLUDED: Dish replaced in plan",
         excluded: true,
         text: "Milk allergy active: parmesan and cream cannot be swapped without breaking this dish, so VITA removes it completely and selects a dairy-free main instead."
       }
@@ -252,7 +252,7 @@
           vidMale.src = `assets/video/exercises/${id}_male.mp4`;
           vidMale.load();
         }
-        const label = `${info.equip} · ${info.muscle}`;
+        const label = `${info.equip}, ${info.muscle}`;
         if (muscleFemale) muscleFemale.textContent = label;
         if (muscleMale) muscleMale.textContent = label;
         syncPlayback();

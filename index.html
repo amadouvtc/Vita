@@ -32,11 +32,7 @@
         <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
         <a href="contact.html#access" class="btn btn-primary btn-sm">Get access</a>
         <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="17" y2="6"></line>
-            <line x1="3" y1="10" x2="17" y2="10"></line>
-            <line x1="3" y1="14" x2="17" y2="14"></line>
-          </svg>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.75h16"/><path d="M4 12h16"/><path d="M4 17.25h16"/></svg>
         </button>
       </div>
     </div>
@@ -64,28 +60,23 @@
   </header>
 
   <main id="main">
-    <!-- Opening Stage + Interactive Closed-Loop Instrument -->
+    <!-- 1. The promise -->
     <section class="band band-hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1>Your meals and your training, in one plan</h1>
-          <p class="lead">VITA works out what your body needs, plans meals you can really cook, and guides your training. When you train, your food target for the day follows.</p>
+          <p class="lead">Most apps do half the job: a calorie counter does not know that you trained, and a gym app does not know what you eat. VITA plans both. When you train, your food for the day follows.</p>
           <div class="btn-row">
             <a href="contact.html#access" class="btn btn-primary">Get access</a>
             <a href="how-it-works.html" class="btn btn-secondary">See how it works</a>
           </div>
-          <p class="hero-terms"><strong>One free day, then €7.99 a month.</strong> Cancel at any time. No card required for the free day.</p>
+          <p class="hero-terms"><strong>One free day, then €7.99 a month.</strong> Cancel at any time. No card for the free day.</p>
         </div>
 
         <div id="closedLoopDemo" class="loop-instrument" aria-label="Interactive sample showing how a workout changes daily food targets">
           <div class="loop-bar">
             <span class="loop-bar-title">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M13 5.5A5.5 5.5 0 0 0 3.3 4.2"></path>
-                <polyline points="2.5 2 3.2 4.5 5.7 3.8"></polyline>
-                <path d="M3 10.5a5.5 5.5 0 0 0 9.7 1.3"></path>
-                <polyline points="13.5 14 12.8 11.5 10.3 12.2"></polyline>
-              </svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.25 12h1.35M13.4 12h1.35"/><rect x="5.75" y="6.75" width="3" height="10.5" rx="1.5"/><rect x="15.25" y="6.75" width="3" height="10.5" rx="1.5"/><path d="M3 9.75v4.5M21 9.75v4.5"/></svg>
               Training changes today’s food target
             </span>
             <span class="loop-sample-note">Interactive sample day</span>
@@ -95,7 +86,7 @@
             <button type="button" class="loop-tab" role="tab" aria-selected="false" data-day="rest">Rest day</button>
             <button type="button" class="loop-tab" role="tab" aria-selected="false" data-day="upper">Upper body</button>
             <button type="button" class="loop-tab" role="tab" aria-selected="true" data-day="legs">Leg day</button>
-            <button type="button" class="loop-tab" role="tab" aria-selected="false" data-day="run">60m run</button>
+            <button type="button" class="loop-tab" role="tab" aria-selected="false" data-day="run">60 min run</button>
           </div>
 
           <div class="loop-body">
@@ -107,7 +98,7 @@
                   </div>
                   <span id="loopDelta" class="loop-delta">+420 kcal</span>
                 </div>
-                <p id="loopWorkout" class="loop-workout-line">Heavy Leg Day · Squats, RDL &amp; leg press</p>
+                <p id="loopWorkout" class="loop-workout-line">Heavy Leg Day, Squats, RDL &amp; leg press</p>
               </div>
 
               <div class="macro-bars">
@@ -135,272 +126,143 @@
               </div>
 
               <div id="loopMeals" class="loop-meals">
-                <div class="loop-meal-row"><span class="loop-meal-name">Breakfast · Skyr &amp; berry oats</span><span class="loop-meal-portion">95 g oats · 280 g skyr</span></div>
-                <div class="loop-meal-row"><span class="loop-meal-name">Lunch · Lemon herb chicken &amp; quinoa</span><span class="loop-meal-portion">185 g chicken · 115 g quinoa</span></div>
-                <div class="loop-meal-row"><span class="loop-meal-name">Dinner · Baked salmon &amp; roasted potatoes</span><span class="loop-meal-portion">175 g salmon · 290 g potato</span></div>
+                <div class="loop-meal-row"><span class="loop-meal-name">Breakfast, Skyr &amp; berry oats</span><span class="loop-meal-portion">95 g oats, 280 g skyr</span></div>
+                <div class="loop-meal-row"><span class="loop-meal-name">Lunch, Lemon herb chicken &amp; quinoa</span><span class="loop-meal-portion">185 g chicken, 115 g quinoa</span></div>
+                <div class="loop-meal-row"><span class="loop-meal-name">Dinner, Baked salmon &amp; roasted potatoes</span><span class="loop-meal-portion">175 g salmon, 290 g potato</span></div>
               </div>
             </div>
 
             <div class="loop-screen-col">
-              <img src="assets/app/app-kitchen.jpg" width="585" height="772" alt="The Kitchen screen in the VITA app showing calories left today, protein, carbs, fat, pantry, groceries and eating out">
+              <img src="assets/app/app-today.jpg" width="640" height="1385" alt="The Today page of the VITA app: the next meal, the calories, protein, carbs and fat that are left, and breakfast ticked as eaten">
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Full-Bleed Cinema Film -->
-    <section class="band band-ink-soft">
+    <!-- 2. Food, with vitamins -->
+    <section id="food" class="band band-chalk">
       <div class="wrap stack-lg">
-        <div class="section-head-split">
-          <h2>Most apps do half the job</h2>
-          <p class="lead">A calorie counter does not know that you trained legs this morning. A gym app does not know what is in your fridge. So you do the thinking in between, every day. VITA does that part for you.</p>
-        </div>
-
-        <div class="cinema-frame">
-          <video controls muted playsinline preload="metadata" width="1920" height="1080" poster="assets/video/first-day.jpg" aria-label="Your first day with VITA: a 40 second film without sound, from the morning plan to breakfast, a workout and dinner">
-            <source src="assets/video/first-day.mp4" type="video/mp4">
-            <a href="assets/video/first-day.mp4">Watch the 40-second film</a>
-          </video>
-          <div class="cinema-caption">
-            <span><strong>Your first day with VITA</strong> — Morning plan, real breakfast, logged workout, updated dinner target.</span>
-            <span class="mono">00:40 · No sound needed</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="everything" class="band band-chalk">
-      <div class="wrap stack-lg">
-        <div class="section-head">
-          <h2>Everything in one place</h2>
-          <p class="lead">Four parts that know about each other.</p>
-        </div>
-        <div class="ledger-list">
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 10.5 8.5 14.5 15.5 6"/></svg></div>
-            <div>
-              <h3>Food</h3>
-              <p>Meals for up to 14 days, cooking steps, groceries, pantry, eating out, 17 vitamins and minerals. <a href="food.html">See the food part</a></p>
-            </div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 10.5 8.5 14.5 15.5 6"/></svg></div>
-            <div>
-              <h3>Training</h3>
-              <p>Ready plans, your own routines, exercise clips, weights that go up with a reason, muscles and recovery. <a href="training.html">See the training part</a></p>
-            </div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 10.5 8.5 14.5 15.5 6"/></svg></div>
-            <div>
-              <h3>Progress</h3>
-              <p>Weight, measurements, lifts, reports, and a story of your year. <a href="progress.html">See the progress part</a></p>
-            </div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 10.5 8.5 14.5 15.5 6"/></svg></div>
-            <div>
-              <h3>People</h3>
-              <p>Your family, your coach, your nutritionist and your cook. <a href="family.html">Family</a> · <a href="pro.html">Professionals</a></p>
-            </div>
-          </div>
-        </div>
-        <p><a href="features.html">The full list of everything VITA does</a></p>
-      </div>
-    </section>
-
-    <!-- Mineral-Chalk Band: Food That Fits You (Sticky Rule Tester + Editorial Ledger) -->
-    <section class="band band-chalk">
-      <div class="wrap editorial-split">
-        <div class="editorial-sticky">
+        <div class="showcase-split">
           <div class="stack">
             <h2>Food that fits you</h2>
-            <p class="lead">Every meal passes your dietary, allergy, and kitchen rules first. Your preferences come right after. Nothing is guessed by a chatbot.</p>
+            <p class="lead">VITA plans two to six meals a day, with your portions in grams. Your food rules and allergies always come first, your taste comes right after.</p>
+            <ul class="tick-list">
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span>If one ingredient does not suit you, VITA swaps it. If that is not possible, you do not get the recipe.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span>One grocery list, without the food you already have at home.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span>Cooking step by step, with timers, for the appliances you own.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span>Swap any meal. Eat out, and VITA can change the days after it.</span></li>
+            </ul>
+            <div class="btn-row">
+              <a href="food.html" class="btn btn-secondary">Everything about food</a>
+            </div>
           </div>
-
-          <div id="foodRuleTester" class="rule-tester">
-            <div class="rule-tester-head">
-              <span class="rule-tester-title">Try a food rule on a sample dish</span>
-              <span class="rule-tester-tag">Sample check</span>
-            </div>
-            <div class="rule-chips" role="group" aria-label="Test dietary and kitchen rules">
-              <button type="button" class="rule-chip" aria-pressed="true" data-rule="default">No restrictions</button>
-              <button type="button" class="rule-chip" aria-pressed="false" data-rule="nut">Tree-nut allergy</button>
-              <button type="button" class="rule-chip" aria-pressed="false" data-rule="halal">Halal</button>
-              <button type="button" class="rule-chip" aria-pressed="false" data-rule="coeliac">Coeliac</button>
-              <button type="button" class="rule-chip" aria-pressed="false" data-rule="airfryer">Air fryer only</button>
-              <button type="button" class="rule-chip" aria-pressed="false" data-rule="dairy">Milk allergy</button>
-            </div>
-            <div class="rule-result" aria-live="polite">
-              <span id="ruleStatus" class="rule-status">PASS · Original recipe kept</span>
-              <p id="ruleText">Chicken pesto pasta with parmesan and pine nuts passes every active rule and scales directly to your daily protein and calorie target.</p>
-            </div>
+          <div class="device-stage">
+            <img src="assets/app/app-week.jpg" width="640" height="1385" loading="lazy" alt="The Plan page of the VITA app: the days of the week, and today with four meals, their calories and a workout">
           </div>
         </div>
 
-        <div class="ledger-list">
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="13" rx="2"/><line x1="3" y1="8.5" x2="17" y2="8.5"/><line x1="7" y1="2.5" x2="7" y2="5.5"/><line x1="13" y1="2.5" x2="13" y2="5.5"/></svg>
-            </div>
-            <div>
-              <h3>Meals planned for you</h3>
-              <p>Two to six meals a day, planned up to 14 days ahead from a large collection of recipes. Every portion is sized to your own calories, protein, carbs, and fat.</p>
-            </div>
+        <div id="foodRuleTester" class="rule-tester">
+          <div class="rule-tester-head">
+            <span class="rule-tester-title">Try a food rule on a sample dish</span>
+            <span class="rule-tester-tag">Sample check</span>
           </div>
-
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.5L4 5v5c0 4 2.6 6.8 6 8 3.4-1.2 6-4 6-8V5l-6-2.5z"/><polyline points="7.5 10.2 9.3 12 13 8.3"/></svg>
-            </div>
-            <div>
-              <h3>Rules that are kept</h3>
-              <p>Vegetarian, vegan, pescatarian, halal or kosher, the 14 main allergens, coeliac disease, and your dislikes. If one ingredient does not suit you, VITA swaps it. If that is not possible, you do not get the recipe.</p>
-            </div>
+          <div class="rule-chips" role="group" aria-label="Test dietary and kitchen rules">
+            <button type="button" class="rule-chip" aria-pressed="true" data-rule="default">No restrictions</button>
+            <button type="button" class="rule-chip" aria-pressed="false" data-rule="nut">Tree-nut allergy</button>
+            <button type="button" class="rule-chip" aria-pressed="false" data-rule="halal">Halal</button>
+            <button type="button" class="rule-chip" aria-pressed="false" data-rule="coeliac">Coeliac</button>
+            <button type="button" class="rule-chip" aria-pressed="false" data-rule="airfryer">Air fryer only</button>
+            <button type="button" class="rule-chip" aria-pressed="false" data-rule="dairy">Milk allergy</button>
           </div>
-
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12l-1 10.5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 5 16.5L4 6z"/><path d="M7.5 6V4.5a2.5 2.5 0 0 1 5 0V6"/></svg>
-            </div>
-            <div>
-              <h3>Shopping without guessing</h3>
-              <p>You get one grocery list for 3, 5, 7, or 14 days, grouped clearly by aisle. What you already have in your pantry is taken off the list automatically.</p>
-            </div>
+          <div class="rule-result" aria-live="polite">
+            <span id="ruleStatus" class="rule-status">PASS: Original recipe kept</span>
+            <p id="ruleText">Chicken pesto pasta with parmesan and pine nuts passes every active rule and scales directly to your daily protein and calorie target.</p>
           </div>
+        </div>
 
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="11" r="6"/><polyline points="10 8 10 11 12.2 12.2"/><line x1="8" y1="2.5" x2="12" y2="2.5"/></svg>
-            </div>
-            <div>
-              <h3>Cooking step by step</h3>
-              <p>Clear guided steps with built-in timers. Tell VITA what is in your kitchen — such as an oven, hob, or air fryer — and it plans for the equipment you own.</p>
-            </div>
+        <div class="showcase-split is-reversed">
+          <div class="stack">
+            <h3 class="big">17 vitamins and minerals, every day</h3>
+            <p class="lead">You see how much your food gives you, and how much you need. From iron and magnesium to vitamin D and omega-3.</p>
+            <p>If your food alone does not cover something, VITA says which one and why. It never names a brand. The food values come from CIQUAL, the public food table of France, with 3,483 foods. <a href="science.html">See all sources</a>.</p>
           </div>
-
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="14 3 17 6 14 9"/><path d="M3 10V9a3 3 0 0 1 3-3h11"/><polyline points="6 17 3 14 6 11"/><path d="M17 10v1a3 3 0 0 1-3 3H3"/></svg>
-            </div>
-            <div>
-              <h3>Room for real life</h3>
-              <p>Swap any meal you do not feel like. Log a restaurant meal and VITA rebalances the rest of your day. You can also add your own custom recipes with full nutrition.</p>
-            </div>
-          </div>
-
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13"/><path d="M6.5 6.5h7"/><path d="M8.5 13.5h3"/></svg>
-            </div>
-            <div>
-              <h3>It learns your taste</h3>
-              <p>Pick the cuisines you love, block the ones you avoid, and tell VITA which ingredients or dishes you want to see more often — or never again.</p>
-            </div>
+          <div class="device-stage">
+            <img src="assets/app/app-vitamins.jpg" width="640" height="1300" loading="lazy" alt="Vitamins and minerals in the VITA app, each with the amount from food and the amount for the day">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Obsidian Band: More Than Calories -->
-    <section class="band band-ink">
-      <div class="wrap showcase-split">
-        <div class="device-stage">
-          <img src="assets/app/app-vitamins.jpg" width="585" height="845" loading="lazy" alt="Vitamins and minerals in the VITA app: vitamin B12, vitamin D, folate, iron, calcium and magnesium, each with the amount eaten and the daily target">
+    <!-- 3. Training, with the man and the woman -->
+    <section id="training" class="band band-ink-soft">
+      <div class="wrap stack-lg">
+        <div class="showcase-split">
+          <div class="stack">
+            <h2>Training that counts</h2>
+            <p class="lead">Start with a ready plan, or build your own from more than 5,000 exercises, for the gym or for home.</p>
+            <ul class="tick-list">
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span>Your last weights are filled in. You tick off the sets, and the break timer runs by itself.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span>When the weight goes up, VITA says why.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span>You see which muscles you trained and which still need rest.</span></li>
+            </ul>
+            <p><strong>Every workout you log changes your food for that day.</strong></p>
+            <div class="btn-row">
+              <a href="training.html" class="btn btn-secondary">Everything about training</a>
+            </div>
+          </div>
+          <div class="device-stage">
+            <img src="assets/app/app-workout.jpg" width="640" height="1385" loading="lazy" alt="A workout in the VITA app: two sets of bench press are done, the third set is next, last time's weight stands below and the break timer runs">
+          </div>
         </div>
 
-        <div class="stack">
-          <h2>More than calories</h2>
-          <p class="lead">VITA follows 17 vitamins, minerals, and essential nutrients — from iron and magnesium to vitamin D and omega-3. You see how much your food gives you and how much you need.</p>
-          <p>When your food alone does not cover something, VITA tells you which nutrient and why. It names the vitamin or mineral, never a sponsor brand. It also guards the upper side: limiting high-mercury fish and excess vitamin A across the week.</p>
-          <p>The food values come from <strong>CIQUAL</strong>, the food table of ANSES (the French food safety agency), with <strong>3,483 foods</strong>. <a href="science.html">See all sources</a>.</p>
-
-          <div class="micro-table" aria-label="Examples of tracked nutrients and weekly caps">
-            <div class="micro-cell">
-              <span class="micro-label">Tracked nutrients</span>
-              <span class="micro-value">17 daily</span>
+        <div class="studio-shell" id="exerciseStudio">
+          <div class="section-head-split">
+            <h3 class="big">Exercises shown by a man and a woman</h3>
+            <p class="lead">These are our own 3D clips: one full movement from start to finish, and the working muscles light up. The first 22 exercises are in the app. More are being made.</p>
+          </div>
+  
+          <div class="studio-controls">
+            <div class="exercise-tabs" role="tablist" aria-label="Select an exercise demonstration">
+              <button type="button" class="ex-tab" role="tab" aria-selected="true" data-ex="0043">Barbell back squat</button>
+              <button type="button" class="ex-tab" role="tab" aria-selected="false" data-ex="0025">Bench press</button>
+              <button type="button" class="ex-tab" role="tab" aria-selected="false" data-ex="0032">Deadlift</button>
+              <button type="button" class="ex-tab" role="tab" aria-selected="false" data-ex="2330">Lat pulldown</button>
             </div>
-            <div class="micro-cell">
-              <span class="micro-label">ANSES CIQUAL foods</span>
-              <span class="micro-value">3,483</span>
-            </div>
-            <div class="micro-cell is-cap">
-              <span class="micro-label">Weekly safety caps</span>
-              <span class="micro-value">Mercury · Vit A</span>
-            </div>
+            <button type="button" id="studioPlayToggle" class="studio-playback-btn" aria-pressed="false">Pause videos</button>
+          </div>
+  
+          <div class="studio-pair">
+            <figure class="studio-card" style="margin:0;">
+              <video id="studioFemaleVideo" autoplay muted loop playsinline preload="metadata" aria-label="Female model demonstrating the selected exercise">
+                <source src="assets/video/exercises/0043_female.mp4" type="video/mp4">
+              </video>
+              <figcaption class="studio-meta">
+                <strong>Woman demonstration</strong>
+                <span id="studioFemaleMeta">Barbell, Quads &amp; glutes</span>
+              </figcaption>
+            </figure>
+  
+            <figure class="studio-card" style="margin:0;">
+              <video id="studioMaleVideo" autoplay muted loop playsinline preload="metadata" aria-label="Male model demonstrating the selected exercise">
+                <source src="assets/video/exercises/0043_male.mp4" type="video/mp4">
+              </video>
+              <figcaption class="studio-meta">
+                <strong>Man demonstration</strong>
+                <span id="studioMaleMeta">Barbell, Quads &amp; glutes</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Mineral-Chalk Band: Training That Counts -->
-    <section class="band band-chalk">
-      <div class="wrap showcase-split">
-        <div class="stack">
-          <h2>Training that counts</h2>
-          <p class="lead">Start with one of six ready plans, from two days a week to heavy basics or training at home, or build your own routine from more than 5,000 exercises, on fixed days or in turns.</p>
-          <p>During the workout you tick off sets, weight, repetitions, and reps in reserve while an automatic rest timer paces your session. Afterwards, VITA shows which muscles you trained and which still need recovery.</p>
-          <p><strong>Every workout you log changes your food target for that day.</strong> A hard leg day gives you more to eat than a rest day on the sofa.</p>
-          <div class="btn-row">
-            <a href="training.html" class="btn btn-secondary">Everything about training</a>
-          </div>
-        </div>
-
-        <div class="device-stage">
-          <img src="assets/app/app-training.jpg" width="585" height="1110" loading="lazy" alt="The training plan in the VITA app showing a four-day week and today's workout with the muscles it trains">
-        </div>
-      </div>
-    </section>
-
-    <!-- Obsidian Interactive Studio: Exercises Shown by a Man and a Woman -->
-    <section class="band band-ink-soft">
-      <div class="wrap studio-shell" id="exerciseStudio">
-        <div class="section-head-split">
-          <h2>Exercises shown by a man and a woman</h2>
-          <p class="lead">These are our own 3D clips: one full movement from start to finish, and the working muscles light up. The first 22 exercises are in the app. More are being made.</p>
-        </div>
-
-        <div class="studio-controls">
-          <div class="exercise-tabs" role="tablist" aria-label="Select an exercise demonstration">
-            <button type="button" class="ex-tab" role="tab" aria-selected="true" data-ex="0043">Barbell back squat</button>
-            <button type="button" class="ex-tab" role="tab" aria-selected="false" data-ex="0025">Bench press</button>
-            <button type="button" class="ex-tab" role="tab" aria-selected="false" data-ex="0032">Deadlift</button>
-            <button type="button" class="ex-tab" role="tab" aria-selected="false" data-ex="2330">Lat pulldown</button>
-          </div>
-          <button type="button" id="studioPlayToggle" class="studio-playback-btn" aria-pressed="false">Pause videos</button>
-        </div>
-
-        <div class="studio-pair">
-          <figure class="studio-card" style="margin:0;">
-            <video id="studioFemaleVideo" autoplay muted loop playsinline preload="metadata" aria-label="Female model demonstrating the selected exercise">
-              <source src="assets/video/exercises/0043_female.mp4" type="video/mp4">
-            </video>
-            <figcaption class="studio-meta">
-              <strong>Woman demonstration</strong>
-              <span id="studioFemaleMeta">Barbell · Quads &amp; glutes</span>
-            </figcaption>
-          </figure>
-
-          <figure class="studio-card" style="margin:0;">
-            <video id="studioMaleVideo" autoplay muted loop playsinline preload="metadata" aria-label="Male model demonstrating the selected exercise">
-              <source src="assets/video/exercises/0043_male.mp4" type="video/mp4">
-            </video>
-            <figcaption class="studio-meta">
-              <strong>Man demonstration</strong>
-              <span id="studioMaleMeta">Barbell · Quads &amp; glutes</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mineral-Chalk Band: A Goal With Honest Limits -->
-    <section class="band band-chalk">
+    <!-- 4. A goal with honest limits -->
+    <section id="goal" class="band band-chalk">
       <div class="wrap stack-lg">
         <div class="section-head-split">
           <h2>A goal with honest limits</h2>
-          <p class="lead">VITA calculates how long your goal takes. If your target date requires an unsafe deficit, it tells you upfront instead of handing you a crash diet.</p>
+          <p class="lead">VITA works out how long your goal takes. If your date is too soon to be safe, it says so before you start.</p>
         </div>
 
         <div class="guardrail-strip" aria-label="Hard safety limits">
@@ -421,140 +283,82 @@
           </div>
         </div>
 
-        <div class="goals-grid" aria-label="Some of the goals">
-          <div class="goal-tile"><h3>Lose fat</h3><p>Controlled deficit sized to your activity and training days.</p></div>
-          <div class="goal-tile"><h3>Stay where you are</h3><p>Steady maintenance while keeping protein and micronutrients on target.</p></div>
-          <div class="goal-tile"><h3>Recomposition</h3><p>Build muscle while losing fat with high-protein pacing.</p></div>
-          <div class="goal-tile"><h3>Gain muscle slowly</h3><p>Measured surplus that fuels progressive overload without excess gain.</p></div>
-          <div class="goal-tile"><h3>Get stronger</h3><p>Support heavy barbell blocks with structured lifts and fuel.</p></div>
-          <div class="goal-tile"><h3>Train for endurance</h3><p>Scale carbohydrates automatically around longer cardio sessions.</p></div>
-        </div>
-
-        <p>Track your progress with body weight, body fat, 14 body measurements, lift history, and your training streak. <a href="progress.html">Everything about progress</a> · <a href="safety.html">All safety limits</a></p>
+        <p>Lose fat, stay where you are, build muscle, get stronger or train for endurance. <a href="progress.html#goal">See the goals</a> or <a href="safety.html">all safety limits</a>.</p>
       </div>
     </section>
 
-    <section id="ecosystem" class="band band-ink-soft">
-      <div class="wrap stack-lg">
-        <div class="section-head">
-          <h2>Not alone, if you do not want to be</h2>
-          <p class="lead">The same plan can be shared. You decide with whom, and what they may see or change.</p>
+    <!-- 5. Families and professionals -->
+    <section id="people" class="band band-ink-soft">
+      <div class="wrap showcase-split">
+        <div class="stack">
+          <h2>For families and professionals</h2>
+          <p class="lead">Share your plan if you want to. You decide with whom, and what they may see or change.</p>
+          <div class="ledger-list">
+            <div class="ledger-item">
+              <div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.25" cy="8.25" r="3"/><path d="M3.75 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.25" r="2.25"/><path d="M16.5 14.5a4 4 0 0 1 3.75 4.25"/></svg></div>
+              <div>
+                <h3>Your family</h3>
+                <p>One dish for everybody. VITA checks everybody's allergies and tells each person which part of the pot is theirs. <a href="family.html">VITA Family</a></p>
+              </div>
+            </div>
+            <div class="ledger-item">
+              <div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.25" width="13" height="15" rx="2.5" fill="currentColor" fill-opacity="0.20" stroke="none"/><path d="M9.25 5.25H7.75A2.25 2.25 0 0 0 5.5 7.5v10.5a2.25 2.25 0 0 0 2.25 2.25h8.5a2.25 2.25 0 0 0 2.25-2.25V7.5a2.25 2.25 0 0 0-2.25-2.25h-1.5"/><rect x="9.25" y="3.5" width="5.5" height="3.25" rx="1.25"/><path d="M9.25 13l2 2 3.75-4"/></svg></div>
+              <div>
+                <h3>Your coach</h3>
+                <p>Sees your workouts and changes your training plan. <a href="pro.html#coach">What a coach can do</a></p>
+              </div>
+            </div>
+            <div class="ledger-item">
+              <div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.25c3.5 0 6.5 2.75 6.5 7s-2.75 7.5-6.5 7.5-6.5-3.25-6.5-7.5 3-7 6.5-7Z" fill="currentColor" fill-opacity="0.22" stroke="none"/><path d="M12 5.25c3.5 0 6.5 2.75 6.5 7s-2.75 7.5-6.5 7.5-6.5-3.25-6.5-7.5 3-7 6.5-7Z"/><path d="M12 5.25c0-1.5 1.25-2.5 2.75-2.5"/><path d="M12 10.25v4.5M9.75 12.5h4.5"/></svg></div>
+              <div>
+                <h3>Your nutritionist</h3>
+                <p>Sets your calories, protein and vitamins, and takes foods off your list. <a href="pro.html#nutritionist">What a nutritionist can do</a></p>
+              </div>
+            </div>
+            <div class="ledger-item">
+              <div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 13.5a3.5 3.5 0 0 1-.25-6.85A4.25 4.25 0 0 1 12 4a4.25 4.25 0 0 1 5.75 2.65 3.5 3.5 0 0 1-.25 6.85V18h-11v-4.5Z" fill="currentColor" fill-opacity="0.22" stroke="none"/><path d="M6.5 13.5a3.5 3.5 0 0 1-.25-6.85A4.25 4.25 0 0 1 12 4a4.25 4.25 0 0 1 5.75 2.65 3.5 3.5 0 0 1-.25 6.85V18h-11v-4.5Z"/><path d="M6.5 18h11v2h-11v-2Z"/></svg></div>
+              <div>
+                <h3>Your cook</h3>
+                <p>Sees your dishes and your allergies, picks other dishes and writes recipes for you. <a href="pro.html#cooks">What a cook can do</a></p>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="ledger-list">
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 10.5 8.5 14.5 15.5 6"/></svg></div>
-            <div>
-              <h3>Your family</h3>
-              <p>Cook one dish for everybody. VITA checks everybody's allergies and tells each person which part of the pot is theirs. One shopping list. <a href="family.html">VITA Family</a></p>
-            </div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 10.5 8.5 14.5 15.5 6"/></svg></div>
-            <div>
-              <h3>Your coach</h3>
-              <p>Sees your workouts and changes your training plan. <a href="pro.html#coach">What a coach can do</a></p>
-            </div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 10.5 8.5 14.5 15.5 6"/></svg></div>
-            <div>
-              <h3>Your nutritionist</h3>
-              <p>Sets your calories, protein and vitamins, takes foods off your list and gives you recipes. <a href="pro.html#nutritionist">What a nutritionist can do</a></p>
-            </div>
-          </div>
-          <div class="ledger-item">
-            <div class="ledger-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4.5 10.5 8.5 14.5 15.5 6"/></svg></div>
-            <div>
-              <h3>Your cook</h3>
-              <p>Sees the dishes, the changed ingredients and your allergies, picks other dishes and writes recipes for you. <a href="pro.html#cooks">What a cook can do</a></p>
-            </div>
-          </div>
+        <div class="device-stage">
+          <img src="assets/app/app-family.jpg" width="640" height="1385" loading="lazy" alt="Family meals in the VITA app: one dinner for two people, with the part of the pot for each of them">
         </div>
-        <figure class="media-plan" data-media="V-HOME-1">
-          <span class="media-tag">Video to come · V-HOME-1</span>
-          <strong>One plan, many people</strong>
-          <p>One phone in the middle. Around it, one after the other: a family at a table, a coach in a gym, a nutritionist at a desk, a cook in a kitchen. A line of light joins them.</p>
-          <figcaption>25 seconds, wide, no sound needed</figcaption>
-        </figure>
       </div>
     </section>
 
-    <section id="science" class="band band-chalk">
+    <!-- 6. What it costs. The numbers are those of pricing.html: change both together -->
+    <section id="prices" class="band band-chalk">
       <div class="wrap stack-lg">
         <div class="section-head">
-          <h2>We do not guess</h2>
-          <p class="lead">Behind each number there is a public table, an official limit or a published study. Or we say that it is our own choice.</p>
+          <h2>What it costs</h2>
+          <p class="lead">One free day to try everything. Cancel at any time.</p>
         </div>
-        <div class="guardrail-strip">
-          <div class="guardrail-cell">
-            <span class="guardrail-figure">3,483</span>
-            <h3>Foods from an official table</h3>
-            <p>CIQUAL 2025, from the French food safety agency ANSES.</p>
-          </div>
-          <div class="guardrail-cell">
-            <span class="guardrail-figure">17</span>
-            <h3>Vitamins and minerals</h3>
-            <p>With daily targets and safe limits from EFSA, the food safety authority of the European Union.</p>
-          </div>
-          <div class="guardrail-cell">
-            <span class="guardrail-figure">30+</span>
-            <h3>Training studies with links</h3>
-            <p>About muscles, recovery, breaks, strength and the energy of a workout.</p>
-          </div>
-        </div>
+        <ul class="price-lines">
+          <li><strong>Vita</strong><span>The whole app, for one person</span><b>€7.99 <small>a month</small></b></li>
+          <li><strong>Vita Family</strong><span>For each extra person at your table</span><b>€5.99 <small>a month</small></b></li>
+          <li><strong>Vita Pro</strong><span>For professionals, up to 5 clients</span><b>€24.99 <small>a month</small></b></li>
+          <li><strong>Vita Ultra</strong><span>For professionals, up to 50 clients</span><b>€57.99 <small>a month</small></b></li>
+          <li><strong>Vita Enterprise</strong><span>For gyms, clinics and companies</span><b><small>from</small> €127 <small>a month</small></b></li>
+        </ul>
         <div class="btn-row">
-          <a href="science.html" class="btn btn-primary">See every source</a>
-          <a href="safety.html" class="btn btn-secondary">Our safety limits</a>
+          <a href="pricing.html" class="btn btn-secondary">Prices by the month and by the year</a>
         </div>
       </div>
     </section>
 
-    <section id="next" class="band band-ink">
-      <div class="wrap stack-lg">
-        <div class="section-head">
-          <h2>What comes next</h2>
-        </div>
-        <p>Speaking to VITA, apps for iPhone and Android, and more exercise clips. We do not give dates. <a href="features.html#next">See what is planned</a>.</p>
-      </div>
-    </section>
-
-
-    <!-- Obsidian Manifesto: Coaches & Privacy -->
-    <section class="band band-ink">
-      <div class="wrap">
-        <div class="manifesto-grid">
-          <div class="manifesto-col">
-            <div class="stack">
-              <h2>You decide who sees what</h2>
-              <p>Invite a coach, a nutritionist, or a cook with a 10-minute one-time code. You choose what each one sees, and if they may change something: no, ask me first, or yes, straight away. You can take changes back and stop sharing at any moment.</p>
-            </div>
-            <div>
-              <a href="pro.html" class="btn btn-secondary">For coaches, nutritionists and cooks</a>
-            </div>
-          </div>
-
-          <div class="manifesto-col">
-            <div class="stack">
-              <h2>Your data is yours</h2>
-              <p>Your plans and logs live securely on the VITA server so nothing is lost when you change phones. We do not sell your data and we show zero advertising. Download a full copy or delete your account directly inside the app.</p>
-            </div>
-            <div>
-              <a href="privacy.html" class="btn btn-secondary">Read how we handle your data</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Mineral-Chalk Band: Questions People Ask -->
-    <section class="band band-chalk">
+    <!-- 7. Questions people ask -->
+    <section id="questions" class="band band-ink">
       <div class="wrap stack-lg">
         <h2>Questions people ask</h2>
         <div class="faq-list">
           <details>
             <summary>
               <span>Where can I get the app?</span>
-              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg class="faq-plus" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v5.25M12 13.75V19"/><path d="M5 12h14"/></svg>
             </summary>
             <div class="faq-body">
               <p>VITA runs in the browser of your phone or computer. It is not in the App Store or on Google Play yet. We let people in step by step. <a href="contact.html#access">Write to us</a> and we will tell you how to start.</p>
@@ -564,7 +368,7 @@
           <details>
             <summary>
               <span>Do I need a gym?</span>
-              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg class="faq-plus" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v5.25M12 13.75V19"/><path d="M5 12h14"/></svg>
             </summary>
             <div class="faq-body">
               <p>No. You can use VITA purely for food, or train at home and select exercises that fit the equipment you have.</p>
@@ -574,7 +378,7 @@
           <details>
             <summary>
               <span>Does VITA work without internet?</span>
-              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg class="faq-plus" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v5.25M12 13.75V19"/><path d="M5 12h14"/></svg>
             </summary>
             <div class="faq-body">
               <p>Partly. VITA opens with your last known day, and workouts, weigh-ins and eaten meals are kept and sent later. For everything else you need internet.</p>
@@ -584,7 +388,7 @@
           <details>
             <summary>
               <span>Is VITA made with AI?</span>
-              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg class="faq-plus" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v5.25M12 13.75V19"/><path d="M5 12h14"/></svg>
             </summary>
             <div class="faq-body">
               <p>Your meal plan is not generated by a chatbot. It is worked out with fixed rules and public CIQUAL food data, so the same facts always give the same sums. <a href="how-it-works.html">Here is how</a>.</p>
@@ -594,20 +398,10 @@
           <details>
             <summary>
               <span>Who should not use VITA?</span>
-              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <svg class="faq-plus" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v5.25M12 13.75V19"/><path d="M5 12h14"/></svg>
             </summary>
             <div class="faq-body">
               <p>VITA is built for healthy adults aged 18 and over. If you are pregnant, or have a medical condition that affects what you may eat, ask your doctor or dietitian first.</p>
-            </div>
-          </details>
-
-          <details>
-            <summary>
-              <span>Which language does the app speak?</span>
-              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            </summary>
-            <div class="faq-body">
-              <p>English for now.</p>
             </div>
           </details>
         </div>
@@ -615,16 +409,15 @@
       </div>
     </section>
 
-    <!-- Obsidian Closing CTA -->
-    <section class="band band-ink">
+    <!-- 8. Get access -->
+    <section class="band band-ink-soft">
       <div class="wrap close-cta">
         <div class="stack">
           <h2>One plan for the kitchen and the gym</h2>
-          <p class="lead">Try everything free for one full day — no card required. Then €7.99 a month, cancel at any time.</p>
+          <p class="lead">Write to us, and we tell you how to start. We let people in step by step.</p>
         </div>
         <div class="btn-row">
           <a href="contact.html#access" class="btn btn-primary">Get access</a>
-          <a href="pricing.html" class="btn btn-secondary">See prices</a>
         </div>
       </div>
     </section>

@@ -53,7 +53,7 @@ VITA unifies meal planning, micronutrient tracking, grocery lists, and strength/
 - `assets/video/first-day.mp4` + `assets/video/first-day.jpg` — 40-second Blender OptiX film ("Your first day with VITA").
 - `website_videos/video2/vita_in_two_minutes_v2_1080p.mp4` (in `Vita_device`) — 2-minute narrated motion-graphic explainer ("VITA in two minutes").
 - `exercise_video_sample/app_media/*_{male,female}.mp4` (in `Vita_device`) — real looping Blender 3D exercise demonstrations (man & woman with anatomical muscle glow).
-- `assets/app/app-kitchen.jpg`, `assets/app/app-vitamins.jpg`, `assets/app/app-training.jpg` — real VITA mobile app screenshots.
+- `assets/app/*.jpg` — real pictures of the app and of the page for professionals (30 December 2026), with made-up people and our own dishes, no recipe photos.
 - `blog/` — 48 weekly public engineering build logs.
 - **Absences not to fabricate:** No App Store / Google Play download links yet; no customer testimonials or review ratings; no live coach-portal video recording yet (keep honest note on `pro.html`).
 
