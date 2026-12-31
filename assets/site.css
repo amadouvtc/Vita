@@ -2229,3 +2229,108 @@ main a[href^="http"]:not([href*="vitadevices.com"])::after {
   .price-lines li { grid-template-columns: minmax(0, 1fr) auto; }
   .price-lines span { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* ==========================================================================
+   Say it or snap it, 31 December 2026
+   ========================================================================== */
+.soon-tag { justify-self: start; display: inline-block; padding: 4px 12px; border: 1px solid var(--amber); border-radius: var(--radius-pill); color: var(--amber); font-size: 0.875rem; font-weight: 600; }
+.band-chalk .soon-tag { border-color: var(--amber-on-chalk); color: var(--amber-on-chalk); }
+.media-plan.is-photo { min-height: 0; padding: 20px; aspect-ratio: 4 / 3; }
+.media-plan.is-photo strong { font-size: 1rem; }
+
+.say-demo { background: var(--chalk-surface); border: 1px solid var(--chalk-border); border-radius: var(--radius-md); padding: 24px; display: grid; gap: 16px; box-shadow: var(--shadow-chalk); }
+.say-answer { padding-top: 16px; border-top: 1px solid var(--chalk-border); display: grid; gap: 8px; min-height: 124px; align-content: start; }
+.say-answer p { font-size: 1.125rem; color: var(--chalk-text); max-width: 60ch; }
+.say-answer .say-why { font-size: 0.9375rem; color: var(--chalk-muted); }
+
+.quick-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.quick-card { display: grid; gap: 16px; align-content: start; padding: clamp(20px, 3vw, 32px); background: var(--ink-elevated); border: 1px solid var(--ink-border-strong); border-radius: var(--radius-lg); }
+.quick-card h3 { font-size: 1.625rem; color: var(--ink-text); }
+.quick-card p { color: var(--ink-muted); }
+.quick-icon { color: var(--emerald-mint); line-height: 0; }
+.stack-line { font-family: var(--font-display); font-size: clamp(1.25rem, 2.4vw, 1.75rem); line-height: 1.25; }
+.quick-card p.stack-line { color: var(--emerald-mint); }
+
+/* A sample of the photo screen */
+.snap-phone { width: min(100%, 360px); justify-self: center; padding: 16px; display: grid; gap: 16px; background: var(--ink-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-device); }
+.band-chalk .snap-phone .media-plan { color: var(--ink-muted); }
+.band-chalk .snap-phone .media-plan strong { color: var(--ink-text); }
+.band-chalk .snap-phone .media-tag { color: var(--emerald-mint); }
+.snap-body { display: grid; gap: 8px; color: var(--ink-text); }
+.snap-row { padding: 12px 16px; border: 1px solid var(--ink-border-strong); border-radius: var(--radius-sm); }
+.snap-row.is-on, .snap-portion .is-on { border-color: var(--emerald-mint); background: var(--emerald-tint-dark); }
+.snap-portion { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.snap-portion i { font-style: normal; text-align: center; padding: 8px 4px; border: 1px solid var(--ink-border-strong); border-radius: var(--radius-sm); font-size: 0.9375rem; }
+
+/* ==========================================================================
+   Website effects. The rules are in the design book, "Website effects".
+   Without JavaScript, on a phone or with less movement, each one is a plain
+   list, row or film. Only .is-live (set in site.js) makes things move.
+   ========================================================================== */
+
+/* Text mask: the film shows only inside the letters. The green below it keeps
+   the letters readable, also where the film is dark */
+.close-mask { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px 48px; align-items: center; }
+.text-mask { margin: 0; display: grid; }
+.mask-line { position: relative; display: block; width: fit-content; max-width: 100%; overflow: hidden; isolation: isolate; mix-blend-mode: screen; background: var(--emerald-deep); }
+.mask-line video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; mix-blend-mode: screen; }
+.mask-word { position: relative; display: block; padding-right: 0.06em; background: #000; color: #fff; mix-blend-mode: multiply; font-size: clamp(4rem, 12vw, 10rem); line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+
+/* Line of words */
+.marquee { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; overflow: hidden; }
+.marquee-row { list-style: none; margin: 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 12px 32px; font-family: var(--font-display); font-size: clamp(1.25rem, 3vw, 2.25rem); color: var(--ink-text); }
+.marquee-row li { white-space: nowrap; }
+.marquee-row li:nth-child(even) { color: var(--emerald-mint); }
+.marquee .btn { justify-self: center; }
+.marquee-belt { display: flex; width: max-content; animation: marquee 60s linear infinite; }
+.marquee.is-live .marquee-row { flex-wrap: nowrap; padding: 0 32px 0 0; }
+.marquee.is-paused .marquee-belt, .marquee-belt:hover { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Sticky stack */
+.stack-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.stack-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 48px; align-items: center; min-height: 260px; padding: clamp(24px, 4vw, 48px); background: var(--ink-elevated); border: 1px solid var(--ink-border-strong); border-radius: var(--radius-lg); }
+.stack-copy { display: grid; gap: 12px; }
+.stack-card h3 { font-size: 1.625rem; color: var(--ink-text); }
+.stack-card .stack-line { color: var(--emerald-mint); }
+@media (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .stack-card { position: sticky; top: 104px; }
+  .stack-card:nth-child(2) { top: 120px; }
+  .stack-card:nth-child(3) { top: 136px; }
+  .stack-card:nth-child(4) { top: 152px; }
+}
+
+/* Sideways scroll */
+.day-stick { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.day-row { list-style: none; margin: 0; padding: 0 max(20px, calc((100% - 1200px) / 2)) 16px; display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x proximity; }
+.day-card { flex: 0 0 min(320px, 78vw); display: grid; gap: 12px; align-content: start; scroll-snap-align: center; }
+.day-card h3 { font-size: 1.375rem; color: var(--ink-text); }
+.day-card p { color: var(--ink-muted); }
+.day-band .day-track { margin-bottom: 48px; }
+.day-track.is-live .day-stick { position: sticky; top: 72px; height: calc(100vh - 72px); align-content: center; overflow: hidden; }
+.day-track.is-live .day-row { width: max-content; overflow: visible; padding-inline: max(20px, calc((100vw - 1200px) / 2)); will-change: transform; }
+
+/* The film follows the scroll */
+.scrub-stick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 48px; align-items: center; }
+.scrub-copy { display: grid; gap: 16px; }
+.scrub-film video { display: block; width: 100%; max-height: calc(100vh - 140px); aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); }
+.scrub-hint { display: none; }
+.scrub-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; }
+.scrub-steps h3 { color: var(--ink-text); }
+.scrub-steps p { color: var(--ink-muted); }
+.scrub-track.is-live { height: 300vh; }
+.scrub-track.is-live .scrub-stick { position: sticky; top: 72px; height: calc(100vh - 72px); }
+.scrub-track.is-live .scrub-hint { display: block; }
+.scrub-track.is-live .scrub-steps li { padding-left: 20px; border-left: 3px solid var(--ink-border-strong); transition: border-color var(--dur-med) ease; }
+.scrub-track.is-live .scrub-steps li.is-now { border-left-color: var(--emerald-mint); }
+
+.btn[hidden] { display: none; }
+
+/* Tilt card */
+[data-tilt].is-live { transition: transform var(--dur-fast) ease-out; }
+
+@media (max-width: 820px) {
+  .quick-pair, .stack-card, .close-mask, .scrub-stick { grid-template-columns: minmax(0, 1fr); }
+  .stack-card { min-height: 300px; align-content: start; }
+  .mask-word { font-size: clamp(3.5rem, 21vw, 8rem); }
+}

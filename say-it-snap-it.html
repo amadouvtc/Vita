@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Say it or snap it: VITA</title>
+  <meta name="description" content="Coming next: tell VITA what happened with your voice or a photo of your plate. How it works, what tokens are and what the packs cost.">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-link" aria-label="VITA Home">
+        <img src="assets/logo.svg" alt="" width="28" height="28">
+        <span>VITA</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="how-it-works.html">How it works</a>
+        <a href="food.html">Food</a>
+        <a href="training.html">Training</a>
+        <a href="family.html">Family</a>
+        <a href="pro.html">Professionals</a>
+        <a href="science.html">Science</a>
+        <a href="pricing.html">Prices</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://app.vitadevices.com/login/" class="btn btn-secondary btn-sm">Log in</a>
+        <a href="contact.html#access" class="btn btn-primary btn-sm">Get access</a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.75h16"/><path d="M4 12h16"/><path d="M4 17.25h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobileDrawer" class="mobile-drawer">
+      <nav aria-label="Mobile">
+        <a href="index.html">Home</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="features.html">Everything VITA does</a>
+        <a href="food.html">Food</a>
+        <a href="training.html">Training</a>
+        <a href="say-it-snap-it.html" aria-current="page">Say it or snap it</a>
+        <a href="progress.html">Progress</a>
+        <a href="family.html">Family</a>
+        <a href="pro.html">Professionals</a>
+        <a href="science.html">Science</a>
+        <a href="safety.html">Safety &amp; your data</a>
+        <a href="pricing.html">Prices</a>
+        <a href="questions.html">Questions</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="https://app.vitadevices.com/login/">Log in</a>
+        <a href="contact.html#access" class="btn btn-primary">Get access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band band-subhero">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <span class="soon-tag">Coming next, not open yet</span>
+          <h1>Say it or snap it</h1>
+          <p class="lead">Two new ways to tell VITA what happened: with your voice or with a photo. You can still do everything with the buttons.</p>
+          <p>Both names are working names.</p>
+        </div>
+        <ul class="jump">
+          <li><a href="#say">Say it</a></li>
+          <li><a href="#steps">What happens after you speak</a></li>
+          <li><a href="#snap">Snap it</a></li>
+          <li><a href="#tokens">Tokens and packs</a></li>
+          <li><a href="#limits">What it never does</a></li>
+        </ul>
+      </div>
+      <!-- Effect: line of words. Rules in the design book, "Website effects" -->
+      <div class="marquee" id="sayMarquee">
+        <ul class="marquee-row" aria-label="Things you can say">
+          <li>I weigh 81.4</li>
+          <li>Swap my dinner</li>
+          <li>80 kilos, eight times</li>
+          <li>What’s for dinner?</li>
+          <li>Buy milk</li>
+          <li>Set a timer for ten minutes</li>
+          <li>Move leg day to Friday</li>
+          <li>I ate a banana</li>
+          <li>Next step</li>
+          <li>Take that back</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="say" class="band band-chalk">
+      <div class="wrap stack-lg">
+        <div class="section-head-split">
+          <h2>Say it, with your hands full</h2>
+          <p class="lead">Dough on your fingers, a bar in your hands, a child on your arm. Tap the button and say it in your own words. You can also type it.</p>
+        </div>
+
+        <div class="say-demo" id="sayDemo">
+          <div class="rule-tester-head">
+            <span class="rule-tester-title">Try a sentence</span>
+            <span class="rule-tester-tag">Sample answers</span>
+          </div>
+          <div class="rule-chips" role="group" aria-label="Choose a sentence">
+            <button type="button" class="rule-chip" aria-pressed="true" data-say="two">“I weigh 81.4, and buy milk”</button>
+            <button type="button" class="rule-chip" aria-pressed="false" data-say="set">“80 kilos, eight times”</button>
+            <button type="button" class="rule-chip" aria-pressed="false" data-say="cook">“Set a timer for ten minutes”</button>
+            <button type="button" class="rule-chip" aria-pressed="false" data-say="allergy">“I’m not allergic to nuts any more”</button>
+            <button type="button" class="rule-chip" aria-pressed="false" data-say="advice">“Should I eat less?”</button>
+          </div>
+          <div class="say-answer" aria-live="polite">
+            <p id="sayText"><strong>Two things done.</strong> Weight saved: 81.4 kg. Milk is on your list.</p>
+            <p id="sayWhy" class="say-why">Two wishes in one sentence are two steps. You can take back each one.</p>
+          </div>
+        </div>
+
+        <div class="ledger-list">
+          <div class="ledger-item"><div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5" fill="currentColor" fill-opacity="0.20" stroke="none"/><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></svg></div><div><h3>In the kitchen</h3><p>Next step, timers, what is for dinner, what is still in the pantry, what goes on the shopping list.</p></div></div>
+          <div class="ledger-item"><div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 12h9"/><path d="M5.25 6v12M18.75 6v12"/><path d="M3 8.5v7M21 8.5v7"/></svg></div><div><h3>In a workout</h3><p>Say the weight and how often, and the set is written down. Ask for the next exercise without touching the phone.</p></div></div>
+          <div class="ledger-item"><div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.75 4.75H6.75A3.25 3.25 0 0 0 3.5 8v9.25a3.25 3.25 0 0 0 3.25 3.25h10.5a3.25 3.25 0 0 0 3.25-3.25v-6"/><path d="M8.25 3v3M3.5 9.25h10.75"/><path d="M7 13.5h10M7 17h5.5"/><circle cx="18.75" cy="6.25" r="2.1" fill="currentColor" stroke="none"/></svg></div><div><h3>For your week</h3><p>Move a workout, swap a dish, make a meal smaller, log your weight.</p></div></div>
+          <div class="ledger-item"><div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2.1-3.8 5.2-5.75 9-5.75s6.9 1.95 9 5.75c-2.1 3.8-5.2 5.75-9 5.75S5.1 15.8 3 12Z"/><circle cx="12" cy="12" r="2.75"/></svg></div><div><h3>You see where it happens</h3><p>After a change, the app goes to the page where you can see it. You can switch that off.</p></div></div>
+        </div>
+        <figure class="media-plan" data-media="V-SAY-1">
+          <span class="media-tag">Video to come · V-SAY-1</span>
+          <strong>Hands full of dough</strong>
+          <p>Two hands knead dough. A voice asks: “How long does it still need?” The phone on the worktop answers with the timer. The hands never stop.</p>
+          <figcaption>15 seconds, wide</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="steps" class="band band-ink">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h2>What happens after you speak</h2>
+          <p class="lead">An AI understands your words. It does not decide what is good for you.</p>
+        </div>
+        <!-- Effect: sticky stack -->
+        <ol class="stack-cards">
+          <li class="stack-card"><div class="stack-copy"><span class="process-num">1</span><h3>You say it</h3><p>One sentence, with one wish or several. Your words appear on the screen, so you see what was heard.</p></div><p class="stack-line">“I weigh 81.4, and buy milk”</p></li>
+          <li class="stack-card"><div class="stack-copy"><span class="process-num">2</span><h3>An AI finds out what you mean</h3><p>It chooses from a fixed list of things the app can do. If it is not sure, it asks you.</p></div><p class="stack-line">Save a weight. Add to the list.</p></li>
+          <li class="stack-card"><div class="stack-copy"><span class="process-num">3</span><h3>VITA does it, with your rules</h3><p>Allergies, religion, family meals and safe limits count here too, the same as with the buttons.</p></div><p class="stack-line">81.4 kg. Milk.</p></li>
+          <li class="stack-card"><div class="stack-copy"><span class="process-num">4</span><h3>You can take it back</h3><p>Most changes can be undone for one hour. Before an allergy is removed, VITA always asks first.</p></div><p class="stack-line">Undo</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="snap" class="band band-chalk">
+      <div class="wrap stack-lg">
+        <div class="showcase-split">
+          <div class="stack">
+            <h2>Snap it, and it is almost logged</h2>
+            <p class="lead">Take a photo of your plate. VITA proposes a few dishes. You choose the dish and the portion.</p>
+            <ul class="tick-list">
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span><strong>You have the last word.</strong> Nothing is saved from the photo alone.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span><strong>Small, normal, large, or grams.</strong> A photo cannot weigh your food, so VITA asks.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span><strong>Restaurant dishes too.</strong> 284 of them, from 23 kitchens, always marked “Estimate”.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span><strong>Change what you like:</strong> calories, protein, carbs, fat, vitamins and minerals.</span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.25 12.75l4.25 4.25L18.75 7.25"/></svg><span><strong>The photo is not kept.</strong> It is deleted as soon as the answer is there.</span></li>
+            </ul>
+            <p>After that it works like every logged meal: VITA can make the rest of the day or the next days lighter. <a href="food.html#eating-out">Eating out</a></p>
+          </div>
+          <div class="snap-phone" role="img" aria-label="Sample screen: a photo of a plate, the question Which dish is it, with three dishes to choose from, and the portion Normal">
+            <figure class="media-plan is-photo" data-media="P-SNAP-1">
+              <span class="media-tag">Photo to come · P-SNAP-1</span>
+              <strong>A plate of ramen, from above</strong>
+            </figure>
+            <div class="snap-body" aria-hidden="true">
+              <b>Which dish is it?</b>
+              <span class="snap-row is-on">Ramen</span>
+              <span class="snap-row">Pho</span>
+              <span class="snap-row">Udon soup</span>
+              <span class="snap-portion"><i>Small</i><i class="is-on">Normal</i><i>Large</i></span>
+            </div>
+          </div>
+        </div>
+        <figure class="media-plan" data-media="V-SNAP-1">
+          <span class="media-tag">Video to come · V-SNAP-1</span>
+          <strong>Before the first bite</strong>
+          <p>A bowl lands on a restaurant table. A phone takes one photo. A thumb taps the dish and “Normal”. The phone goes away, and the person eats.</p>
+          <figcaption>12 seconds, wide, no sound needed</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="tokens" class="band band-ink-soft">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h2>Tokens: how much is in your plan</h2>
+          <p class="lead">Understanding a sentence or a photo costs a little computing power. We count it in tokens. Every plan has a weekly amount, and you always see what is left.</p>
+        </div>
+        <div class="table-scroll" tabindex="0">
+          <table class="spec-table">
+            <thead><tr><th scope="col">Pack</th><th scope="col">Tokens a week</th><th scope="col">About how many requests</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              <tr><td>Free day</td><td>400,000, once</td><td>50</td><td>Free</td></tr>
+              <tr><td>Voice 50</td><td>2,800,000</td><td>350 a week, 50 a day on average</td><td>In your Vita plan</td></tr>
+              <tr><td>Voice 100</td><td>5,600,000</td><td>700 a week</td><td>€2.99 a month extra</td></tr>
+              <tr><td>Voice 150</td><td>8,400,000</td><td>1,050 a week</td><td>€4.99 a month extra</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>“About” is worked out with 8,000 tokens for a usual request. Three wishes in one sentence cost more than one.</p>
+        <div class="ledger-list">
+          <div class="ledger-item"><div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.25v4.5H15"/></svg></div><div><h3>New every Monday</h3><p>Your week starts on Monday morning, where you live. What is left does not add up. In your first 60 days there is also a limit for each day.</p></div></div>
+          <div class="ledger-item"><div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.25h3.5L9 5.5h6l1.5 2.75H20v10.25a1.75 1.75 0 0 1-1.75 1.75H5.75A1.75 1.75 0 0 1 4 18.5V8.25Z" fill="currentColor" fill-opacity="0.22" stroke="none"/><path d="M4 8.25h3.5L9 5.5h6l1.5 2.75H20v10.25a1.75 1.75 0 0 1-1.75 1.75H5.75A1.75 1.75 0 0 1 4 18.5V8.25Z"/><circle cx="12" cy="13.25" r="3"/></svg></div><div><h3>Photos use the same tokens</h3><p>A photo needs much less than a sentence. We plan up to 8 photos a day.</p></div></div>
+          <div class="ledger-item"><div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 6A8.25 8.25 0 1 0 20.1 13.4"/><path d="M8.75 12.25l2.35 2.35 6.65-6.85"/></svg></div><div><h3>Empty does not lock you out</h3><p>All buttons, the search and typing in numbers keep working. They never use tokens.</p></div></div>
+          <div class="ledger-item"><div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v5.25M12 13.75V19"/><path d="M5 12h14"/></svg></div><div><h3>How you get more</h3><p>You choose a bigger pack in the app. It is added to your monthly bill, and nothing is bought by itself. Packs are not on sale yet.</p></div></div>
+          <div class="ledger-item"><div class="ledger-icon"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.25" cy="8.25" r="3"/><path d="M3.75 19a5.5 5.5 0 0 1 11 0"/><circle cx="16.5" cy="9.25" r="2.25"/><path d="M16.5 14.5a4 4 0 0 1 3.75 4.25"/></svg></div><div><h3>Everybody has their own</h3><p>In a family, each person has their own amount. Nobody uses up the tokens of somebody else.</p></div></div>
+        </div>
+        <p><strong>The amounts and prices can still change</strong> before it opens. The final numbers will be on the <a href="pricing.html#tokens">prices page</a>.</p>
+        <figure class="media-plan" data-media="M-TOKEN-1">
+          <span class="media-tag">Animation to come · M-TOKEN-1</span>
+          <strong>One week of tokens</strong>
+          <p>A full bar on Monday. Small sentences and photos take small pieces from it. On the next Monday it is full again.</p>
+          <figcaption>12 seconds, wide, loops</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="limits" class="band band-chalk">
+      <div class="wrap stack-lg">
+        <div class="section-head">
+          <h2>What it never does</h2>
+        </div>
+        <ul class="plain-list">
+          <li>It gives no advice about health, food or training. For that you have your coach, your nutritionist or your doctor.</li>
+          <li>It does not choose your meals. That is still done by <a href="how-it-works.html#no-ai">fixed rules</a>.</li>
+          <li>It does not go around your allergies.</li>
+          <li>It does not listen all the time. It starts when you touch the button.</li>
+        </ul>
+        <p><strong>Who hears your voice?</strong> That depends on your phone and your browser. Before we open it, the <a href="privacy.html#s5">privacy page</a> will say exactly who gets what, and for how long.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a href="index.html" class="brand-link" aria-label="VITA Home">
+          <img src="assets/logo.svg" alt="" width="26" height="26">
+          <span>VITA</span>
+        </a>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="how-it-works.html">How it works</a>
+          <a href="features.html">Everything VITA does</a>
+          <a href="food.html">Food</a>
+          <a href="training.html">Training</a>
+          <a href="say-it-snap-it.html">Say it or snap it</a>
+          <a href="progress.html">Progress</a>
+          <a href="family.html">Family</a>
+          <a href="pro.html">Professionals</a>
+          <a href="science.html">Science</a>
+          <a href="safety.html">Safety &amp; your data</a>
+          <a href="pricing.html">Prices</a>
+          <a href="questions.html">Questions</a>
+          <a href="blog.html">Blog</a>
+          <a href="contact.html">Contact</a>
+          <a href="privacy.html">Privacy</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>VITA helps healthy adults plan food and training. It is not a medical device and does not replace a doctor or dietitian.</p>
+        <p>&copy; 2026 VITA Devices. Designed in Europe.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

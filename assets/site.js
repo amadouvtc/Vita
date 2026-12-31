@@ -367,4 +367,176 @@
     window.addEventListener("resize", updateProgress, { passive: true });
     updateProgress();
   }
+
+  /* 8. Say it: sample sentences (say-it-snap-it.html) */
+  const sayDemo = document.getElementById("sayDemo");
+  if (sayDemo) {
+    const answers = {
+      two: ["<strong>Two things done.</strong> Weight saved: 81.4 kg. Milk is on your list.", "Two wishes in one sentence are two steps. You can take back each one."],
+      set: ["<strong>Saved:</strong> 80 kilos, 8 times.", "In a workout, the set is written down like one you tick yourself."],
+      cook: ["<strong>Timer is running:</strong> 10 minutes.", "While you cook, only a small strip shows. The recipe stays where it is."],
+      allergy: ["<strong>Remove nuts from your allergies?</strong> Your plan could then have dishes with nuts. Yes or no?", "Nothing changes before you say yes."],
+      advice: ["<strong>I can’t advise you on that.</strong> Your coach, nutritionist or doctor can. Shall I open your week?", "It does things for you. It does not judge what is healthy for you."],
+    };
+    const chips = sayDemo.querySelectorAll("[data-say]");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const [text, why] = answers[chip.dataset.say];
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c === chip)));
+        document.getElementById("sayText").innerHTML = text;
+        document.getElementById("sayWhy").textContent = why;
+      });
+    });
+  }
+
+  /* 9. Website effects. The rules are in the design book, "Website effects".
+     Each one is off with less movement; the page is complete without them. */
+  const wideScreen = window.matchMedia("(min-width: 821px) and (min-height: 620px)");
+  const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* How far a tall track has been scrolled, 0 to 1. The bar at the top is 72 high */
+  const trackProgress = (track) => {
+    const room = track.offsetHeight - (window.innerHeight - 72);
+    return room > 0 ? Math.min(1, Math.max(0, (72 - track.getBoundingClientRect().top) / room)) : 0;
+  };
+  const onScroll = (fn) => {
+    let waiting = false;
+    const run = () => {
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(() => {
+        waiting = false;
+        fn();
+      });
+    };
+    window.addEventListener("scroll", run, { passive: true });
+    window.addEventListener("resize", run, { passive: true });
+  };
+
+  /* Line of words, with a button to stop it */
+  const marquee = document.getElementById("sayMarquee");
+  if (marquee && !prefersReducedMotion) {
+    const row = marquee.querySelector(".marquee-row");
+    const belt = document.createElement("div");
+    const copy = row.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.removeAttribute("aria-label");
+    belt.className = "marquee-belt";
+    row.replaceWith(belt);
+    belt.append(row, copy);
+    const stop = document.createElement("button");
+    stop.type = "button";
+    stop.className = "btn btn-secondary btn-sm";
+    stop.textContent = "Stop the line";
+    stop.addEventListener("click", () => {
+      stop.textContent = marquee.classList.toggle("is-paused") ? "Move the line" : "Stop the line";
+    });
+    marquee.append(stop);
+    marquee.classList.add("is-live");
+  }
+
+  /* Sideways scroll. On a phone it is a row to swipe */
+  const dayTrack = document.querySelector(".day-track");
+  if (dayTrack) {
+    const row = dayTrack.querySelector(".day-row");
+    const move = () => {
+      if (dayTrack.classList.contains("is-live")) {
+        const extra = Math.max(0, row.scrollWidth - document.documentElement.clientWidth);
+        row.style.transform = `translateX(${(-extra * trackProgress(dayTrack)).toFixed(1)}px)`;
+      }
+    };
+    const setUp = () => {
+      const live = wideScreen.matches && !prefersReducedMotion;
+      dayTrack.classList.toggle("is-live", live);
+      dayTrack.style.height = "";
+      row.style.transform = "";
+      if (live) {
+        row.removeAttribute("tabindex");
+        dayTrack.style.height = `${window.innerHeight - 72 + Math.max(0, row.scrollWidth - document.documentElement.clientWidth)}px`;
+        move();
+      } else {
+        row.tabIndex = 0;
+      }
+    };
+    setUp();
+    window.addEventListener("resize", setUp, { passive: true });
+    onScroll(move);
+  }
+
+  /* The film follows the scroll. On a phone it is a normal film with a play button */
+  const scrub = document.getElementById("scrub");
+  const film = document.getElementById("scrubVideo");
+  if (scrub && film) {
+    const steps = scrub.querySelectorAll(".scrub-steps li");
+    let source = null;
+    const follow = () => {
+      if (!scrub.classList.contains("is-live") || !film.duration) return;
+      const p = trackProgress(scrub);
+      film.currentTime = p * (film.duration - 0.05);
+      const now = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      steps.forEach((s, i) => s.classList.toggle("is-now", i === now));
+    };
+    const setUp = () => {
+      const live = wideScreen.matches && !prefersReducedMotion;
+      scrub.classList.toggle("is-live", live);
+      film.controls = !live;
+      if (live && !source) {
+        /* The whole film is loaded first, so jumping in it works on every server */
+        source = fetch(film.src)
+          .then((r) => (r.ok ? r.blob() : Promise.reject(new Error("film"))))
+          .then((b) => {
+            film.src = URL.createObjectURL(b);
+          })
+          .catch(() => {});
+      }
+      if (live) {
+        film.pause();
+        follow();
+      }
+    };
+    film.addEventListener("loadedmetadata", follow);
+    setUp();
+    wideScreen.addEventListener("change", setUp);
+    onScroll(follow);
+  }
+
+  /* Text mask: the films play only while you can see them */
+  const maskFilms = document.querySelectorAll("video[data-mask]");
+  const maskToggle = document.getElementById("maskToggle");
+  if (maskFilms.length) {
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      if (maskToggle) maskToggle.hidden = true;
+    } else {
+      let paused = false;
+      let visible = false;
+      const update = () => maskFilms.forEach((v) => (visible && !paused ? v.play().catch(() => {}) : v.pause()));
+      new IntersectionObserver((entries) => {
+        visible = entries[entries.length - 1].isIntersecting;
+        update();
+      }).observe(maskFilms[0].closest(".text-mask"));
+      if (maskToggle) {
+        maskToggle.addEventListener("click", () => {
+          paused = !paused;
+          maskToggle.textContent = paused ? "Play the film" : "Pause the film";
+          update();
+        });
+      }
+    }
+  }
+
+  /* Tilt card: at most 5 degrees, only with a mouse */
+  if (mouse && !prefersReducedMotion) {
+    document.querySelectorAll("[data-tilt]").forEach((card) => {
+      card.classList.add("is-live");
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-y * 10).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+  }
 })();
