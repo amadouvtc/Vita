@@ -33,7 +33,7 @@ VITA unifies meal planning, micronutrient tracking, grocery lists, and strength/
 - **Confirmed pricing:**
   - Vita (Personal): 1 free day (no card required), then €7.99/month, cancel anytime, 14-day EU refund right.
   - Vita Pro (Coaches, nutritionists, cooks): €24.99/month, up to 5 clients + live coach view + full VITA app.
-  - Vita Ultra: €57.99/month, up to 50 clients + everything in Pro.
+  - Vita Ultra: €57.99/month, up to 15 clients + everything in Pro.
   - Vita Enterprise (Gyms & companies): from €127/month, custom seats, card or invoice, strict member privacy.
 - **Confirmed access path:** Not yet in App Store / Google Play; gradual onboarding via `members@vitadevices.com` (`contact.html#access`).
 - **Confirmed contact addresses:** `members@vitadevices.com`, `privacy@vitadevices.com`, `tech@vitadevices.com`.
@@ -50,10 +50,9 @@ VITA unifies meal planning, micronutrient tracking, grocery lists, and strength/
 ## Evidence on Hand
 
 - `assets/logo.svg` — official VITA Interlock SVG mark + `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`.
-- `assets/video/first-day.mp4` + `assets/video/first-day.jpg` — 40-second Blender OptiX film ("Your first day with VITA").
-- `website_videos/video2/vita_in_two_minutes_v2_1080p.mp4` (in `Vita_device`) — 2-minute narrated motion-graphic explainer ("VITA in two minutes").
+- `website_videos/` (in `Vita_device`) — the films "Your first day with VITA" and "VITA in two minutes". They show the old app, so they are no longer on the website (31 December 2026).
 - `exercise_video_sample/app_media/*_{male,female}.mp4` (in `Vita_device`) — real looping Blender 3D exercise demonstrations (man & woman with anatomical muscle glow).
-- `assets/app/*.jpg` — real pictures of the app and of the page for professionals (30 December 2026), with made-up people and our own dishes, no recipe photos.
+- `assets/app/*-dark.webp` and `*-light.webp` — real pictures of the newest app and of the page for professionals (31 December 2026), each moment in dark and light, with made-up people and our own dishes, no recipe photos.
 - `blog/` — 48 weekly public engineering build logs.
 - **Absences not to fabricate:** No App Store / Google Play download links yet; no customer testimonials or review ratings; no live coach-portal video recording yet (keep honest note on `pro.html`).
 

@@ -37,7 +37,8 @@
 - Spaces: 4, 8, 12, 16, 24, 32.
 - Icons: only our own, from `Vita_device/assets/icons/svg`. Links to other websites get `assets/external_link.svg` by themselves.
 - Start page: 8 parts, the last one holds the questions and "Get access". The prices there are those of `pricing.html`: change both together.
-- Website effects: the rules are in the design book, "Website effects". One big effect per page. In use: letters with a film (start page), sideways day (How it works), film that follows the scroll (Training), stack and line of words (Say it or snap it), one tilt card (start page).
+- Website effects: the rules are in the design book, "Website effects". One big effect per page. In use: letters with a film (start page), sideways day (How it works), film that follows the scroll (Food, a roll of sushi), stack and line of words (Say it or snap it), leaning cards in many places (app pictures, exercise films, single photos, card pairs; never prices).
+- App pictures: always the newest app, always a pair `assets/app/NAME-dark.webp` and `NAME-light.webp` of the same moment, inside `<div class="look" data-look>`. The visitor moves the line. The report is paper and has one picture.
 - Voice and photo: working name "Say it or snap it", always "Coming next" until it is open. Token amounts and prices stand in `say-it-snap-it.html` and `pricing.html`: change both together.
 
 ## Structural & Interaction Conventions

@@ -473,7 +473,7 @@
       if (!scrub.classList.contains("is-live") || !film.duration) return;
       const p = trackProgress(scrub);
       film.currentTime = p * (film.duration - 0.05);
-      const now = Math.min(steps.length - 1, Math.floor(p * steps.length));
+      const now = Array.from(steps).findLastIndex((s) => p >= Number(s.dataset.from));
       steps.forEach((s, i) => s.classList.toggle("is-now", i === now));
     };
     const setUp = () => {
@@ -524,11 +524,77 @@
     }
   }
 
-  /* Tilt card: at most 5 degrees, only with a mouse */
+  /* Dark and light: move the line, or press a button to see one of them whole */
+  document.querySelectorAll("[data-look]").forEach((look) => {
+    const pic = look.querySelector(".look-pic");
+    const line = document.createElement("input");
+    const grip = document.createElement("span");
+    const choice = document.createElement("div");
+    let sweep = 0;
+    line.type = "range";
+    line.min = "0";
+    line.max = "100";
+    line.value = "50";
+    line.setAttribute("aria-label", "Line between the dark and the light picture");
+    grip.className = "look-grip";
+    grip.setAttribute("aria-hidden", "true");
+    grip.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5"/><path d="M15 7l5 5-5 5"/></svg>';
+    choice.className = "look-choice";
+    const buttons = [["Dark", 100], ["Light", 0]].map(([text, to]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = text;
+      b.addEventListener("click", () => glide(Number(line.value) === to ? 50 : to));
+      choice.append(b);
+      return [b, to];
+    });
+    const show = (x, touched) => {
+      line.value = String(Math.round(x));
+      /* The middle of the 56 wide grip is where the finger is */
+      const w = pic.clientWidth;
+      const at = touched && x > 0 && x < 100 ? ((28 + (x / 100) * (w - 56)) / w) * 100 : x;
+      look.style.setProperty("--x", `${at}%`);
+      line.setAttribute("aria-valuetext", x >= 99.5 ? "All dark" : x <= 0.5 ? "All light" : `${Math.round(x)}% dark`);
+      buttons.forEach(([b, to]) => b.setAttribute("aria-pressed", String(Math.round(x) === to)));
+    };
+    const glide = (to) => {
+      cancelAnimationFrame(sweep);
+      if (prefersReducedMotion) return show(to);
+      const from = Number(line.value);
+      const start = performance.now();
+      const step = (t) => {
+        const p = Math.min(1, Math.max(0, (t - start) / 700));
+        show(from + (to - from) * (1 - (1 - p) ** 3));
+        if (p < 1) sweep = requestAnimationFrame(step);
+      };
+      sweep = requestAnimationFrame(step);
+    };
+    line.addEventListener("input", () => {
+      cancelAnimationFrame(sweep);
+      show(Number(line.value), true);
+    });
+    pic.append(grip, line);
+    look.append(choice);
+    show(50);
+    /* The first time you see it, the light comes in once */
+    if (!prefersReducedMotion && "IntersectionObserver" in window) {
+      show(100);
+      const seen = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        seen.disconnect();
+        glide(50);
+      }, { threshold: 0.35 });
+      seen.observe(pic);
+    }
+  });
+
+  /* Tilt card: at most 5 degrees, only with a mouse. A picture that is being moved stays still */
   if (mouse && !prefersReducedMotion) {
-    document.querySelectorAll("[data-tilt]").forEach((card) => {
+    document.querySelectorAll("[data-tilt], .shot .look, .shot > img, .look-row .look, .loop-screen-col .look, .studio-card, .snap-phone, .photo:not(.day-card .photo)").forEach((card) => {
+      card.dataset.tilt = "";
       card.classList.add("is-live");
       card.addEventListener("pointermove", (e) => {
+        if (e.buttons) return;
         const r = card.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - 0.5;
         const y = (e.clientY - r.top) / r.height - 0.5;

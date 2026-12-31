@@ -134,7 +134,7 @@
           </div>
         </div>
         <figure class="shot">
-          <img src="assets/app/app-today.jpg" width="640" height="1385" loading="lazy" alt="Today in the VITA app: breakfast is ticked as eaten, lunch is next, and 1,713 calories are left for the day">
+          <div class="look" data-look><div class="look-pic" style="aspect-ratio:640/1385"><img src="assets/app/app-today-dark.webp" width="640" height="1385" loading="lazy" alt="Today in the VITA app: breakfast is ticked as eaten, lunch is next, and 1,713 calories are left for the day. Left in dark, right in light"><img class="look-light" src="assets/app/app-today-light.webp" width="640" height="1385" loading="lazy" alt=""></div></div>
           <figcaption>A planned day: what you ate, what is next, and what is left.</figcaption>
         </figure>
       </div>
@@ -326,9 +326,33 @@
         <div class="clip-row"><video controls muted loop playsinline preload="none" poster="assets/video/cooking/beat_eggs.webp" aria-label="Beating eggs in a bowl"><source src="assets/video/cooking/beat_eggs.mp4" type="video/mp4"></video><video controls muted loop playsinline preload="none" poster="assets/video/cooking/breadcrumb_coat.webp" aria-label="Coating food in breadcrumbs"><source src="assets/video/cooking/breadcrumb_coat.mp4" type="video/mp4"></video><video controls muted loop playsinline preload="none" poster="assets/video/cooking/knead.webp" aria-label="Kneading dough"><source src="assets/video/cooking/knead.mp4" type="video/mp4"></video></div>
         <p class="media-note">Three of our own cooking clips: beat eggs, coat in breadcrumbs, knead dough.</p>
         <figure class="shot">
-          <img src="assets/app/app-cooking.jpg" width="640" height="1385" loading="lazy" alt="A cooking step in the VITA app: fry the zucchini for 6 minutes, with a running timer and the next step below">
+          <div class="look" data-look><div class="look-pic" style="aspect-ratio:640/1385"><img src="assets/app/app-cooking-dark.webp" width="640" height="1385" loading="lazy" alt="A cooking step in the VITA app: fry the salmon for 4 minutes on each side, with a running timer and the next step below. Left in dark, right in light"><img class="look-light" src="assets/app/app-cooking-light.webp" width="640" height="1385" loading="lazy" alt=""></div></div>
           <figcaption>A cooking step, with its timer.</figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- Effect: the film follows the scroll -->
+    <section id="movement" class="band band-ink-soft scrub-band">
+      <div class="wrap">
+        <div id="scrub" class="scrub-track">
+          <div class="scrub-stick">
+            <div class="scrub-copy">
+              <h2>A roll of sushi, step by step</h2>
+              <p class="lead scrub-hint">Scroll, and it makes itself.</p>
+              <ol class="scrub-steps">
+                <li class="is-now" data-from="0"><h3>Spread the rice</h3><p>Thin and even, almost to the edges.</p></li>
+                <li data-from="0.27"><h3>Add the filling</h3><p>In one line, across the middle.</p></li>
+                <li data-from="0.43"><h3>Roll it up</h3><p>The mat keeps it round and tight.</p></li>
+                <li data-from="0.6"><h3>Cut it</h3><p>With a sharp knife, into even pieces.</p></li>
+              </ol>
+            </div>
+            <div class="scrub-film">
+              <video id="scrubVideo" muted loop playsinline preload="auto" controls width="960" height="540" src="assets/video/cooking/roll_sushi_scroll.mp4" aria-label="One of our cooking clips: rice is spread on seaweed, the filling goes on top, the mat rolls it up, and a knife cuts it into pieces"></video>
+              <p class="media-note">One of our 102 cooking clips. In the app, a step like this has its film next to it.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -488,7 +512,7 @@
           </div>
         </div>
         <p><a href="science.html#limits">See every limit and where it comes from</a>.</p>
-        <div class="shot"><img src="assets/app/app-vitamins.jpg" width="640" height="1300" loading="lazy" alt="Vitamins and minerals in the VITA app, each with the amount eaten and the daily target"></div>
+        <div class="shot"><div class="look" data-look><div class="look-pic" style="aspect-ratio:640/1300"><img src="assets/app/app-vitamins-dark.webp" width="640" height="1300" loading="lazy" alt="Vitamins and minerals in the VITA app, each with the amount eaten and the daily target. Left in dark, right in light"><img class="look-light" src="assets/app/app-vitamins-light.webp" width="640" height="1300" loading="lazy" alt=""></div></div></div>
       </div>
     </section>
 
