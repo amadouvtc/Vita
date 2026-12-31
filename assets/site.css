@@ -2284,6 +2284,15 @@ main a[href^="http"]:not([href*="vitadevices.com"])::after {
 .day-track.is-live .day-stick { position: sticky; top: 72px; height: calc(100vh - 72px); align-content: center; overflow: hidden; }
 .day-track.is-live .day-row { width: max-content; overflow: visible; padding-inline: max(20px, calc((100vw - 1200px) / 2)); will-change: transform; }
 
+/* Short animation: plays by itself while you see it, with a button to stop it */
+.web-film { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 24px; align-items: start; }
+.web-film video { grid-column: 1 / -1; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #0b100e; border: 1px solid var(--ink-border); border-radius: var(--radius-lg); }
+.web-film figcaption { max-width: 62ch; color: var(--ink-muted); }
+.web-film figcaption strong { display: block; color: var(--ink-text); }
+.band-chalk .web-film figcaption { color: var(--chalk-muted); }
+.band-chalk .web-film figcaption strong { color: var(--chalk-text); }
+@media (max-width: 600px) { .web-film { grid-template-columns: minmax(0, 1fr); } .web-film .btn { justify-self: start; } }
+
 /* The film follows the scroll */
 .scrub-stick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 48px; align-items: center; }
 .scrub-copy { display: grid; gap: 16px; }

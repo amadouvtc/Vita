@@ -524,6 +524,29 @@
     }
   }
 
+  /* Short animations: they play only while you can see them. With less movement they wait for the button */
+  document.querySelectorAll(".web-film").forEach((film) => {
+    if (!("IntersectionObserver" in window)) return;
+    const video = film.querySelector("video");
+    const button = document.createElement("button");
+    let wanted = !prefersReducedMotion;
+    let visible = false;
+    const update = () => {
+      button.textContent = wanted ? "Pause the film" : "Play the film";
+      if (visible && wanted) video.play().catch((e) => { if (e.name === "NotAllowedError") { wanted = false; button.textContent = "Play the film"; } });
+      else video.pause();
+    };
+    button.type = "button";
+    button.className = "btn btn-secondary btn-sm";
+    button.addEventListener("click", () => { wanted = !wanted; visible = true; update(); });
+    video.controls = false;
+    film.append(button);
+    new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+      update();
+    }, { threshold: 0.25 }).observe(video);
+  });
+
   /* Dark and light: move the line, or press a button to see one of them whole */
   document.querySelectorAll("[data-look]").forEach((look) => {
     const pic = look.querySelector(".look-pic");
