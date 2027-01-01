@@ -2209,6 +2209,8 @@ main a[href^="http"]:not([href*="vitadevices.com"])::after {
    ========================================================================== */
 .soon-tag { justify-self: start; display: inline-block; padding: 4px 12px; border: 1px solid var(--amber); border-radius: var(--radius-pill); color: var(--amber); font-size: 0.875rem; font-weight: 600; }
 .band-chalk .soon-tag { border-color: var(--amber-on-chalk); color: var(--amber-on-chalk); }
+.soon-tag.is-open { border-color: var(--emerald-mint); color: var(--emerald-mint); }
+.band-chalk .soon-tag.is-open { border-color: var(--emerald-on-chalk); color: var(--emerald-on-chalk); }
 .media-plan.is-photo { min-height: 0; padding: 20px; aspect-ratio: 4 / 3; }
 .media-plan.is-photo strong { font-size: 1rem; }
 
