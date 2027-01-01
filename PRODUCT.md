@@ -52,7 +52,7 @@ VITA unifies meal planning, micronutrient tracking, grocery lists, and strength/
 - `assets/logo.svg` — official VITA Interlock SVG mark + `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`.
 - `website_videos/` (in `Vita_device`) — the films "Your first day with VITA" and "VITA in two minutes". They show the old app, so they are no longer on the website (31 December 2026).
 - `exercise_video_sample/app_media/*_{male,female}.mp4` (in `Vita_device`) — real looping Blender 3D exercise demonstrations (man & woman with anatomical muscle glow).
-- `assets/video/web/` — seven short flat animations without sound (31 December 2026), made in `Vita_device/website_videos/web/`. On a page: `<figure class="web-film">`, with a title and a sentence below. They play only while you see them and have a button to stop.
+- `assets/video/web/` — nine short films without sound: seven flat animations (31 December 2026) and two 3D films, `v-food-1` and `v-train-1` (1 January 2027), made in `Vita_device/website_videos/web/`. On a page: `<figure class="web-film">`, with a title and a sentence below. They play only while you see them and have a button to stop.
 - `assets/app/*-dark.webp` and `*-light.webp` — real pictures of the newest app and of the page for professionals (31 December 2026), each moment in dark and light, with made-up people and plain dish names; pictures of meals are always our own generated ones, never an empty box.
 - `blog/` — 48 weekly public engineering build logs.
 - **Absences not to fabricate:** No App Store / Google Play download links yet; no customer testimonials or review ratings; no live coach-portal video recording yet (keep honest note on `pro.html`).
