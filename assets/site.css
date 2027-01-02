@@ -2293,7 +2293,12 @@ main a[href^="http"]:not([href*="vitadevices.com"])::after {
 .web-film figcaption strong { display: block; color: var(--ink-text); }
 .band-chalk .web-film figcaption { color: var(--chalk-muted); }
 .band-chalk .web-film figcaption strong { color: var(--chalk-text); }
+.web-film-tall { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; gap: 24px 48px; }
+.web-film-tall video { grid-column: 1; grid-row: 1 / span 2; aspect-ratio: 9 / 16; }
+.web-film-tall figcaption { align-self: end; }
+.web-film-tall .btn { align-self: start; justify-self: start; }
 @media (max-width: 600px) { .web-film { grid-template-columns: minmax(0, 1fr); } .web-film .btn { justify-self: start; } }
+@media (max-width: 600px) { .web-film-tall { grid-template-columns: minmax(0, 1fr); gap: 16px; } .web-film-tall video { grid-row: auto; max-width: 320px; } }
 
 /* The film follows the scroll */
 .scrub-stick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px 48px; align-items: center; }
